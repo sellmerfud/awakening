@@ -73,10 +73,10 @@ object Card_175 extends Card(175, "Censorship", Jihadist, 2, NoRemove, NoLapsing
   def executeEvent(role: Role): Unit = {
     val candidates = countryNames(game.muslims.filter(m => !m.truce && m.awakening > 0))
     if (candidates.isEmpty)
-      log(s"\nThere are no awakening markers that can be removed.", Color.Event)
+      log(tr"\nThere are no awakening markers that can be removed.", Color.Event)
     else {
       val target = if (isHuman(role))
-        askCountry("Select country: ", candidates)
+        askCountry(tr"Select country: ", candidates)
       else
         JihadistBot.markerTarget(candidates).get
 

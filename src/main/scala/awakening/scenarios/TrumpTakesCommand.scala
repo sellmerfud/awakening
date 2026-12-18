@@ -68,9 +68,10 @@ object TrumpTakesCommand extends Scenario {
   val offMapTroops = 0
   
   override val notes = Seq(
-    "For end game scoring the Jihadist player is awarded 1 bonus point",
-    "of Resources at Islamist Rule if no WMD was alerted or resolved",
-    "during the game."
+    // Translated when displayed (see Game.scenarioSummary)
+    N_("For end game scoring the Jihadist player is awarded 1 bonus point"),
+    N_("of Resources at Islamist Rule if no WMD was alerted or resolved"),
+    N_("during the game.")
   )
   
   override val additionalSetup: () => Unit = () => {
@@ -84,7 +85,7 @@ object TrumpTakesCommand extends Scenario {
     val second = getAwakeningTarget(Some(first))
     
     
-    log("\nAs part of setup we place an Awakening marker in two different random Muslim countries")
+    log(tr"\nAs part of setup we place an Awakening marker in two different random Muslim countries")
     log(separator())
     for (name <- List(first, second)) {
       testCountry(name)

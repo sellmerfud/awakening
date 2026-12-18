@@ -112,12 +112,12 @@ object Card_282 extends Card(282, "Executive Order 13492", Jihadist, 1, Remove, 
       if (game.prestige > 1)
         decreasePrestige(1)
       else
-        log("\nUS prestige is 1.  The event has no effect.", Color.Event)
+        log(tr"\nUS prestige is 1.  The event has no effect.", Color.Event)
     }
     else {
       if (game.cellsAvailable > 0) {
         val target = if (isHuman(role))
-          askCountry("Place a cell in which country: ", countryNames(game.countries))
+          askCountry(tr"Place a cell in which country: ", countryNames(game.countries))
         else if (game.botEnhancements)
           enhBotCellPlacementTarget
         else
@@ -127,7 +127,7 @@ object Card_282 extends Card(282, "Executive Order 13492", Jihadist, 1, Remove, 
         addSleeperCellsToCountry(target, 1)
       }
       else
-        log("\nThere are no available cells.  The event has no effect.", Color.Event)
+        log(tr"\nThere are no available cells.  The event has no effect.", Color.Event)
     }
   }
 }

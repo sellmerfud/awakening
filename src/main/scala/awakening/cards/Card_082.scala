@@ -158,13 +158,13 @@ object Card_082 extends Card(82, "Jihadist Videos", Jihadist, 3, NoRemove, NoLap
     }
 
     val numCellsPerRecruit = if (isBot(role) && game.jihadistIdeology(Potent)) {
-      log(s"\n$Jihadist Bot with Potent Ideology places two cells for each recruit success", Color.Event)
+      log(tr"\n$Jihadist Bot with Potent Ideology places two cells for each recruit success", Color.Event)
       2
     }
     else
       1
 
-    log(s"\n$Jihadist selects: ${andList(targets)}", Color.Event)
+    log(tr"\n$Jihadist selects: ${andList(targets)}", Color.Event)
     for (target <- targets) {
       addEventTarget(target)
       testCountry(target)
@@ -172,26 +172,26 @@ object Card_082 extends Card(82, "Jihadist Videos", Jihadist, 3, NoRemove, NoLap
 
     // Process all of the targets
     for (target <- targets) {
-      log(s"\nRecruit in $target")
+      log(tr"\nRecruit in $target")
       log(separator())
       val c = game.getCountry(target)
       val numCells = numCellsPerRecruit min game.cellsAvailable
       if (numCells == 0) {
-        log(s"No cells on the track.", Color.Event)
+        log(tr"No cells on the track.", Color.Event)
         addCadreToCountry(target)
       }
       else if (c.autoRecruit) {
-          log(s"Recruit succeeds automatically", Color.Event)
+          log(tr"Recruit succeeds automatically", Color.Event)
           addSleeperCellsToCountry(target, numCells)
       }
       else {
-        val die = getDieRoll("Enter event die roll: ", Some(role))
+        val die = getDieRoll(tr"Enter event die roll: ", Some(role))
         if (c.recruitSucceeds(die)) {
-          log(s"Recruit succeeds with a die roll of $die", Color.Event)
+          log(tr"Recruit succeeds with a die roll of $die", Color.Event)
           addSleeperCellsToCountry(target, numCells)
         }
         else {
-          log(s"Recruit fails with a die roll of $die", Color.Event)
+          log(tr"Recruit fails with a die roll of $die", Color.Event)
           addCadreToCountry(target)
         }
       }

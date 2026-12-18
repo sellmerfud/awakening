@@ -94,7 +94,7 @@ object Card_148 extends Card(148, "Tahrir Square", US, 2, NoRemove, NoLapsing, N
 
     if (getCandidates.nonEmpty) {
       val target = if (isHuman(role))
-        askCountry("Place 1 awakening marker in which country: ", getCandidates)
+        askCountry(tr"Place 1 awakening marker in which country: ", getCandidates)
       else
         USBot.markerAlignGovTarget(getCandidates).get
 
@@ -102,6 +102,6 @@ object Card_148 extends Card(148, "Tahrir Square", US, 2, NoRemove, NoLapsing, N
       addAwakeningMarker(target)
     }
     else
-      log("\nThere are no other countries that can take an awakening marker.", Color.Event)
+      log(tr"\nThere are no other countries that can take an awakening marker.", Color.Event)
   }
 }

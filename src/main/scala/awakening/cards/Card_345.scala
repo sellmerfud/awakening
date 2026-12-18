@@ -108,8 +108,8 @@ object Card_345 extends Card(345, "Operation Euphrates Shield", Unassociated, 2,
       val cellOK = game.getMuslim(target).totalCells > 0
       val miliiaOK = game.getMuslim(target).pieces.militia > 0
       val list = List(
-        choice(cellOK, Cell, "Remove a cell"),
-        choice(miliiaOK, Militia, "Remove a militia"),
+        choice(cellOK, Cell, tr"Remove a cell"),
+        choice(miliiaOK, Militia, tr"Remove a militia"),
       ).flatten
       if (role == US) list else list.reverse
     }
@@ -118,17 +118,17 @@ object Card_345 extends Card(345, "Operation Euphrates Shield", Unassociated, 2,
       val besiegedOK = game.getMuslim(target).canTakeBesiegedRegimeMarker
       val aidOK = game.getMuslim(target).canTakeAidMarker
       val list = List(
-        choice(aidOK, Aid, "Place an Aid marker"),
-        choice(besiegedOK, Besiege, "Place a Besieged Regime marker"),
+        choice(aidOK, Aid, tr"Place an Aid marker"),
+        choice(besiegedOK, Besiege, tr"Place a Besieged Regime marker"),
       ).flatten
       if (role == US) list else list.reverse
     }
 
     val (target, removeAction, placeAction) = role match {
       case _ if isHuman(role) =>
-        val target = askCountry("Which country: ", getCandidates)
-        val removeAction = askMenu("Choose one:", removeChoices(target)).headOption.getOrElse(Cell)
-        val placeAction  = askMenu("Choose one:", placeChoices(target)).head // can always place aid
+        val target = askCountry(tr"Which country: ", getCandidates)
+        val removeAction = askMenu(tr"Choose one:", removeChoices(target)).headOption.getOrElse(Cell)
+        val placeAction  = askMenu(tr"Choose one:", placeChoices(target)).head // can always place aid
         (target, removeAction, placeAction)
 
       case US =>

@@ -87,7 +87,7 @@ object Card_330 extends Card(330, "IRGC", Unassociated, 1, NoRemove, NoLapsing, 
   def executeEvent(role: Role): Unit =
     if (role == US) {
       val (target, (cell, sadr)) = if (isHuman(role)) {
-        val t = askCountry("Remove a cell from which country: ", getCandidates(role))
+        val t = askCountry(tr"Remove a cell from which country: ", getCandidates(role))
         (t, askCells(t, 1, true))
       }
       else  {
@@ -99,7 +99,7 @@ object Card_330 extends Card(330, "IRGC", Unassociated, 1, NoRemove, NoLapsing, 
     }
     else { // Jihadist
       val target = if (isHuman(role))
-        askCountry("Remove a militia from which country: ", getCandidates(role))
+        askCountry(tr"Remove a militia from which country: ", getCandidates(role))
       else
         JihadistBot.troopsMilitiaTarget(getCandidates(role)).get
 

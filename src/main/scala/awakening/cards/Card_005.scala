@@ -72,9 +72,9 @@ object Card_005 extends Card(5, "NEST", US, 1, Remove, NoLapsing) {
   def executeEvent(role: Role): Unit = {
     if (isHuman(US)) {
       addEventMarkersToCountry(UnitedStates, NEST)
-      log("\nPlots in the US are now placed face up", Color.Event)
+      log(tr"\nPlots in the US are now placed face up", Color.Event)
     }
     else
-      log("\nThis event has no effect for the US Bot", Color.Event)
+      log(tr"\nThis event has no effect for the US Bot", Color.Event)
   }
 }

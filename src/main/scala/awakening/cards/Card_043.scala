@@ -71,6 +71,6 @@ object Card_043 extends Card(43, "Patriot Act", US, 3, Remove, NoLapsing, NoAuto
   override
   def executeEvent(role: Role): Unit = {
     addEventMarkersToCountry(UnitedStates, PatriotAct)
-    log("\nThe United State is not adjacent to any country except Canada", Color.Event)
+    log(tr"\nThe United State is not adjacent to any country except Canada", Color.Event)
   }
 }

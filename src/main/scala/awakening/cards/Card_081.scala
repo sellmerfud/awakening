@@ -105,22 +105,22 @@ object Card_081 extends Card(81, "Foreign Fighters", Jihadist, 3, NoRemove, NoLa
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = if (isHuman(role)) {
-    val target = askCountry("Select country: ", getCandidates)
+    val target = askCountry(tr"Select country: ", getCandidates)
     addEventTarget(target)
-    log(s"\nJihadist selects $target as the event target.", Color.Info)
+    log(tr"\nJihadist selects $target as the event target.", Color.Info)
     val m = game.getMuslim(target)
     val numCells = 5 min game.cellsAvailable
     if (numCells > 0)
       addSleeperCellsToCountry(target, numCells)
     else
-      log(s"There are no cells available to place in $target")
+      log(tr"There are no cells available to place in $target")
 
     if (m.aidMarkers > 0)
       removeAidMarker(target, 1)
     else if (!m.besiegedRegime)
       addBesiegedRegimeMarker(target)
     else
-      log(s"No Aid marker present and already a besieged regime.", Color.Event)
+      log(tr"No Aid marker present and already a besieged regime.", Color.Event)
 
     if (jihadistChoosesToDeclareCaliphate(target, numCells))
       declareCaliphate(target)
@@ -146,19 +146,19 @@ object Card_081 extends Card(81, "Foreign Fighters", Jihadist, 3, NoRemove, NoLa
     }
 
     addEventTarget(target)
-    log(s"\nJihadist selects $target as the event target.", Color.Info)
+    log(tr"\nJihadist selects $target as the event target.", Color.Info)
     val m = game.getMuslim(target)
     if (numCells > 0)
       addSleeperCellsToCountry(target, numCells)
     else
-      log(s"There are no cells available to place in $target")
+      log(tr"There are no cells available to place in $target")
 
     if (m.aidMarkers > 0)
       removeAidMarker(target, 1)
     else if (!m.besiegedRegime)
       addBesiegedRegimeMarker(target)
     else
-      log(s"No Aid marker present and already a besieged regime.", Color.Event)
+      log(tr"No Aid marker present and already a besieged regime.", Color.Event)
 
     if (jihadistChoosesToDeclareCaliphate(target, numCells))
       declareCaliphate(target)

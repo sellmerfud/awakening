@@ -96,14 +96,14 @@ object Card_269 extends Card(269, "Air America", US, 3, NoRemove, NoLapsing, NoA
         choice(
           getNonCaliphateCandidates.nonEmpty,
           NonCaliphate,
-          "Remove up to 3 cells in Civil War/Regime Change countries"),
+          tr"Remove up to 3 cells in Civil War/Regime Change countries"),
         choice(
           getCaliphateCandidates.nonEmpty,
           Caliphate,
-          "Remove 4 cells total in Caliphate countries")
+          tr"Remove 4 cells total in Caliphate countries")
       ).flatten
 
-      val (candidates, maxCells, upto) = askMenu("Choose one:", choices).head match {
+      val (candidates, maxCells, upto) = askMenu(tr"Choose one:", choices).head match {
         case NonCaliphate => (getNonCaliphateCandidates, 3, true)
         case Caliphate    => (getCaliphateCandidates, 4, false)
       }

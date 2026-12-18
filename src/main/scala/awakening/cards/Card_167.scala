@@ -88,14 +88,14 @@ object Card_167 extends Card(167, "Houthi Rebels", Jihadist, 1, Remove, NoLapsin
         addSleeperCellsToCountry(Yemen, 2 min game.cellsAvailable)
       }
       else
-        log(s"\nThere are no cells available to place in $Yemen", Color.Event)
+        log(tr"\nThere are no cells available to place in $Yemen", Color.Event)
 
       if (game.getMuslim(Yemen).civilWar)
-        log(s"\n$Yemen is already in Civil War", Color.Event)
+        log(tr"\n$Yemen is already in Civil War", Color.Event)
       else
         startCivilWar(Yemen)
     }
     else
-      log(s"\n$Yemen already in Civil War and no available cells. The event has no effect.", Color.Event)
+      log(tr"\n$Yemen already in Civil War and no available cells. The event has no effect.", Color.Event)
   }
 }

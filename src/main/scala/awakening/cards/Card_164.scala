@@ -83,7 +83,7 @@ object Card_164 extends Card(164, "Bloody Thursday", Jihadist, 1, NoRemove, NoLa
       addGlobalEventMarker(BloodyThursday)
       if (getCandidates.nonEmpty) {
         val target = if (isHuman(role))
-          askCountry("Select country with awakening marker: ", getCandidates)
+          askCountry(tr"Select country with awakening marker: ", getCandidates)
         else
           JihadistBot.markerTarget(getCandidates).get
 
@@ -92,6 +92,6 @@ object Card_164 extends Card(164, "Bloody Thursday", Jihadist, 1, NoRemove, NoLa
       }
     }
     else
-      log("\nBloody Thursday already in effect and no awakening markers in play. The event has no effect.", Color.Event)
+      log(tr"\nBloody Thursday already in effect and no awakening markers in play. The event has no effect.", Color.Event)
   }
 }

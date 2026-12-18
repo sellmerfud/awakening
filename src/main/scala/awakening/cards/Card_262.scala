@@ -78,7 +78,7 @@ object Card_262 extends Card(262, "MOAB", US, 2, NoRemove, NoLapsing, NoAutoTrig
   override
   def executeEvent(role: Role): Unit = {
     val (target, (cell, sadr)) = if (isHuman(role)) {
-      val name = askCountry("Remove a cell from which country: ", getCandidates)
+      val name = askCountry(tr"Remove a cell from which country: ", getCandidates)
       (name, askCells(name, 1, true))
     }
     else {
@@ -91,7 +91,7 @@ object Card_262 extends Card(262, "MOAB", US, 2, NoRemove, NoLapsing, NoAutoTrig
     }
 
     if (game.getCountry(target).truce)
-      log(s"\nCannot remove cell from $target because it is under a TRUCE.", Color.Event)
+      log(tr"\nCannot remove cell from $target because it is under a TRUCE.", Color.Event)
     else {
       addEventTarget(target)
       removeCellsFromCountry(target, cell, sadr, addCadre = true)

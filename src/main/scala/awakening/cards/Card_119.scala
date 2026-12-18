@@ -84,14 +84,14 @@ object Card_119 extends Card(119, "Saleh", Unassociated, 3, NoRemove, NoLapsing,
 
     role match {
       case US if yemen.isIslamistRule =>
-        log(s"\nYemen is Islamist Rule.  The event has no effect.", Color.Event)
+        log(tr"\nYemen is Islamist Rule.  The event has no effect.", Color.Event)
 
       case US =>
         setAlignment(Yemen, Ally)
         addAidMarker(Yemen)
 
       case Jihadist if yemen.isAdversary && yemen.besiegedRegime =>
-        log(s"\nYemen is Adversary and has besieged regime marker. The event has no effect.", Color.Event)
+        log(tr"\nYemen is Adversary and has besieged regime marker. The event has no effect.", Color.Event)
 
       case Jihadist =>
         shiftAlignmentRight(Yemen)

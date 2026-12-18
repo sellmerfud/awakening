@@ -99,17 +99,17 @@ object Card_211 extends Card(211, "Smartphones", Unassociated, 1, NoRemove, NoLa
   override
   def executeEvent(role: Role): Unit = {
     if (lapsingEventInPlay(ArabWinter))
-      log(s"\nCannot place awakening/reaction markers. [Arab Winter]", Color.Event)
+      log(tr"\nCannot place awakening/reaction markers. [Arab Winter]", Color.Event)
     else if (getPlacementCandidates.isEmpty)
-      log(s"\nNone of the candidate countries can take awakening/reactions markers.", Color.Event)
+      log(tr"\nNone of the candidate countries can take awakening/reactions markers.", Color.Event)
     else {
       val (placementAction, target) = role match {
         case _ if isHuman(role) =>
           val choices = List(
-            addAwakeningMarker _ -> "Place awakening marker",
-            addReactionMarker _ -> "Place reaction marker")
+            addAwakeningMarker _ -> tr"Place awakening marker",
+            addReactionMarker _ -> tr"Place reaction marker")
           val orderedChoices = if (role == US) choices else choices.reverse
-          (askMenu("Choose one:", orderedChoices).head, askSimpleMenu("Select country:", getPlacementCandidates))
+          (askMenu(tr"Choose one:", orderedChoices).head, askSimpleMenu(tr"Select country:", getPlacementCandidates))
         case US =>
           (addAwakeningMarker _, USBot.markerAlignGovTarget(getPlacementCandidates).get)
         case Jihadist =>

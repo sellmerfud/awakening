@@ -98,20 +98,20 @@ object Card_234 extends Card(234, "Free Syrian Army", Unassociated, 3, Remove, N
     case object Cells extends Choice
     case object Militia extends Choice
     val choices = List(
-      Militia -> "Place 2 militia and 1 cell in Syria",
-      Cells   -> "Place 2 cells and 1 militia in Syria",
+      Militia -> tr"Place 2 militia and 1 cell in Syria",
+      Cells   -> tr"Place 2 cells and 1 militia in Syria",
     )
     val orderedChoices = if (role == US) choices else choices.reverse
 
     if (underTruce(Syria))
-      log(s"\nbCannot modify $Syria because it is under TRUCE.", Color.Event)
+      log(tr"\nbCannot modify $Syria because it is under TRUCE.", Color.Event)
     else {
       addEventTarget(Syria)
       startCivilWar(Syria)
   
       val (cells, militia) = role match {
         case _ if isHuman(role) =>
-          if (askMenu("Choose one:", choices).head == Cells)
+          if (askMenu(tr"Choose one:", choices).head == Cells)
             (2, 1)
           else
             (1, 2)
@@ -125,7 +125,7 @@ object Card_234 extends Card(234, "Free Syrian Army", Unassociated, 3, Remove, N
     }
     
     if (underTruce(Turkey))
-      log(s"\nbCannot modify $Turkey because it is under TRUCE.", Color.Event)
+      log(tr"\nbCannot modify $Turkey because it is under TRUCE.", Color.Event)
     else {
       addEventTarget(Turkey)
       addAidMarker(Turkey)

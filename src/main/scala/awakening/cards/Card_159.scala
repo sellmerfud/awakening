@@ -80,7 +80,7 @@ object Card_159 extends Card(159, "NATO", US, 3, NoRemove, NoLapsing, NoAutoTrig
       .find(_.hasMarker(NATO2))
       .map(_.name)
     val target = if (isHuman(role))
-      askCountry("Select country for NATO: ", getCandidates)
+      askCountry(tr"Select country for NATO: ", getCandidates)
     else
       USBot.deployToPriority(getCandidates).get
 
@@ -88,7 +88,7 @@ object Card_159 extends Card(159, "NATO", US, 3, NoRemove, NoLapsing, NoAutoTrig
     addAidMarker(target)
     currentNATO match {
       case Some(`target`) =>
-        log(s"NATO marker remains in $target")
+        log(tr"NATO marker remains in $target")
       case Some(current) =>
         removeEventMarkersFromCountry(current, NATO2)
         addEventMarkersToCountry(target, NATO2)

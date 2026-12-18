@@ -108,23 +108,23 @@ object Card_186 extends Card(186, "Boko Haram", Jihadist, 3, NoRemove, NoLapsing
     if (havePlots || haveCells) {
       if (isHuman(role)) {
         val choices = List(
-          choice(havePlots, PlacePlot,  "Place a level 2 or level 3 Plot in Nigeria"),
-          choice(haveCells, PlaceCells, "Place up to 3 cells in Nigeria")
+          choice(havePlots, PlacePlot,  tr"Place a level 2 or level 3 Plot in Nigeria"),
+          choice(haveCells, PlaceCells, tr"Place up to 3 cells in Nigeria")
         ).flatten
 
-        askMenu("Choose one:", choices).head match {
+        askMenu(tr"Choose one:", choices).head match {
           case PlacePlot =>
             val options = List(Plot2, Plot3).filter(game.availablePlots.contains)
             val plot = if (options.size == 1)
               options.head
             else
-              askSimpleMenu("Place which plot:", options)
+              askSimpleMenu(tr"Place which plot:", options)
 
             addAvailablePlotToCountry(Nigeria, plot)
 
           case PlaceCells =>
             val maxCells = 3 min game.cellsAvailable
-            val num = askInt("\nPlace how many cells", 1, maxCells, Some(maxCells))
+            val num = askInt(tr"\nPlace how many cells", 1, maxCells, Some(maxCells))
             addSleeperCellsToCountry(Nigeria, num)
 
             if (jihadistChoosesToDeclareCaliphate(Nigeria, num))
@@ -169,22 +169,22 @@ object Card_186 extends Card(186, "Boko Haram", Jihadist, 3, NoRemove, NoLapsing
       }
     }
     else
-      log(s"No available $Plot2, $Plot3, or cells.  The event has no effect. ", Color.Event)
+      log(tr"No available $Plot2, $Plot3, or cells.  The event has no effect. ", Color.Event)
 
     if (isHuman(role)) {
       if (hasCardInHand(role)) {
-        log("\nJihadist player may return Boko Haram to hand by discarding", Color.Event)
-        log("a non-US associated 3 Ops card", Color.Event)
-          if (askYorN("\nDo you wish to discard a non-US associated 3 Ops card? (y/n) ")) {
+        log(tr"\nJihadist player may return Boko Haram to hand by discarding", Color.Event)
+        log(tr"a non-US associated 3 Ops card", Color.Event)
+          if (askYorN(tr"\nDo you wish to discard a non-US associated 3 Ops card? (y/n) ")) {
           if (askCardsDrawnFull(
             role, 1, List(FromDiscard), lessOk = true, opsRequired = Set(3), assocRequired = Set(Jihadist, Unassociated)).nonEmpty)
               setIgnoreDiscardAtEndOfTurn(true)
         }
       }
       else
-        log("\nThe Jihadist player does not have a card to discard")
+        log(tr"\nThe Jihadist player does not have a card to discard")
     }
     else
-      log("\nThe Jihadist Bot does not return the Boko Haram card to hand.", Color.Event)
+      log(tr"\nThe Jihadist Bot does not return the Boko Haram card to hand.", Color.Event)
   }
 }

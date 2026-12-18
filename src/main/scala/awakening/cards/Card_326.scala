@@ -75,11 +75,11 @@ object Card_326 extends Card(326, "Filibuster/Nuclear Option", Unassociated, 1, 
   override
   def executeEvent(role: Role): Unit = {
     val choices = List(
-      setTrumpTweetsON _ -> "Set Trump Tweets ON",
-      setTrumpTweetsOFF _ -> "Set Trump Tweets OFF")
+      setTrumpTweetsON _ -> tr"Set Trump Tweets ON",
+      setTrumpTweetsOFF _ -> tr"Set Trump Tweets OFF")
 
       val setTrumpTweetsAction = role match {
-        case _ if isHuman(role) => askMenu("Choose one: ", choices).head
+        case _ if isHuman(role) => askMenu(tr"Choose one: ", choices).head
         case US => setTrumpTweetsON _
         case Jihadist => setTrumpTweetsOFF _
       }

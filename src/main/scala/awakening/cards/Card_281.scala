@@ -84,7 +84,7 @@ object Card_281 extends Card(281, "Drone Swarms", Jihadist, 1, NoRemove, NoLapsi
   def executeEvent(role: Role): Unit = {
     if (game.availablePlots.contains(Plot1)) {
       val target = if (isHuman(role))
-        askCountry("Place plot in which country: ", getCandidates)
+        askCountry(tr"Place plot in which country: ", getCandidates)
       else if (game.botEnhancements)
         JihadistBot.topPriority(game.getCountries(getCandidates), enhBotPriorities)
           .map(_.name)
@@ -96,6 +96,6 @@ object Card_281 extends Card(281, "Drone Swarms", Jihadist, 1, NoRemove, NoLapsi
       addAvailablePlotToCountry(target, Plot1, visible = true)
     }
     else
-      log("\nThere is no available level 1 plot.  The event has no effect.", Color.Event)
+      log(tr"\nThere is no available level 1 plot.  The event has no effect.", Color.Event)
   }
 }

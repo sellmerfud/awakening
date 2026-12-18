@@ -107,17 +107,17 @@ object Card_197 extends Card(197, "Unconfirmed", Jihadist, 3, Remove, NoLapsing,
   def executeEvent(role: Role): Unit = {
     // See Event Instructions table
     if (getRemovedCandidates.isEmpty && game.prestige == 1) {
-      log("\nNone of the listed cards is in the removed cards pile and US prestige is 1.", Color.Event)
-      log("The event has no effect.", Color.Event)
+      log(tr"\nNone of the listed cards is in the removed cards pile and US prestige is 1.", Color.Event)
+      log(tr"The event has no effect.", Color.Event)
     }
     else {
       if (getRemovedCandidates.nonEmpty) {
-        log(s"\nThe $role player draws one of the listed cards from the removed pile:", Color.Event)
+        log(tr"\nThe $role player draws one of the listed cards from the removed pile:", Color.Event)
         if (isHuman(role)) {
           askCardDrawnFromRemovedPile(role, only = getRemovedCandidates.toSet)
             .map(deck(_).numAndName)
             .foreach { cardDisplay =>
-              log(s"\nAdd $cardDisplay to your hand.", Color.Event)
+              log(tr"\nAdd $cardDisplay to your hand.", Color.Event)
             }
         }
         else {
@@ -126,15 +126,15 @@ object Card_197 extends Card(197, "Unconfirmed", Jihadist, 3, Remove, NoLapsing,
           else
             getRemovedCandidates.head // Standard Bot takes the card closest to the top of the removed pile.
           processCardDrawn(role, cardNum, FromRemoved)       
-          log(s"\nTake [${cardNumAndName(cardNum)}] from the removed pile and", Color.Event)
+          log(tr"\nTake [${cardNumAndName(cardNum)}] from the removed pile and", Color.Event)
           if (role == Jihadist && game.botEnhancements)
-            log(s"shuffle it into the $role hand.", Color.Event)
+            log(tr"shuffle it into the $role hand.", Color.Event)
           else
-            log(s"place it on top of the $role hand.", Color.Event)
+            log(tr"place it on top of the $role hand.", Color.Event)
         }
       }
       else
-        log("\nNone of the listed cards is in the removed cards pile.", Color.Event)
+        log(tr"\nNone of the listed cards is in the removed cards pile.", Color.Event)
 
       decreasePrestige(1)
     }

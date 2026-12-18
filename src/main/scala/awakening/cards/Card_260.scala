@@ -90,7 +90,7 @@ object Card_260 extends Card(260, "Imran Khan", US, 2, Remove, NoLapsing, NoAuto
   def executeEvent(role: Role): Unit = {
     testCountry(Pakistan) // Event specifically says to test
     if (game.getMuslim(Pakistan).isGood)
-      log("\nPakistan is at Good governance. The event has no effect.", Color.Event)
+      log(tr"\nPakistan is at Good governance. The event has no effect.", Color.Event)
     else
       improveGovernance(Pakistan, 1, true)
   }

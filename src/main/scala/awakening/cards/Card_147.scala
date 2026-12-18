@@ -87,7 +87,7 @@ object Card_147 extends Card(147, "Strike Eagle", US, 2, NoRemove, NoLapsing, No
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Select country: ", getCandidates)
+      askCountry(tr"Select country: ", getCandidates)
     else
       USBot.disruptPriority(getCandidates).get
 

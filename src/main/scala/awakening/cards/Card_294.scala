@@ -77,12 +77,12 @@ object Card_294 extends Card(294, "Barcelona Bombs", Jihadist, 2, Remove, NoLaps
 
     addEventTarget(Spain)
     if (maxPlots == 0 && game.getNonMuslim(Spain).isTested)
-      log("\nSpain not unmarked and no level 1 plots available. The event has no effect.", Color.Event)
+      log(tr"\nSpain not unmarked and no level 1 plots available. The event has no effect.", Color.Event)
     else {
       val numPlots = if (isBot(role) || maxPlots == 1)
         maxPlots
       else
-        askInt(s"Place how many Level 1 plots in $Spain", 1, maxPlots, Some(maxPlots))
+        askInt(tr"Place how many Level 1 plots in $Spain", 1, maxPlots, Some(maxPlots))
 
       testCountry(Spain) // Event specifically says to test
       for (i <- 1 to numPlots)

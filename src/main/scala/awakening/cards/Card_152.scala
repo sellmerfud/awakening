@@ -90,8 +90,8 @@ object Card_152 extends Card(152, "Congress Acts", US, 3, NoRemove, NoLapsing, N
 
     if (isHuman(role)) {
       if (game.troopsAvailable >= 6 && getCivilWars.nonEmpty) {
-        val target = askCountry("Select country: ", getCivilWars)
-        val numTroops = askInt("Deploy how many troops from the track", 6, game.troopsAvailable, Some(6))
+        val target = askCountry(tr"Select country: ", getCivilWars)
+        val numTroops = askInt(tr"Deploy how many troops from the track", 6, game.troopsAvailable, Some(6))
         addEventTarget(target)
         performRegimeChange("track", target, numTroops)
       }

@@ -107,38 +107,38 @@ object Card_331 extends Card(331, "JASTA", Unassociated, 1, Remove, NoLapsing, N
 
     val candidates = shiftCandidates()
     if (candidates.isEmpty)
-      log(s"\nNone of the candidate countries can be shifted towards Adversary.", Color.Info)
+      log(tr"\nNone of the candidate countries can be shifted towards Adversary.", Color.Info)
     else {
       val target = if (isHuman(role))
-        askCountry("Select country to shift toward Adversary: ", candidates)
+        askCountry(tr"Select country to shift toward Adversary: ", candidates)
       else
         JihadistBot.alignGovTarget(enhJihadBotCandidates).get
       shiftAlignmentRight(target)
     }
     
     if (targetCards.isEmpty)
-      log(s"\nNone of the cards targeted by the event are in the draw pile.", Color.Info)
+      log(tr"\nNone of the cards targeted by the event are in the draw pile.", Color.Info)
     else {
       // This event is only playable by the Human player, and the Bot's hand is not
       // inspected, so the Bot is never forced to discard cards.  The Human player
       // must still discard any of the target cards.
 
       if (hasCardInHand(game.humanRole)) {
-        displayLine(s"\nYou (${game.humanRole}) must discard from your hand any of the cards mentioned in the event.", Color.Info)
+        displayLine(tr"\nYou (${game.humanRole}) must discard from your hand any of the cards mentioned in the event.", Color.Info)
         askCardsDiscarded(game.humanRole, targetCards.size, only = targetCards, lessOk = true)
       }
       else
-        log(s"\nThe ${game.humanRole} does not have a card to discard.", Color.Event)
+        log(tr"\nThe ${game.humanRole} does not have a card to discard.", Color.Event)
   
       if (game.botRole == Jihadist && game.botEnhancements && hasCardInHand(game.botRole) && targetCards.nonEmpty) {
-        displayLine(s"\nInspect the ${game.botRole} Bot's hand and discard any of the cards mentioned in the event.", Color.Info)
+        displayLine(tr"\nInspect the ${game.botRole} Bot's hand and discard any of the cards mentioned in the event.", Color.Info)
         askCardsDiscarded(game.botRole, targetCards.size, only = targetCards, lessOk = true)
-        displayLine(s"\nShuffle the ${game.botRole} Bot's hand.", Color.Info)
+        displayLine(tr"\nShuffle the ${game.botRole} Bot's hand.", Color.Info)
 
       }
       else {
-        log(s"\nIn the solitaire game you may not inspect the ${game.botRole} Bot's hand", Color.Info)
-        log(s"so the ${game.botRole} Bot does not discard andy cards.", Color.Info)
+        log(tr"\nIn the solitaire game you may not inspect the ${game.botRole} Bot's hand", Color.Info)
+        log(tr"so the ${game.botRole} Bot does not discard andy cards.", Color.Info)
       }
     }
   }

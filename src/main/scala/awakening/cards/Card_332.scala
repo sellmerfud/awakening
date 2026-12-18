@@ -83,20 +83,20 @@ object Card_332 extends Card(332, "Khan Shaykhun Chemical Attack", Unassociated,
   override
   def executeEvent(role: Role): Unit = role match {
     case _ if game.getMuslim(Syria).truce =>
-      log(s"\nCannot modify $Syria because it is under TRUCE.", Color.Event)
+      log(tr"\nCannot modify $Syria because it is under TRUCE.", Color.Event)
     case US =>
       addEventTarget(Syria)
       val numWMDs = game.getMuslim(Syria).wmdCache
       if (numWMDs > 0)
         removeCachedWMD(Syria, numWMDs)
       else
-        log("\nThe are no unavailable WMD plots in Syria.", Color.Event)
+        log(tr"\nThe are no unavailable WMD plots in Syria.", Color.Event)
 
     case Jihadist =>
       addEventTarget(Syria)
       if (game.getMuslim(Syria).pieces.militia > 0)
         removeMilitiaFromCountry(Syria, 1)
       else
-        log("\nThere are no militia in Syria.", Color.Event)
+        log(tr"\nThere are no militia in Syria.", Color.Event)
   }
 }

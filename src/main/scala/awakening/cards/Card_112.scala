@@ -92,6 +92,6 @@ object Card_112 extends Card(112, "Bin Ladin", Unassociated, 3, USRemove, NoLaps
         decreasePrestige(amount)
 
       case _ =>
-        log("\nThe event has no effect.", Color.Event)
+        log(tr"\nThe event has no effect.", Color.Event)
   }
 }

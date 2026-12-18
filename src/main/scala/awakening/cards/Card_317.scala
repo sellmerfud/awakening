@@ -83,7 +83,7 @@ object Card_317 extends Card(317, "Qatari Crisis", Jihadist, 3, Remove, NoLapsin
   override
   def executeEvent(role: Role): Unit = {
     if (game.getMuslim(GulfStates).truce)
-      log(s"\nCannot affect $GulfStates because it is under TRUCE.", Color.Event)
+      log(tr"\nCannot affect $GulfStates because it is under TRUCE.", Color.Event)
     else {
       addEventTarget(GulfStates)
       testCountry(GulfStates) // Event specifically says to test
@@ -96,10 +96,10 @@ object Card_317 extends Card(317, "Qatari Crisis", Jihadist, 3, Remove, NoLapsin
           case object Worsen extends Choice
           case object Shift extends Choice
           val choices = List(
-            choice(gulfStates.isGood || gulfStates.isFair, Worsen, "Worsen governance of Gulf States"),
-            choice(!gulfStates.isAdversary, Shift,  "Shift alignment of Gulf States towards Adversary")
+            choice(gulfStates.isGood || gulfStates.isFair, Worsen, tr"Worsen governance of Gulf States"),
+            choice(!gulfStates.isAdversary, Shift,  tr"Shift alignment of Gulf States towards Adversary")
           ).flatten
-          askMenu("Choose one:", choices).head match {
+          askMenu(tr"Choose one:", choices).head match {
             case Worsen => worsenGovernance(GulfStates, 1, canShiftToIR = false)
             case Shift  => shiftAlignmentRight(GulfStates)
           }
@@ -118,7 +118,7 @@ object Card_317 extends Card(317, "Qatari Crisis", Jihadist, 3, Remove, NoLapsin
       }
     }
 
-    log("\nIran, Gulf States, Saudi Arabia and Yemen are all now adjacent.", Color.Event)
+    log(tr"\nIran, Gulf States, Saudi Arabia and Yemen are all now adjacent.", Color.Event)
     evaluateCaliphateChanges {
       addGlobalEventMarker(QatariCrisis)
     }

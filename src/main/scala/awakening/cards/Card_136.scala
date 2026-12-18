@@ -86,11 +86,11 @@ object Card_136 extends Card(136, "Factional Infighting", US, 2, NoRemove, NoLap
   def executeEvent(role: Role): Unit = {
     val candidates = getCandidates
     if (candidates.isEmpty && game.funding == 1)
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
     else {
       if (candidates.nonEmpty) {
         val target = if (isHuman(role))
-          askCountry("Select a country: ", candidates)
+          askCountry(tr"Select a country: ", candidates)
         else
           USBot.disruptPriority(USBot.highestCellsMinusTandM(candidates)).get
 

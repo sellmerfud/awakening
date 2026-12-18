@@ -73,9 +73,9 @@ object Card_047 extends Card(47, "The door of Itjihad was closed", US, 3, NoRemo
     // The code will handle the Bot not play non-US events
     // because the card will be noted as Lapsing.
     if (isHuman(role))
-      log(s"On $Jihadist action phases this turn, non-$US events are not playable.")
+      log(tr"On $Jihadist action phases this turn, non-$US events are not playable.")
     else {
-      log(s"You ($Jihadist) must select cards to play randomly from your hand")
+      log(tr"You ($Jihadist) must select cards to play randomly from your hand")
     }
   }
 }

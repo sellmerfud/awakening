@@ -76,7 +76,7 @@ object Card_134 extends Card(134, "Civil Resistance", US, 2, NoRemove, NoLapsing
     val sunnis = countryNames(game.muslims.filter(m => !m.truce && m.isSunni && m.canTakeAwakeningOrReactionMarker))
     if (sunnis.nonEmpty) {  // This should never happen, but let's be defensive
       val sunniTarget = if (isHuman(role))
-        askCountry("Select a Sunni country: ", sunnis)
+        askCountry(tr"Select a Sunni country: ", sunnis)
       else
         USBot.markerAlignGovTarget(sunnis).get
 
@@ -92,7 +92,7 @@ object Card_134 extends Card(134, "Civil Resistance", US, 2, NoRemove, NoLapsing
       if (game.manualDieRolls) {
         val candidates = countryNames(randomShiaMixList.filter(shiaMixTest))
         val shiaMix = askCountry(
-          "Select \"Random Shia Mix\" country to receive Awakening marker: ",
+          tr"Select \"Random Shia Mix\" country to receive Awakening marker: ",
           candidates,
           allowAbort = true)
         println()
@@ -118,6 +118,6 @@ object Card_134 extends Card(134, "Civil Resistance", US, 2, NoRemove, NoLapsing
     }
 
     if (!markerPlaced)
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
   }
 }

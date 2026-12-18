@@ -80,10 +80,10 @@ object Card_255 extends Card(255, "Western Arms Sales", US, 1, NoRemove, NoLapsi
 
     val opsInReserve = game.reserves.us
     println()
-    println(s"You have ${opsString(opsInReserve)} in reserve.")
-    val ops = if (askYorN(s"Do you wish to add them for this operation? (y/n) ")) {
+    println(tr"You have ${opsString(opsInReserve)} in reserve.")
+    val ops = if (askYorN(tr"Do you wish to add them for this operation? (y/n) ")) {
       println()
-      log(s"\n$US player expends their reserves of ${opsString(opsInReserve)}", Color.Event)
+      log(tr"\n$US player expends their reserves of ${opsString(opsInReserve)}", Color.Event)
       game = game.copy(reserves = game.reserves.copy(us = 0))
       opsInReserve + 1
     }

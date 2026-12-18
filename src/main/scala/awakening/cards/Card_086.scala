@@ -102,19 +102,19 @@ object Card_086 extends Card(86, "Lebanon War", Jihadist, 3, NoRemove, NoLapsing
   def executeEvent(role: Role): Unit = {
     if (hasCardInHand(US)) {
       if (isHuman(role))
-        log(s"\nDiscard the top card of the $US Bot's hand", Color.Event)
+        log(tr"\nDiscard the top card of the $US Bot's hand", Color.Event)
       else
-        log(s"\nYou ($US) must randomly discard one card", Color.Event)
+        log(tr"\nYou ($US) must randomly discard one card", Color.Event)
       askCardsDiscarded(US, 1)
     }
     else
-      log(s"\nThe $US does not have a card to discard.", Color.Event)
+      log(tr"\nThe $US does not have a card to discard.", Color.Event)
     decreasePrestige(1)
 
     if (game.cellsAvailable > 0) {
       val candidates = countryNames(game.muslims.filter(isCandidate))
       val name = if (isHuman(role))
-        askCountry("Select a Shia-Mix country: ", candidates)
+        askCountry(tr"Select a Shia-Mix country: ", candidates)
       else if (game.botEnhancements)
         enhBotShiaMixTarget
       else
@@ -125,6 +125,6 @@ object Card_086 extends Card(86, "Lebanon War", Jihadist, 3, NoRemove, NoLapsing
       addSleeperCellsToCountry(name, 1)
     }
     else
-      log("\nNo cells available to place in a Shia-Mix country", Color.Event)
+      log(tr"\nNo cells available to place in a Shia-Mix country", Color.Event)
   }
 }

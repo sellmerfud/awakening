@@ -86,7 +86,7 @@ object Card_113 extends Card(113, "Darfur", Unassociated, 3, NoRemove, NoLapsing
       shiftAlignmentLeft(Sudan)
     }
     else if (game.getMuslim(Sudan).isAdversary && game.getMuslim(Sudan).besiegedRegime)
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
     else {
       addBesiegedRegimeMarker(Sudan)
       shiftAlignmentRight(Sudan)

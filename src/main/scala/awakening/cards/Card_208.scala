@@ -83,6 +83,6 @@ object Card_208 extends Card(208, "Kinder - Gentler", Unassociated, 1, NoRemove,
       decreasePrestige(1)
     }
     else
-      log("\nTroop commitment is at \"War\". The event has no effect", Color.Event)
+      log(tr"\nTroop commitment is at \"War\". The event has no effect", Color.Event)
   }
 }

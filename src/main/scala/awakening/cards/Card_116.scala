@@ -100,21 +100,21 @@ object Card_116 extends Card(116, "KSM", Unassociated, 3, USRemove, NoLapsing, N
         for (plot <- c.plots)
           performAlert(name, plot)
       }
-      log(s"\nThe $role player draws two cards.", Color.Event)
+      log(tr"\nThe $role player draws two cards.", Color.Event)
       askMultipleCardsDrawnFromDrawPile(role, 2) match {
         case Nil =>
         case cards =>
           val cardDisplay = andList(cards.map(deck(_).numAndName))
           if (isHuman(role))
-            log(s"\nAdd $cardDisplay to your hand.", Color.Event)
+            log(tr"\nAdd $cardDisplay to your hand.", Color.Event)
           else if (role == Jihadist && game.botEnhancements)
-            log(s"\nShuffle $cardDisplay into the $role Bot's hand.", Color.Event)
+            log(tr"\nShuffle $cardDisplay into the $role Bot's hand.", Color.Event)
           else 
-            log(s"\nPlace $cardDisplay on top of the $role Bot's hand.", Color.Event)
+            log(tr"\nPlace $cardDisplay on top of the $role Bot's hand.", Color.Event)
       }
 
     case Jihadist if game.availablePlots.isEmpty =>
-      log("\nThere are no available plots. The event has no effect.", Color.Event)
+      log(tr"\nThere are no available plots. The event has no effect.", Color.Event)
 
     case Jihadist =>
       lazy val enhBotTarget = if (game.botEnhancements)
@@ -123,7 +123,7 @@ object Card_116 extends Card(116, "KSM", Unassociated, 3, USRemove, NoLapsing, N
         None
 
       val (name, plot) = if (isHuman(role)) {
-        val name = askCountry("Select country: ", getJihadistCandidates)
+        val name = askCountry(tr"Select country: ", getJihadistCandidates)
         (name, askAvailablePlots(1, ops = 3).head)
       }
       else if (enhBotTarget.nonEmpty)

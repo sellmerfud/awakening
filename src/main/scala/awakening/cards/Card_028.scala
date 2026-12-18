@@ -74,11 +74,11 @@ object Card_028 extends Card(28, "Sharia", US, 2, NoRemove, NoLapsing, NoAutoTri
   override
   def executeEvent(role: Role): Unit = getCandidates match {
     case Nil =>
-      log(s"The event has no effect.", Color.Event)
-      log(s"There are no Besieged Regime markers on the map.", Color.Event)
+      log(tr"The event has no effect.", Color.Event)
+      log(tr"There are no Besieged Regime markers on the map.", Color.Event)
     case candidates =>
       val name = if (isHuman(role))
-        askCountry("Select country with besieged regime: ", candidates)
+        askCountry(tr"Select country with besieged regime: ", candidates)
       else
         USBot.markerAlignGovTarget(candidates).get
       addEventTarget(name)

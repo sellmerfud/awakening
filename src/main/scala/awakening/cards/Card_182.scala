@@ -96,8 +96,8 @@ object Card_182 extends Card(182, "Paris Attacks", Jihadist, 2, NoRemove, NoLaps
     val countries = List(UnitedStates, Canada, UnitedKingdom, Benelux, France)
     val validSchengen = Schengen.filter(isHard)
     println()
-    val tanDie     = getDieRoll("Enter tan die: ", Some(role))
-    val blackDie   = getDieRoll("Enter black die: ", Some(role))
+    val tanDie     = getDieRoll(tr"Enter tan die: ", Some(role))
+    val blackDie   = getDieRoll(tr"Enter black die: ", Some(role))
     val (plots, activeCells) = blackDie match {
       case 1 => (Plot1::Plot2::Nil, 0)
       case 2 => (Plot3::Nil, 2)
@@ -123,25 +123,25 @@ object Card_182 extends Card(182, "Paris Attacks", Jihadist, 2, NoRemove, NoLaps
           addAvailablePlotToCountry(name, p, visible = true)
         }
         else
-          log(s"\nThere is not an available $p to place", Color.Event)
+          log(tr"\nThere is not an available $p to place", Color.Event)
         placePlots(name, ps)
     }
 
 
-    log(s"\nTan die: $tanDie,  Black die: $blackDie", Color.Event)
+    log(tr"\nTan die: $tanDie,  Black die: $blackDie", Color.Event)
     val target = getTarget(countries.drop(tanDie - 1)).map {
       case "Schengen" if isHuman(role) =>
-        askCountry("Choose a Hard Schengen country: ", validSchengen)
+        askCountry(tr"Choose a Hard Schengen country: ", validSchengen)
       case "Schengen" => JihadistBot.plotPriority(validSchengen).get
       case name => name
     }
 
     target match {
       case None =>
-        log("\nNo Hard country was selected for the Paris Attacks event", Color.Event)
+        log(tr"\nNo Hard country was selected for the Paris Attacks event", Color.Event)
       case Some(name) =>
         addEventTarget(name)
-        log(s"\n$name is the target of the Paris Attacks event")
+        log(tr"\n$name is the target of the Paris Attacks event")
         log(separator())
         placePlots(name, plots)
         if (activeCells > 0) {
@@ -149,7 +149,7 @@ object Card_182 extends Card(182, "Paris Attacks", Jihadist, 2, NoRemove, NoLaps
           if (numCells > 0)
             addActiveCellsToCountry(name, activeCells min game.cellsAvailable)
           else
-            log("\nThere are no available cells to place", Color.Event)
+            log(tr"\nThere are no available cells to place", Color.Event)
         }
     }
   }

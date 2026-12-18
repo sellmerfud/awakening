@@ -86,11 +86,11 @@ object Card_224 extends Card(224, "Je Suis Charlie", Unassociated, 2, NoRemove, 
     if (role == US) {
       val nonSchengen = countryNames(game.nonMuslims.filter(n => n.canChangePosture && !n.isSchengen))
       if (isHuman(role)) {
-        val schengen  = askCountry("\nSelect posture of which Schengen country: ", Schengen)
+        val schengen  = askCountry(tr"\nSelect posture of which Schengen country: ", Schengen)
         addEventTarget(schengen)
         setCountryPosture(schengen, askPosture(schengen))
 
-        val other  = askCountry("Select posture of which non-Schengen country: ", nonSchengen)
+        val other  = askCountry(tr"Select posture of which non-Schengen country: ", nonSchengen)
         addEventTarget(other)
         setCountryPosture(other, askPosture(other))
       }
@@ -131,19 +131,19 @@ object Card_224 extends Card(224, "Je Suis Charlie", Unassociated, 2, NoRemove, 
         case object Prestige extends Choice
         val canPosture = (game.usPosture == game.worldPosture)
         val choices = List(
-          choice(canPosture,        Posture , "Set US posture to opposite of World"),
-          choice(game.prestige > 1, Prestige, "Reduce US prestige by 1/2 die roll (rounded up)")
+          choice(canPosture,        Posture , tr"Set US posture to opposite of World"),
+          choice(game.prestige > 1, Prestige, tr"Reduce US prestige by 1/2 die roll (rounded up)")
         ).flatten
 
         if (choices.isEmpty)
-          log("\nThe event has no effect.", Color.Event)
+          log(tr"\nThe event has no effect.", Color.Event)
         else {
-          askMenu("Choose one:", choices).head match {
+          askMenu(tr"Choose one:", choices).head match {
             case Posture  =>
               setUSPosture(oppositePosture(game.worldPosture))
             case Prestige =>
-              val die = getDieRoll("Enter prestige die roll: ", Some(role))
-              log(s"\nDie roll for prestige loss: $die", Color.Event)
+              val die = getDieRoll(tr"Enter prestige die roll: ", Some(role))
+              log(tr"\nDie roll for prestige loss: $die", Color.Event)
               decreasePrestige((die + 1)/ 2)
           }
         }
@@ -153,8 +153,8 @@ object Card_224 extends Card(224, "Je Suis Charlie", Unassociated, 2, NoRemove, 
         if (game.usPosture == game.worldPosture)
           setUSPosture(oppositePosture(game.usPosture))
         else {
-          val die = getDieRoll("Enter prestige die roll: ")
-          log(s"\nDie roll for prestige loss: $die", Color.Event)
+          val die = getDieRoll(tr"Enter prestige die roll: ")
+          log(tr"\nDie roll for prestige loss: $die", Color.Event)
           decreasePrestige((die + 1)/ 2)
         }
       }
@@ -163,8 +163,8 @@ object Card_224 extends Card(224, "Je Suis Charlie", Unassociated, 2, NoRemove, 
         if (game.usPosture == Hard && game.worldPosture == Hard)
           setUSPosture(Soft)
         else {
-          val die = getDieRoll("Enter prestige die roll: ")
-          log(s"\nDie roll for prestige loss: $die", Color.Event)
+          val die = getDieRoll(tr"Enter prestige die roll: ")
+          log(tr"\nDie roll for prestige loss: $die", Color.Event)
           decreasePrestige((die + 1)/ 2)
         }
       }

@@ -84,8 +84,8 @@ object Card_070 extends Card(70, "Lashkar-e-Tayyiba", Jihadist, 2, NoRemove, NoL
     else if (isBot(role))
       JihadistBot.cellPlacementPriority(false)(candidates).toList
     else {
-      displayLine("\nThere is only one cell available to be placed", Color.Event)
-      askCountry("Select country for cell: ", candidates)::Nil
+      displayLine(tr"\nThere is only one cell available to be placed", Color.Event)
+      askCountry(tr"Select country for cell: ", candidates)::Nil
     }
 
     if (targets.nonEmpty)
@@ -94,6 +94,6 @@ object Card_070 extends Card(70, "Lashkar-e-Tayyiba", Jihadist, 2, NoRemove, NoL
         addSleeperCellsToCountry(name, 1)
       }
     else
-      log(s"\nThere are no available cells. The event has no effect.", Color.Event)
+      log(tr"\nThere are no available cells. The event has no effect.", Color.Event)
   }
 }

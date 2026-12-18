@@ -107,7 +107,7 @@ object Card_270 extends Card(270, "Deep State", US, 3, Remove, NoLapsing, NoAuto
     // When triggered during US turn the Bot's perferred candidates
     // may not be available.
     val target = if (isHuman(role))
-      askCountry("Which country: ", getCandidates)
+      askCountry(tr"Which country: ", getCandidates)
     else if (getBotCandidates.nonEmpty)
       getBotTarget(getBotCandidates)
     else
@@ -117,12 +117,12 @@ object Card_270 extends Card(270, "Deep State", US, 3, Remove, NoLapsing, NoAuto
     println()
     addEventTarget(target)
     if (m.isGood)
-      log(s"\nCannot improve governance of $target. Already at Good.", Color.Event)
+      log(tr"\nCannot improve governance of $target. Already at Good.", Color.Event)
     else
       improveGovernance(target, 1, true)
     game.usPosture match {
       case Soft if m.alignment == Adversary =>
-        log(s"\nCannot shift alignment of $target. Already at Adversary.", Color.Event)
+        log(tr"\nCannot shift alignment of $target. Already at Adversary.", Color.Event)
       case Soft =>
         shiftAlignmentRight(target)
       case _ =>

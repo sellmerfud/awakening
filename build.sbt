@@ -22,8 +22,11 @@ lazy val awakening = (project in file("."))
     description := "A scala implementation of the solo AI for Labyrinth The Awakening",
     libraryDependencies ++= Seq(
       "org.scala-lang.modules" %% "scala-parser-combinators" % "2.4.0",
-      "org.sellmerfud" %% "optparse" % "2.2"
+      "org.sellmerfud" %% "optparse" % "2.2",
+      "org.scalameta" %% "munit" % "1.3.7" % Test
     ),
+    // The tests change the global language setting, so run them one at a time.
+    Test / parallelExecution := false,
     sourceOther := sourceDirectory.value / "other",
     Compile / resourceGenerators += Def.task {
       val versFile = (Compile / resourceManaged).value / "version"

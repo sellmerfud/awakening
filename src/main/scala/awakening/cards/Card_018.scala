@@ -75,17 +75,17 @@ object Card_018 extends Card(18, "Intel Community", US, 2, NoRemove, NoLapsing, 
     // Will only be played by the Bot if it was triggered during US player turn.
     // For now, we just treat is as having no effect.
     if (isBot(role))
-      log(s"\nThe $US Bot treats this event as unplayable.  It has no effect.", Color.Event)
+      log(tr"\nThe $US Bot treats this event as unplayable.  It has no effect.", Color.Event)
     else {
       if (game.botEnhancements)
-        log(s"\nYou may inspect the $Jihadist Bot's hand and then shuffle it.", Color.Event)
+        log(tr"\nYou may inspect the $Jihadist Bot's hand and then shuffle it.", Color.Event)
       else
-        log("US player does not inspect the Jihadist hand in the solo game.", Color.Event)
+        log(tr"US player does not inspect the Jihadist hand in the solo game.", Color.Event)
   
       // US player conducts a 1 Op operations.
-      log("\nUS player conducts an operation with 1 Op")
+      log(tr"\nUS player conducts an operation with 1 Op")
       humanExecuteOperation(1)
-      if (hasCardInHand(US) && askYorN("Do you wish to play an extra card now during this action phase? (y/n) ")) {
+      if (hasCardInHand(US) && askYorN(tr"Do you wish to play an extra card now during this action phase? (y/n) ")) {
         println()
         usCardPlay(None, additional = true)
       }

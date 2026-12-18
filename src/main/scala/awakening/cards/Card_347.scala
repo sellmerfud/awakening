@@ -91,7 +91,7 @@ object Card_347 extends Card(347, "Switching Jerseys", Unassociated, 2, NoRemove
   def executeEvent(role: Role): Unit = {
     if (role == US) {
       val (target, (cell, sadr)) = if (isHuman(role)) {
-        val name = askCountry("Which country: ", getUSCandidates)
+        val name = askCountry(tr"Which country: ", getUSCandidates)
         (name, askCells(name, 1, true))
       }
       else {
@@ -105,7 +105,7 @@ object Card_347 extends Card(347, "Switching Jerseys", Unassociated, 2, NoRemove
     }
     else { // Jihadist
       val target = if (isHuman(role))
-        askCountry("Which country: ", getJihadistCandidates)
+        askCountry(tr"Which country: ", getJihadistCandidates)
       else
         JihadistBot.cellPlacementPriority(false)(getJihadistCandidates).get
 

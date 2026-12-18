@@ -95,6 +95,6 @@ object Card_111 extends Card(111, "Zawahiri", Unassociated, 2, USRemove, NoLapsi
       decreasePrestige(amount)
 
     case _ =>
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
   }
 }

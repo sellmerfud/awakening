@@ -79,17 +79,17 @@ object Card_037 extends Card(37, "Iraqi WMD", US, 3, Remove, NoLapsing, NoAutoTr
     addEventMarkersToCountry(Iraq, IraqiWMD)
     val sources = game.regimeChangeSourcesFor(Iraq)
     if (sources.isEmpty) {
-      log("You cannot perform a Regime Change in Iraq now, because", Color.Event)
-      log("there are not 6 troops available for the operation.", Color.Event)
+      log(tr"You cannot perform a Regime Change in Iraq now, because", Color.Event)
+      log(tr"there are not 6 troops available for the operation.", Color.Event)
     }
-    else if (askYorN("\nDo you wish to perform a Regime Change in Iraq now? (y/n) ")) {
+    else if (askYorN(tr"\nDo you wish to perform a Regime Change in Iraq now? (y/n) ")) {
       log()
-      log(s"$US performs a Regime Change operation")
+      log(tr"$US performs a Regime Change operation")
       log(separator())
-      val source    = askCountry("Deploy troops from: ", sources)
+      val source    = askCountry(tr"Deploy troops from: ", sources)
       val maxTroops = if (source == "track") game.troopsAvailable
                       else game.getCountry(source).maxDeployFrom
-      val numTroops = askInt("How many troops: ", 6, maxTroops)
+      val numTroops = askInt(tr"How many troops: ", 6, maxTroops)
       performRegimeChange(source, Iraq, numTroops)
     }
   }

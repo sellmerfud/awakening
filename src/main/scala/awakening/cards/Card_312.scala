@@ -112,7 +112,7 @@ object Card_312 extends Card(312, "Hama Offensive", Jihadist, 3, NoRemove, NoLap
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Which country: ", countryNames(getCandidates))
+      askCountry(tr"Which country: ", countryNames(getCandidates))
     else if (game.botEnhancements && enhBotCandidates.nonEmpty)
       botTarget(enhBotCandidates)
     else

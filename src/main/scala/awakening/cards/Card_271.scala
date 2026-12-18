@@ -71,8 +71,8 @@ object Card_271 extends Card(271, "Expanded ROE", US, 3, NoRemove, Lapsing, NoAu
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    log("\nDuring Attrition at the end of this turn, add +1 to the", Color.Event)
-    log("number of cells to be removed for each hit secured by the US player.", Color.Event)
+    log(tr"\nDuring Attrition at the end of this turn, add +1 to the", Color.Event)
+    log(tr"number of cells to be removed for each hit secured by the US player.", Color.Event)
     decreasePrestige(1)
   }
 }

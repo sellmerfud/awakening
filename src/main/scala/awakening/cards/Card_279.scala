@@ -86,9 +86,9 @@ object Card_279 extends Card(279, "SFABs", US, 3, NoRemove, NoLapsing, NoAutoTri
 
     if (isHuman(role)) {
       def nextPlacement(num: Int): Unit = if (num <= maxTargets) {
-        val choices = getCandidates.map(name => Some(name) -> name) :+ (None, "Finished placing Advisors")
-        displayLine(s"\n${amountOf(game.totalAdvisorsOnMap, "Advisors marker")} of 3 total currently on the map.", Color.Info)
-        askMenu(s"Select country for ${ordinal(num)} Advisors marker:", choices).head match {
+        val choices = getCandidates.map(name => Some(name) -> name) :+ (None, tr"Finished placing Advisors")
+        displayLine(tr"\n${amountOf(game.totalAdvisorsOnMap, "Advisors marker")} of 3 total currently on the map.", Color.Info)
+        askMenu(tr"Select country for ${ordinal(num)} Advisors marker:", choices).head match {
           case Some(target) =>
             addEventTarget(target)
             addAdvisorsToCountry(target)

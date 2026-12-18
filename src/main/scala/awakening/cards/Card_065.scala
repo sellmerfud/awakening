@@ -81,7 +81,7 @@ object Card_065 extends Card(65, "HEU", Jihadist, 2, Remove, NoLapsing, NoAutoTr
   def executeEvent(role: Role): Unit = {
     val candidates = getCandidates
     val name = if (isHuman(role))
-      askCountry("Select country: ", candidates)
+      askCountry(tr"Select country: ", candidates)
     else if (candidates.size == 1)
       candidates.head
     else if (game.getMuslim(CentralAsia).isPoor || game.getMuslim(CentralAsia).isIslamistRule)
@@ -90,22 +90,22 @@ object Card_065 extends Card(65, "HEU", Jihadist, 2, Remove, NoLapsing, NoAutoTr
       Russia
     
     addEventTarget(name)
-    val die = getDieRoll("Enter event die roll: ", Some(role))
+    val die = getDieRoll(tr"Enter event die roll: ", Some(role))
     val success = if (name == CentralAsia && game.getMuslim(CentralAsia).isIslamistRule)
       true
     else {
       val ok = die <= game.getCountry(name).governance
-      log(s"Die roll: $die - ${if (ok) "Success" else "Failure"}", Color.Event)
+      log(tr"Die roll: $die - ${if (ok) tr"Success" else tr"Failure"}", Color.Event)
       ok
     }
 
     if (success) {
-      log(s"\nThe HEU WMD plot is now available", Color.Event)
+      log(tr"\nThe HEU WMD plot is now available", Color.Event)
       addRemovedWMDToAvailable(1)
     }
     else {
       val (cell, sadr) = if (isHuman(role)) {
-        displayLine("\nYou must remove a cell", Color.Event)
+        displayLine(tr"\nYou must remove a cell", Color.Event)
         askCells(name, 1, sleeperFocus = false)
       }
       else

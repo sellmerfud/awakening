@@ -90,6 +90,6 @@ object Card_340 extends Card(340, "EU Bolsters Iran Deal", Unassociated, 2, Jiha
     }
 
     if (role == Jihadist)
-      log(s"\n$US may not perform War of Ideas in Schengen countries for the rest of this turn.", Color.Event)
+      log(tr"\n$US may not perform War of Ideas in Schengen countries for the rest of this turn.", Color.Event)
   }
 }

@@ -86,7 +86,7 @@ object Card_247 extends Card(247, "Nadia Murad", US, 1, NoRemove, NoLapsing, NoA
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry(s"Place an awakening marker in which country: ", getCandidates)
+      askCountry(tr"Place an awakening marker in which country: ", getCandidates)
     else
       USBot.markerAlignGovTarget(getCandidates).get
     println()

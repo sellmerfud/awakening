@@ -152,23 +152,23 @@ object Card_300 extends Card(300, "Going Underground", Jihadist, 2, NoRemove, No
           JihadistBot.botLog(s"$desc: [${muslims.map(_.name).mkString(", ")}]")
 
         val (preferred, priorities) = if (goodCandidates.nonEmpty) {
-          logCandidates(goodCandidates, "Good Muslims")
+          logCandidates(goodCandidates, tr"Good Muslims")
           (goodCandidates, goodPriorities)
         }
         else if (fairCandidates.nonEmpty) {
-          logCandidates(fairCandidates, "Fair 2+ Res* Muslims with a-r < 2")
+          logCandidates(fairCandidates, tr"Fair 2+ Res* Muslims with a-r < 2")
           (fairCandidates, fairPriorities)
         }
         else if (poorAidCandidates.nonEmpty) {
-          logCandidates(poorAidCandidates, "Poor Muslims with aid and a-r < 3")
+          logCandidates(poorAidCandidates, tr"Poor Muslims with aid and a-r < 3")
           (poorAidCandidates, poorPriorities)
         }
         else if (poorCandidates.nonEmpty) {
-          logCandidates(poorCandidates, "Poor Muslims")
+          logCandidates(poorCandidates, tr"Poor Muslims")
           (poorCandidates, poorPriorities)
         }
         else if (nonMJPWith1Cell.nonEmpty) {
-          logCandidates(nonMJPWith1Cell, "Non-auto-recuit, non-MJP country with 1 cell")
+          logCandidates(nonMJPWith1Cell, tr"Non-auto-recuit, non-MJP country with 1 cell")
           (nonMJPWith1Cell, poorPriorities)
         }
         else {
@@ -224,7 +224,7 @@ object Card_300 extends Card(300, "Going Underground", Jihadist, 2, NoRemove, No
     }
 
     if (makeSleepers) {
-      log("\nSuccessful participating cells become sleeper cells.", Color.Event)
+      log(tr"\nSuccessful participating cells become sleeper cells.", Color.Event)
       log(separator())
       for ((name, successes, sadr) <- results) {
         // Remaining cells that participated become sleepers

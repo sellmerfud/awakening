@@ -80,18 +80,18 @@ object Card_272 extends Card(272, "Fire and Fury", US, 3, Remove, NoLapsing, NoA
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    if (getCandidates.nonEmpty && askYorN("Do you wish to perform a Regime Change Operation? (y/n) ")) {
-      val dest      = askCountry("Regime change in which country: ", getCandidates)
-      val source    = askCountry("Deploy troops from: ", game.regimeChangeSourcesFor(dest))
+    if (getCandidates.nonEmpty && askYorN(tr"Do you wish to perform a Regime Change Operation? (y/n) ")) {
+      val dest      = askCountry(tr"Regime change in which country: ", getCandidates)
+      val source    = askCountry(tr"Deploy troops from: ", game.regimeChangeSourcesFor(dest))
       val maxTroops = if (source == "track")
         game.troopsAvailable
       else
         game.getCountry(source).maxDeployFrom
 
-      val numTroops = askInt("Deploy how many troops: ", 6, maxTroops)
+      val numTroops = askInt(tr"Deploy how many troops: ", 6, maxTroops)
 
       addEventTarget(dest)
-      log(s"\n$US performs a Regime Change operation")
+      log(tr"\n$US performs a Regime Change operation")
       log(separator())
       testCountry(dest)
       performRegimeChange(source, dest, numTroops)

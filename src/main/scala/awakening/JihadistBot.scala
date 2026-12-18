@@ -479,7 +479,7 @@ object JihadistBot extends BotHelpers {
   // Pick all candidates that are not the same as the target unless there
   // is only the target to choose from.
   class NotDestinationPriority(target: String) extends CountryFilter {
-    val desc = s"Not destination"
+    val desc = "Not destination"
     def filter(countries: List[Country]) = (countries partition (_.name == target)) match {
       case (Nil, Nil)  => logResult(Nil);  Nil
       case (same, Nil) => logResult(same); same
@@ -1571,7 +1571,7 @@ object JihadistBot extends BotHelpers {
       val targetScenarios = Set(FallOfISIL.name, TrumpTakesCommand.name, IslamicStateOfIraq.name)
       def desc = "Travel single cell from Afghanistan to avoid easy Prestige Gain?"
       def yesPath = {
-        val die = getDieRoll(s"Enter travel destination die roll (1-2: Central Asia, 3-4: Iran, 5-6: Pakistan): ")
+        val die = getDieRoll(tr"Enter travel destination die roll (1-2: Central Asia, 3-4: Iran, 5-6: Pakistan): ")
         botLog(s"Travel destination die roll: $die")
         val dest = if (die < 3)
           CentralAsia
@@ -1651,7 +1651,7 @@ object JihadistBot extends BotHelpers {
     object CanAdjacentTravelToUnmarkedCentralAsia extends OperationDecision {
       def desc = "Central Asia unmarked and moveable adjacent cells?"
       def yesPath = {
-        val die = getDieRoll(s"Enter die roll (1-2: consider Pakistan, 3-4: Travel 1 cell to C. Asia, 5-6: GWOT travel): ")
+        val die = getDieRoll(tr"Enter die roll (1-2: consider Pakistan, 3-4: Travel 1 cell to C. Asia, 5-6: GWOT travel): ")
         botLog(s"Central Asia die roll: $die")
         if (die < 3)
           CanAdjacentTravelToFairPakistan
@@ -1661,7 +1661,7 @@ object JihadistBot extends BotHelpers {
           TravelToUnmarkedNonMuslim
       }
       def noPath  = {
-        val die = getDieRoll(s"Enter die roll (1-3 = GWOT travel): ")
+        val die = getDieRoll(tr"Enter die roll (1-3 = GWOT travel): ")
         botLog(s"Pakistan die roll: $die")
         if (die < 4)
           TravelToUnmarkedNonMuslim
@@ -2097,7 +2097,7 @@ object JihadistBot extends BotHelpers {
       game.countries.filter(c=> c.hasCadre && isCadreRemovalCandidate(c)) match {
         case Nil =>
         case candidates =>
-          log(s"\n$Jihadist voluntary cadre removal", Color.Info)
+          log(tr"\n$Jihadist voluntary cadre removal", Color.Info)
           log(separator(), Color.Info)
           val total = candidates.map(_.cadres).sum
           for (country <- candidates)
@@ -2119,7 +2119,7 @@ object JihadistBot extends BotHelpers {
           // countries current resource value.
           val resValue = game.getMuslim(name).resourceValue
           if (game.funding >= resValue) {
-            log(s"\nThe $Jihadist chooses to end the TRUCE in $name.")
+            log(tr"\nThe $Jihadist chooses to end the TRUCE in $name.")
             decreaseFunding(resValue)
             removeTruceMarker(name)
             pause()
@@ -2135,7 +2135,7 @@ object JihadistBot extends BotHelpers {
       assert(game.reserves.jihadist >= ops,
          s"expendBotReserves($ops): Only ${opsString(game.reserves.jihadist)} in reserve")
      game = game.copy(reserves = game.reserves.copy(jihadist = game.reserves.jihadist - ops))
-     log(s"\n$Jihadist expends ${opsString(ops)} from reserves.  Reserves now ${opsString(game.reserves.jihadist)}")
+     log(tr"\n$Jihadist expends ${opsString(ops)} from reserves.  Reserves now ${opsString(game.reserves.jihadist)}")
     }
   }
 
@@ -2180,7 +2180,7 @@ object JihadistBot extends BotHelpers {
     sourceName
       .map { source =>
         val attempt = TravelAttempt(source, destination, game.getCountry(source).pieces.activeCells > 0)
-        log(s"\n$Jihadist performs a Travel operation (from adjacent countries)")
+        log(tr"\n$Jihadist performs a Travel operation (from adjacent countries)")
         log(separator())
         val (_, success)::Nil = performTravels(attempt::Nil)
         if (success)
@@ -2425,11 +2425,11 @@ object JihadistBot extends BotHelpers {
           // no effect.  If difficulty is medium and we will subtract from reserves,
           // then alwasy evaluate the event after conduction operations.
           if (card.eventConditionsMet(US) || (enhBotEasier() && game.reserves.jihadist > 0)) {
-            log(s"\nThe $Jihadist Bot will evaluate the $US associated event after performing operations.", Color.Info)
+            log(tr"\nThe $Jihadist Bot will evaluate the $US associated event after performing operations.", Color.Info)
             EventTriggerAfter
           }
           else {
-            log(s"\nThe $Jihadist Bot will evaluate the $US associated event before performing operations.", Color.Info)
+            log(tr"\nThe $Jihadist Bot will evaluate the $US associated event before performing operations.", Color.Info)
             EventTriggerBefore
           }
         }
@@ -2445,7 +2445,7 @@ object JihadistBot extends BotHelpers {
         if (eventTriggerOption == EventTriggerBefore) {
           if (performCardEvent(card, US, triggered = true)) {
             pause()
-            log(s"\nOps on the \"${card.cardName}\" card are added to $Jihadist reserves.", Color.Info)
+            log(tr"\nOps on the \"${card.cardName}\" card are added to $Jihadist reserves.", Color.Info)
             addToReserves(Jihadist, card.printedOps)
             pause()
           }
@@ -2483,18 +2483,18 @@ object JihadistBot extends BotHelpers {
           if (enhBotEasier() && game.reserves.jihadist > 0) {
             // Its possible that the event conditions are no longer satisfied
             if (card.eventConditionsMet(US)) {
-              log(s"\n$Jihadist reserves are not empty so the \"${card.cardName}\" event does not trigger.", Color.Info)
-              log(s"Ops on the \"${card.cardName}\" card are removed from $Jihadist reserves.", Color.Info)
+              log(tr"\n$Jihadist reserves are not empty so the \"${card.cardName}\" event does not trigger.", Color.Info)
+              log(tr"Ops on the \"${card.cardName}\" card are removed from $Jihadist reserves.", Color.Info)
               subtractFromReserves(Jihadist, card.printedOps)
             }
             else
-              log("\n%s event \"%s\" does not trigger. The event conditions are not satisfied. ".format(card.association, card.cardName))
+              log(tr"\n%s event \"%s\" does not trigger. The event conditions are not satisfied. ".format(card.association, card.cardName))
           }
           else if (card.eventConditionsMet(US) && card.eventWouldResultInVictoryFor(US))
-            log(s"\nThe \"${card.cardName}\" event will not trigger because it could result in an immediate $US victory.", Color.Info)
+            log(tr"\nThe \"${card.cardName}\" event will not trigger because it could result in an immediate $US victory.", Color.Info)
           else if (performCardEvent(card, US, triggered = true)) {
             pause()
-            log(s"\nOps on the \"${card.cardName}\" card are added to $Jihadist reserves.", Color.Info)
+            log(tr"\nOps on the \"${card.cardName}\" card are added to $Jihadist reserves.", Color.Info)
             addToReserves(Jihadist, card.printedOps)
           }
         }
@@ -2522,8 +2522,8 @@ object JihadistBot extends BotHelpers {
         // for an event that places a cell.
         if (!(game.hasCountry(c => c.totalCells > 0 || c.hasCadre))) {
           val opsAdded = card.ops min (2 - game.reserves.jihadist)
-          log("There are no cells or cadres on the map.")
-          log(s"The $Jihadist Bot cannot execute an operation until an event places a cell.")
+          log(tr"There are no cells or cadres on the map.")
+          log(tr"The $Jihadist Bot cannot execute an operation until an event places a cell.")
           addToReserves(Jihadist, card.ops)
         }
         else
@@ -2534,7 +2534,7 @@ object JihadistBot extends BotHelpers {
 
   def addToReservesOperation(card: Card): Int = {
     log()
-    log(s"$Jihadist adds Ops to reserves")
+    log(tr"$Jihadist adds Ops to reserves")
     val opsAdded = card.ops min (2 - game.reserves.jihadist)
     addToReserves(Jihadist, opsAdded)
     opsAdded
@@ -2545,7 +2545,7 @@ object JihadistBot extends BotHelpers {
     // If 1 Op or 2 Ops and US has at least two more cards in hand, roll a die: 1-3 = block the event, 4-6 do not block the event.
     // If 1 Ops or  2 Ops and US has one or zero cards in hand, block the event.
     // card.association == US &&
-    lazy val die = getDieRoll(s"Enter die roll for Ferguson to cancel event (1-3) to block: ")
+    lazy val die = getDieRoll(tr"Enter die roll for Ferguson to cancel event (1-3) to block: ")
     card.ops == 3 || numCardsInHand(US) < 2 || die < 4
   }
   else
@@ -2559,7 +2559,7 @@ object JihadistBot extends BotHelpers {
   def recruitOperation(card: Card, optTarget: Option[String]): Int = {
     if (botRecruitPossible(muslimWithCadreOnly = false)) {
       val recruitOps = game.cellsToRecruit min maxOpsPlusReserves(card)
-      log(s"\n$Jihadist performs a Recruit operation")
+      log(tr"\n$Jihadist performs a Recruit operation")
       log(separator())
       if (recruitOps > card.ops)
         expendBotReserves(recruitOps - card.ops)
@@ -2581,14 +2581,14 @@ object JihadistBot extends BotHelpers {
     addOpsTarget(target)
     val results = for (i <- 1 to ops) yield {
       if (c.autoRecruit) {
-        log(s"${ordinal(i)} Recruit automatically succeeds in $target")
+        log(tr"${ordinal(i)} Recruit automatically succeeds in $target")
         true
       }
       else {
-        val die     = getDieRoll(s"Enter die roll for recruit in $target: ")
+        val die     = getDieRoll(tr"Enter die roll for recruit in $target: ")
         val success = c.recruitSucceeds(die)
-        val result  = if (success) "succeeds" else "fails"
-        log(s"${ordinal(i)} Recruit $result in $target with a roll of $die")
+        val result  = if (success) tr"succeeds" else tr"fails"
+        log(tr"${ordinal(i)} Recruit $result in $target with a roll of $die")
         success
       }
     }
@@ -2597,7 +2597,7 @@ object JihadistBot extends BotHelpers {
     val numCells  = (if (game.jihadistIdeology(Potent)) (successes * 2) else successes) min available
 
     if (successes > 0 && game.jihadistIdeology(Potent))
-      log(s"$Jihadist Bot with Potent Ideology places two cells for each success")
+      log(tr"$Jihadist Bot with Potent Ideology places two cells for each success")
 
     addSleeperCellsToCountry(target, numCells)
     usedCells(target).addSleepers(numCells)
@@ -2874,9 +2874,9 @@ object JihadistBot extends BotHelpers {
     }
 
     if (adjacentOnly)
-      log(s"\n$Jihadist performs a Travel operation (from adjacent countries)")
+      log(tr"\n$Jihadist performs a Travel operation (from adjacent countries)")
     else
-      log(s"\n$Jihadist performs a Travel operation")
+      log(tr"\n$Jihadist performs a Travel operation")
     log(separator())
 
     // If Biometrics is in effect only adjacent travel is allowed.
@@ -2985,8 +2985,8 @@ object JihadistBot extends BotHelpers {
       opsUsed
     }
 
-    log(s"\n$Jihadist performs a Travel operation to Poor/Unmarked Muslim countries")
-    log("where Major Jihad success is possible and with no Troops or Militia")
+    log(tr"\n$Jihadist performs a Travel operation to Poor/Unmarked Muslim countries")
+    log(tr"where Major Jihad success is possible and with no Troops or Militia")
     log(separator())
 
     enhancedTravelToTarget(enhancedTravelCandidates) match {
@@ -3000,7 +3000,7 @@ object JihadistBot extends BotHelpers {
   def plotOperation(card: Card, prestigeFocus: Boolean): Int = {
     val maxCells = game.plotTargets.map(game.getCountry).map(unusedCells).sum
     val maxAttempts = maxOpsPlusReserves(card) min maxCells
-    log(s"\n$Jihadist performs a Plot operation")
+    log(tr"\n$Jihadist performs a Plot operation")
     log(separator())
 
     // Return the number of attempts made.
@@ -3059,7 +3059,7 @@ object JihadistBot extends BotHelpers {
   // If ops left over, repeat
   // Returns the number of Ops used.
   def minorJihadOperation(card: Card): Int = {
-    log(s"\n$Jihadist performs a Minor Jihad operation")
+    log(tr"\n$Jihadist performs a Minor Jihad operation")
     log(separator())
     val allowSadr = !game.botEnhancements // Enhanced Bot does not allow Sadr to participate
     val maxJihad = maxOpsPlusReserves(card)
@@ -3114,7 +3114,7 @@ object JihadistBot extends BotHelpers {
 
   // Returns the number of Ops used.
   def majorJihadOperation(card: Card, designatedTarget: Option[String]): Int = {
-    log(s"\n$Jihadist performs a Major Jihad operation")
+    log(tr"\n$Jihadist performs a Major Jihad operation")
     log(separator())
     val opsUsed = maxOpsPlusReserves(card)
     val isCandidate = (m: MuslimCountry) =>
@@ -3144,11 +3144,11 @@ object JihadistBot extends BotHelpers {
   // Cells are placed in random muslim countries.
   def placeRandomCellsOnMap(card: Card): Int = {
     log()
-    log(s"$Jihadist Places cells in random Muslim countries")
+    log(tr"$Jihadist Places cells in random Muslim countries")
     log(separator())
-    log("When there are no cells on the map, the Enhanced Bot places cells using", Color.Event)
-    log("available Ops randomly in Muslim countries using the following priorites:", Color.Event)
-    log("Islamist Rule, Poor, Unmarked.  (max 1 cell per country)", Color.Event)
+    log(tr"When there are no cells on the map, the Enhanced Bot places cells using", Color.Event)
+    log(tr"available Ops randomly in Muslim countries using the following priorites:", Color.Event)
+    log(tr"Islamist Rule, Poor, Unmarked.  (max 1 cell per country)", Color.Event)
 
     val maxPlacements = maxOpsPlusReserves(card)
 
@@ -3206,7 +3206,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Plot in the United States")
+          log(tr"Radicalization: Plot in the United States")
         }
         val maxOps = cardOps + reserveOps
         def nextAttempt(completed: Int): Int = {
@@ -3250,7 +3250,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Travel to Untested Non-Muslim countries")
+          log(tr"Radicalization: Travel to Untested Non-Muslim countries")
         }
 
         val maxOps = cardOps + reserveOps
@@ -3326,7 +3326,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Plot in Soft Non-Muslim countries")
+          log(tr"Radicalization: Plot in Soft Non-Muslim countries")
         }
         val maxOps = cardOps + reserveOps
         def nextPlotTarget(completed: Int, candidates: List[NonMuslimCountry]): Int = {
@@ -3398,7 +3398,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Recruit in a Muslim country with a cadre")
+          log(tr"Radicalization: Recruit in a Muslim country with a cadre")
         }
         val maxOps = cardOps + reserveOps
         val target = recruitTarget(muslimRecruitTargets).get
@@ -3411,20 +3411,20 @@ object JihadistBot extends BotHelpers {
             displayHeader()
             if (completed >= cardOps)
               expendBotReserves(1)
-            log(s"\n$Jihadist attempts to recruit a cell into $target")
+            log(tr"\n$Jihadist attempts to recruit a cell into $target")
             if (c.autoRecruit) {
-              log(s"Recruit is automatically successful in $target")
+              log(tr"Recruit is automatically successful in $target")
               addSleeperCellsToCountry(target, 1)
               usedCells(target).addSleepers(1)
             }
             else {
-              val die = getDieRoll(s"Enter die roll for recruit in $target: ")
+              val die = getDieRoll(tr"Enter die roll for recruit in $target: ")
               val success = c.recruitSucceeds(die)
-              val result  = if (success) "succeeds" else "fails"
-              log(s"Recruit $result in $target with a roll of $die")
+              val result  = if (success) tr"succeeds" else tr"fails"
+              log(tr"Recruit $result in $target with a roll of $die")
               if (success) {
                 val numCells = if (game.jihadistIdeology(Potent)) {
-                  log(s"$Jihadist Bot with Potent Ideology places two cells for each success")
+                  log(tr"$Jihadist Bot with Potent Ideology places two cells for each success")
                   2 min game.cellsToRecruit
                 }
                 else
@@ -3457,7 +3457,7 @@ object JihadistBot extends BotHelpers {
       override
       def perform(cardOps: Int, reserveOps: Int): Int = {
         log()
-        log(s"Radicalization: Add to reserves")
+        log(tr"Radicalization: Add to reserves")
         val opsAdded = cardOps min (2 - game.reserves.jihadist)
         addToReserves(Jihadist, opsAdded)
         opsAdded
@@ -3482,7 +3482,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Recruit")
+          log(tr"Radicalization: Recruit")
         }
         val target = recruitTarget(botRecruitTargets(muslimWithCadreOnly = false)).get
         addOpsTarget(target)
@@ -3492,20 +3492,20 @@ object JihadistBot extends BotHelpers {
             completed
           else {
             displayHeader()
-            log(s"$Jihadist attempts to recruit a cell into $target")
+            log(tr"$Jihadist attempts to recruit a cell into $target")
             if (c.autoRecruit) {
-              log(s"Recruit is automatically successful in $target")
+              log(tr"Recruit is automatically successful in $target")
               addSleeperCellsToCountry(target, 1)
               usedCells(target).addSleepers(1)
             }
             else {
-              val die = getDieRoll(s"Enter die roll for recruit in $target: ")
+              val die = getDieRoll(tr"Enter die roll for recruit in $target: ")
               val success = c.recruitSucceeds(die)
-              val result  = if (success) "succeeds" else "fails"
-              log(s"Recruit $result in $target with a roll of $die")
+              val result  = if (success) tr"succeeds" else tr"fails"
+              log(tr"Recruit $result in $target with a roll of $die")
               if (success) {
                 val numCells = if (game.jihadistIdeology(Potent)) {
-                  log(s"$Jihadist Bot with Potent Ideology places two cells for each success")
+                  log(tr"$Jihadist Bot with Potent Ideology places two cells for each success")
                   2 min game.cellsToRecruit
                 }
                 else
@@ -3539,7 +3539,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Travel to the United States")
+          log(tr"Radicalization: Travel to the United States")
         }
 
         def createTravelAttempt(from: String): TravelAttempt = {
@@ -3604,7 +3604,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Plot in the United States")
+          log(tr"Radicalization: Plot in the United States")
         }
         val maxOps = cardOps + reserveOps
         def nextAttempt(completed: Int): Int = {
@@ -3648,7 +3648,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Travel 1 adjacent cell to the United States")
+          log(tr"Radicalization: Travel 1 adjacent cell to the United States")
         }
         val maxOps = cardOps + reserveOps
         // Note: Under some circumstances adjacent travel may not
@@ -3735,7 +3735,7 @@ object JihadistBot extends BotHelpers {
             0
         }
 
-        log(s"\nRadicalization: Minor Jihad")
+        log(tr"\nRadicalization: Minor Jihad")
         log(separator())
         nextJihad(cardOps, reserveOps, Set.empty)
       }
@@ -3755,7 +3755,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Plot")
+          log(tr"Radicalization: Plot")
         }
         val maxOps = cardOps + reserveOps
         val plotCandidate = (c: Country) =>
@@ -3841,7 +3841,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Adjacent Travel to Good Muslim countries with no troops")
+          log(tr"Radicalization: Adjacent Travel to Good Muslim countries with no troops")
         }
         val maxOps = cardOps + reserveOps
 
@@ -3906,7 +3906,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headingDisplayed) {
           headingDisplayed = true
           log()
-          log(s"Radicalization: Travel to Untested Non-Muslim countries")
+          log(tr"Radicalization: Travel to Untested Non-Muslim countries")
         }
 
         val maxOps = cardOps + reserveOps
@@ -3981,7 +3981,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Recruit")
+          log(tr"Radicalization: Recruit")
         }
         val maxOps = cardOps + reserveOps
         val target = if (canRecruitInMjp)
@@ -3999,22 +3999,22 @@ object JihadistBot extends BotHelpers {
             completed
           else {
             displayHeader()
-            log(s"$Jihadist attempts to recruit a cell into $target")
+            log(tr"$Jihadist attempts to recruit a cell into $target")
             if (completed >= cardOps)
               expendBotReserves(1)
             if (c.autoRecruit) {
-              log(s"Recruit is automatically successful in $target")
+              log(tr"Recruit is automatically successful in $target")
               addSleeperCellsToCountry(target, 1)
               usedCells(target).addSleepers(1)
             }
             else {
-              val die = getDieRoll(s"Enter die roll for recruit in $target: ")
+              val die = getDieRoll(tr"Enter die roll for recruit in $target: ")
               val success = c.recruitSucceeds(die)
-              val result  = if (success) "succeeds" else "fails"
-              log(s"Recruit $result in $target with a roll of $die")
+              val result  = if (success) tr"succeeds" else tr"fails"
+              log(tr"Recruit $result in $target with a roll of $die")
               if (success) {
                 val numCells = if (game.jihadistIdeology(Potent)) {
-                  log(s"$Jihadist Bot with Potent Ideology places two cells for each success")
+                  log(tr"$Jihadist Bot with Potent Ideology places two cells for each success")
                   2 min game.cellsToRecruit
                 }
                 else
@@ -4049,7 +4049,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Travel to Major Jihad Priority country ($mjpName)")
+          log(tr"Radicalization: Travel to Major Jihad Priority country ($mjpName)")
         }
         val maxOps = cardOps + reserveOps
 
@@ -4110,7 +4110,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Adjacent Travel to non-Good country when Biometrics/GTMO is active")
+          log(tr"Radicalization: Adjacent Travel to non-Good country when Biometrics/GTMO is active")
         }
         val maxOps = cardOps + reserveOps
         val destination = topPriority(candidates, priorities)
@@ -4156,7 +4156,7 @@ object JihadistBot extends BotHelpers {
       override
       def perform(cardOps: Int, reserveOps: Int): Int = {
         log()
-        log(s"Radicalization: Add to reserves")
+        log(tr"Radicalization: Add to reserves")
         val opsAdded = cardOps min (2 - game.reserves.jihadist)
         addToReserves(Jihadist, opsAdded)
         opsAdded
@@ -4225,11 +4225,11 @@ object JihadistBot extends BotHelpers {
     }
 
     log()
-    log(s"$Jihadist performs Radicalization with ${amountOf(unusedOps, "unused Op")}")
-    log(s"(Can add up to ${amountOf(maxReserves,"Op")} from reserve)")
+    log(tr"$Jihadist performs Radicalization with ${amountOf(unusedOps, "unused Op")}")
+    log(tr"(Can add up to ${amountOf(maxReserves,"Op")} from reserve)")
     log(separator())
     if (nextAction(actionsToConsider, 0) == 0)
-      log(s"\nThe $Jihadist does not perform any action.", Color.Event)
+      log(tr"\nThe $Jihadist does not perform any action.", Color.Event)
   }
 
   // Selects troops that are on the map to take off of the map.

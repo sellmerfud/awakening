@@ -85,7 +85,7 @@ object Card_030 extends Card(30, "UN Nation Building", US, 2, NoRemove, NoLapsin
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Select country: ", getCandidates)
+      askCountry(tr"Select country: ", getCandidates)
     else 
       USBot.markerAlignGovTarget(getCandidates).get
     

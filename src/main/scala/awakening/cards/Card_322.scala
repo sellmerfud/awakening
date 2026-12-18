@@ -94,11 +94,11 @@ object Card_322 extends Card(322, "Amnesty International", Unassociated, 1, NoRe
   def executeEvent(role: Role): Unit = {
     val target = role match {
       case US if isHuman(US) =>
-        askCountry("Place Awakening marker in which country: ", getCandidates(role))
+        askCountry(tr"Place Awakening marker in which country: ", getCandidates(role))
       case US =>
         USBot.markerAlignGovTarget(getCandidates(role)).get
       case Jihadist if isHuman(Jihadist) =>
-        askCountry("Place Reaction marker in which country: ", getCandidates(role))
+        askCountry(tr"Place Reaction marker in which country: ", getCandidates(role))
       case Jihadist =>
         JihadistBot.markerTarget(getCandidates(role)).get
     }

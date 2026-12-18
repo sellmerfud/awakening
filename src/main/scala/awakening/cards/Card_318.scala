@@ -101,16 +101,16 @@ object Card_318 extends Card(318, "South China Sea Crisis", Jihadist, 3, Remove,
 
     val postureCandidates = List(Thailand, Philippines)
     val postureTarget = if (isHuman(role))
-      askCountry("Roll posture for which country: ", postureCandidates)
+      askCountry(tr"Roll posture for which country: ", postureCandidates)
     else
       JihadistBot.posturePriority(postureCandidates).get
 
-    val die = getDieRoll(s"Enter event die roll: ")
+    val die = getDieRoll(tr"Enter event die roll: ")
     val modifiedDie = (die + game.prestigeModifier) max 1 min 6
     val newPosture = if (modifiedDie < 5) Soft else Hard
-    log(s"\nDie roll for $postureTarget posture: $die", Color.Event)
-    log(f"${game.prestigeModifier}%+d (US prestige modifier)", Color.Event)
-    log(s"Modified roll: $modifiedDie - $newPosture", Color.Event)
+    log(tr"\nDie roll for $postureTarget posture: $die", Color.Event)
+    log(tr"${f"${game.prestigeModifier}%+d"} (US prestige modifier)", Color.Event)
+    log(tr"Modified roll: $modifiedDie - $newPosture", Color.Event)
 
     addEventTarget(postureTarget)
     setCountryPosture(postureTarget, newPosture)

@@ -90,7 +90,7 @@ object Card_103 extends Card(103, "Hizballah", Unassociated, 2, NoRemove, NoLaps
   def executeEvent(role: Role): Unit = role match {
     case US if getCandidates.nonEmpty =>
       val (name, (cell, sadr)) = if (isHuman(role)) {
-        val name = askCountry("Remove a cell from which country: ", getCandidates)
+        val name = askCountry(tr"Remove a cell from which country: ", getCandidates)
         (name, askCells(name, 1, sleeperFocus = true))
       }
       else {
@@ -101,17 +101,17 @@ object Card_103 extends Card(103, "Hizballah", Unassociated, 2, NoRemove, NoLaps
       removeCellsFromCountry(name, cell, sadr, addCadre = true)
 
     case US =>
-      log("\nThere are no Shia-Mix countries will a cell within three countries of Lebanon.", Color.Event)
-      log("The event has no effect.", Color.Event)
+      log(tr"\nThere are no Shia-Mix countries will a cell within three countries of Lebanon.", Color.Event)
+      log(tr"The event has no effect.", Color.Event)
 
     case Jihadist if game.getMuslim(Lebanon).truce =>
-      log("\nLebanon is under TRUCE. The event has no effect.", Color.Event)
+      log(tr"\nLebanon is under TRUCE. The event has no effect.", Color.Event)
 
     case Jihadist if !game.getMuslim(Lebanon).isPoor || !game.getMuslim(Lebanon).isNeutral =>
       addEventTarget(Lebanon)
       setGovernance(Lebanon, Poor, Some(Neutral))
 
     case Jihadist =>
-      log("\nLebanon is already Poor and Neutral. The event has no effect.", Color.Event)
+      log(tr"\nLebanon is already Poor and Neutral. The event has no effect.", Color.Event)
   }
 }

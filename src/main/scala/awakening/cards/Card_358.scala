@@ -105,7 +105,7 @@ object Card_358 extends Card(358, "Political Islamism/Pan Arab Nationalism", Una
     if (role == US) {
       if (getSunniUSCandidates.nonEmpty) {
         val (target, (cell, sadr)) = if (isHuman(role)) {
-          val t = askCountry("Remove cell from which Sunni country: ", getSunniUSCandidates)
+          val t = askCountry(tr"Remove cell from which Sunni country: ", getSunniUSCandidates)
           (t, askCells(t, 1, true))
         }
         else {
@@ -118,7 +118,7 @@ object Card_358 extends Card(358, "Political Islamism/Pan Arab Nationalism", Una
 
       if (getShiaUSCandidates.nonEmpty) {
         val (target, (cell, sadr)) = if (isHuman(role)) {
-          val t = askCountry("Remove cell from which Shia-Mix country: ", getShiaUSCandidates)
+          val t = askCountry(tr"Remove cell from which Shia-Mix country: ", getShiaUSCandidates)
           (t, askCells(t, 1, true))
         }
         else {
@@ -138,7 +138,7 @@ object Card_358 extends Card(358, "Political Islamism/Pan Arab Nationalism", Una
       val shiaCandidates = countryNames(game.muslims.filter(_.isShiaMix))
       if (sunniCandidates.nonEmpty && game.cellsAvailable > 0) {
         val target = if (isHuman(role))
-          askCountry("Place a cell in which Sunni country: ", sunniCandidates)
+          askCountry(tr"Place a cell in which Sunni country: ", sunniCandidates)
         else
           JihadistBot.cellPlacementPriority(false)(sunniCandidates).get
 
@@ -148,7 +148,7 @@ object Card_358 extends Card(358, "Political Islamism/Pan Arab Nationalism", Una
 
       if (shiaCandidates.nonEmpty && game.cellsAvailable > 0) {
         val target = if (isHuman(role))
-          askCountry("Place a cell in which Shia-Mix country: ", shiaCandidates)
+          askCountry(tr"Place a cell in which Shia-Mix country: ", shiaCandidates)
         else
           JihadistBot.cellPlacementPriority(false)(shiaCandidates).get
 

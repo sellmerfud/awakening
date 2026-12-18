@@ -109,11 +109,11 @@ object Card_235 extends Card(235, "Qadhafi", Unassociated, 3, NoRemove, NoLapsin
   def executeEvent(role: Role): Unit = {
     val name = role match {
       case _ if isHuman(role) =>
-        askCountry("Select country in Civil War: ", getCandidates)
+        askCountry(tr"Select country in Civil War: ", getCandidates)
       case US =>
         val priorities = List(
           new USBot.CriteriaFilter(
-            "TandM > Cells",
+            tr"TandM > Cells",
             USBot.muslimTest(m => m.totalTroopsAndMilitia > m.totalCells)),
           USBot.HighestResourcePriority)
 
@@ -134,10 +134,10 @@ object Card_235 extends Card(235, "Qadhafi", Unassociated, 3, NoRemove, NoLapsin
       case Jihadist =>
         val priorities = List(
           new JihadistBot.CriteriaFilter(
-            "Not Caliphate Capital",
+            tr"Not Caliphate Capital",
             JihadistBot.muslimTest(m => !game.isCaliphateCapital(m.name))),
           new JihadistBot.CriteriaFilter(
-            "Cells > TandM",
+            tr"Cells > TandM",
             JihadistBot.muslimTest(m => m.totalCells > m.totalTroopsAndMilitia)),
           JihadistBot.HighestResourcePriority)
 
@@ -154,6 +154,6 @@ object Card_235 extends Card(235, "Qadhafi", Unassociated, 3, NoRemove, NoLapsin
     else if (m.totalTroopsAndMilitia > m.totalCells)
       setGovernance(name, Fair, Some(Ally))
     else
-      log(s"\nThe governance and alignment of $name does not change", Color.Event)
+      log(tr"\nThe governance and alignment of $name does not change", Color.Event)
   }
 }

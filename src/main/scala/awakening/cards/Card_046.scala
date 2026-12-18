@@ -84,7 +84,7 @@ object Card_046 extends Card(46, "Sistani", US, 3, NoRemove, NoLapsing, NoAutoTr
   override
   def executeEvent(role: Role): Unit = {
     val name = if (isHuman(role))
-      askCountry("Select Shia-Mix regime change country: ", getCandidates)
+      askCountry(tr"Select Shia-Mix regime change country: ", getCandidates)
     else
       USBot.markerAlignGovTarget(getCandidates).get
     

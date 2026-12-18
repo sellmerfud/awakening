@@ -122,21 +122,21 @@ object Card_215 extends Card(215, "Abu Bakr al-Baghdadi", Unassociated, 2, USRem
       // See Event Instructions table
       // Can possibly declare Caliphate, only in Syria or Iraq
       if (isHuman(role)) {
-        println("\nPlace up to 3 cells in Syria and/or Iraq.")
+        println(tr"\nPlace up to 3 cells in Syria and/or Iraq.")
         println(separator())
         val inSyria = if (underTruce(Syria))
           0
         else
-          askInt("How many cells do you wish to place in Syria? ", 0, 3)
+          askInt(tr"How many cells do you wish to place in Syria? ", 0, 3)
         val inIraq = if (underTruce(Iraq))
           0
         else
-          askInt("How many cells do you wish to place in Iraq? ", 0, 3 - inSyria)
+          askInt(tr"How many cells do you wish to place in Iraq? ", 0, 3 - inSyria)
         val targets = List((Syria, inSyria),(Iraq, inIraq)).filterNot(_._2 == 0)
         for ((target, num) <- targets) {
           addEventTarget(target)
           val withCells = countryNames(game.countries.filter(c => c.name != target && c.pieces.totalCells > 0))
-          println(s"\nChoose ${amountOf(num, "cell")} to place in $target")
+          println(tr"\nChoose ${amountOf(num, "cell")} to place in $target")
           val sources = askCellsFromAnywhere(num, trackOK = true, withCells, sleeperFocus = false)
           println()
           moveCellsToTarget(target, sources)
@@ -147,30 +147,30 @@ object Card_215 extends Card(215, "Abu Bakr al-Baghdadi", Unassociated, 2, USRem
         }
 
         if (game.cellsAvailable == 0 && cardCandidates.isEmpty) {
-          log(s"\nNo cells available to place in Schengen country.", Color.Event)
-          log(s"\nNeither ${orList(CardTargets.map(cardNumAndName))} is in the discard pile.", Color.Event)
+          log(tr"\nNo cells available to place in Schengen country.", Color.Event)
+          log(tr"\nNeither ${orList(CardTargets.map(cardNumAndName))} is in the discard pile.", Color.Event)
         }
         else {
           sealed trait Choice
           case object PlaceCell extends Choice
           case class DrawCard(num: Int) extends Choice
           val cardChoices = cardCandidates
-            .map(num => DrawCard(num) -> s"Draw [${cardNumAndName(num)}] from the discard pile")
+            .map(num => DrawCard(num) -> tr"Draw [${cardNumAndName(num)}] from the discard pile")
           val choices = if (game.cellsAvailable > 0)
-            (PlaceCell -> "Place a cell from the track in a random Schengen country") :: cardChoices
+            (PlaceCell -> tr"Place a cell from the track in a random Schengen country") :: cardChoices
           else
             cardChoices
 
-          askMenu("\nChoose one:", choices).head match {
+          askMenu(tr"\nChoose one:", choices).head match {
             case PlaceCell =>
-              log(s"\n$role places a cell in a random Schengen country.", Color.Event)
+              log(tr"\n$role places a cell in a random Schengen country.", Color.Event)
               val schengen = randomSchengenCountry
               addEventTarget(schengen.name)
               addSleeperCellsToCountry(schengen.name, 1)
 
             case DrawCard(cardNum) =>
               processCardDrawn(role, cardNum, FromDiscard)
-              log(s"\n$role takes [${cardNumAndName(cardNum)}] from the discard pile", Color.Event)
+              log(tr"\n$role takes [${cardNumAndName(cardNum)}] from the discard pile", Color.Event)
           }
         }
       }
@@ -196,11 +196,11 @@ object Card_215 extends Card(215, "Abu Bakr al-Baghdadi", Unassociated, 2, USRem
             PANum
 
           processCardDrawn(role, cardNum, FromDiscard)
-          log(s"\nTake [${cardNumAndName(cardNum)}] from the discard pile and", Color.Event)
-          log(s"shuffle it into the $role hand", Color.Event)
+          log(tr"\nTake [${cardNumAndName(cardNum)}] from the discard pile and", Color.Event)
+          log(tr"shuffle it into the $role hand", Color.Event)
         }
         else if (game.cellsAvailable > 0) {
-          log(s"\n$role places a cell in a random Schengen country.", Color.Event)
+          log(tr"\n$role places a cell in a random Schengen country.", Color.Event)
           val schengen = randomSchengenCountry
           addEventTarget(schengen.name)
           addSleeperCellsToCountry(schengen.name, 1)
@@ -222,11 +222,11 @@ object Card_215 extends Card(215, "Abu Bakr al-Baghdadi", Unassociated, 2, USRem
         if (cardChoices.nonEmpty) {
           val cardNum = cardChoices.head
           processCardDrawn(role, cardNum, FromDiscard)
-          log(s"\nTake [${cardNumAndName(cardNum)}] from the discard pile and", Color.Event)
-          log(s"place it on top of the $role hand", Color.Event)
+          log(tr"\nTake [${cardNumAndName(cardNum)}] from the discard pile and", Color.Event)
+          log(tr"place it on top of the $role hand", Color.Event)
         }
         else if (game.cellsAvailable > 0) {
-          log(s"\n$role places a cell in a random Schengen country.", Color.Event)
+          log(tr"\n$role places a cell in a random Schengen country.", Color.Event)
           val schengen = randomSchengenCountry
           addEventTarget(schengen.name)
           addSleeperCellsToCountry(schengen.name, 1)

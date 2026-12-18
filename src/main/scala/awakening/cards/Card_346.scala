@@ -120,18 +120,18 @@ object Card_346 extends Card(346, "Pakistani Intelligence (ISI)", Unassociated, 
     case object Militia extends Choice
     case object Cell extends Choice
     val choices = List(
-      choice(canPlaceMilitia, Militia, "Place a militia"),
-      choice(canPlaceCell,    Cell, "Place a cell"),
+      choice(canPlaceMilitia, Militia, tr"Place a militia"),
+      choice(canPlaceCell,    Cell, tr"Place a cell"),
     ).flatten
     val orderedChoices = if (role == US) choices else choices.reverse
 
     val (target, pieceType) = role match {
       case _ if isHuman(role) =>
-        val pieceType = askMenu("Choose one:", orderedChoices).head
+        val pieceType = askMenu(tr"Choose one:", orderedChoices).head
         val target = if (pieceType == Militia)
-          askCountry("Place a militia in which country: ", getMilitiaCandidates)
+          askCountry(tr"Place a militia in which country: ", getMilitiaCandidates)
         else
-          askCountry("Place a cell in which country: ", getCellCandidates)
+          askCountry(tr"Place a cell in which country: ", getCellCandidates)
         (target, pieceType)
       case US =>
         val target = getMilitiaCandidates.find(name => USBot.wouldRemoveLastCell(name, 1)) getOrElse

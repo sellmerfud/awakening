@@ -100,14 +100,14 @@ object Card_169 extends Card(169, "Islamic Maghreb", Jihadist, 1, NoRemove, Laps
       else
         1
     val (target, action) = if (isHuman(role)) {
-      val target = askCountry("Select country: ", getCandidates)
+      val target = askCountry(tr"Select country: ", getCandidates)
       val action = if (game.cellsAvailable == 0 && game.funding == MaxFunding)
         None
       else {
         val choices = List(
-          Some(Cells)   -> s"Place ${amountOf(number(target), "cell")} in $target",
-          Some(Funding) -> s"Increase funding by ${number(target)}")
-        askMenu("Choose one:", choices).head
+          Some(Cells)   -> tr"Place ${amountOf(number(target), "cell")} in $target",
+          Some(Funding) -> tr"Increase funding by ${number(target)}")
+        askMenu(tr"Choose one:", choices).head
       }
       (target, action)
     }
@@ -130,7 +130,7 @@ object Card_169 extends Card(169, "Islamic Maghreb", Jihadist, 1, NoRemove, Laps
       (target, action)
     }
 
-    log(s"\nJihadist chooses $target", Color.Event)
+    log(tr"\nJihadist chooses $target", Color.Event)
     action match {
       case Some(Funding) =>
         increaseFunding(number(target))
@@ -140,11 +140,11 @@ object Card_169 extends Card(169, "Islamic Maghreb", Jihadist, 1, NoRemove, Laps
         addSleeperCellsToCountry(target, number(target) min game.cellsAvailable)
 
       case None =>
-        log(s"\nThere are no cells available to place and funding is at $MaxFunding.", Color.Event)
+        log(tr"\nThere are no cells available to place and funding is at $MaxFunding.", Color.Event)
     }
 
     addEventTarget(Serbia)
     rollCountryPosture(Serbia)
-    log("\nTravel to/within Schengen countries requires a roll for the rest of this turn", Color.Event)
+    log(tr"\nTravel to/within Schengen countries requires a roll for the rest of this turn", Color.Event)
   }
 }

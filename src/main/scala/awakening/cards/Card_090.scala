@@ -79,17 +79,17 @@ object Card_090 extends Card(90, "Quagmire", Jihadist, 3, NoRemove, NoLapsing, N
     val numCards = numCardsInHand(US) min 2
     msgs += "" // Blank line spacer
     (numCardsInHand(US), isHuman(US)) match {
-      case (0, _) => msgs += s"The $US does not have any cards to discard."
-      case (1, true) => msgs += s"You ($US) must discard your last card."
-      case (1, false) => msgs += s"Discard the last card in the $US Bot's hand."
-      case (2, true) => msgs += s"You ($US) must discard your last 2 cards."
-      case (2, false) => msgs += s"Discard the last 2 cards in the $US Bot's hand."
-      case (_, true) => msgs += s"You ($US) must randomly discard two cards."
-      case (_, false) => msgs += s"Discard the top two cards of the $US Bot's hand."
+      case (0, _) => msgs += tr"The $US does not have any cards to discard."
+      case (1, true) => msgs += tr"You ($US) must discard your last card."
+      case (1, false) => msgs += tr"Discard the last card in the $US Bot's hand."
+      case (2, true) => msgs += tr"You ($US) must discard your last 2 cards."
+      case (2, false) => msgs += tr"Discard the last 2 cards in the $US Bot's hand."
+      case (_, true) => msgs += tr"You ($US) must randomly discard two cards."
+      case (_, false) => msgs += tr"Discard the top two cards of the $US Bot's hand."
     }
 
     if (numCards > 0)
-        msgs += s"Playable $Jihadist events on the discards are triggered."
+        msgs += tr"Playable $Jihadist events on the discards are triggered."
         
     for (msg <- msgs)
       log(msg, Color.Event)
@@ -98,7 +98,7 @@ object Card_090 extends Card(90, "Quagmire", Jihadist, 3, NoRemove, NoLapsing, N
       askCardsDiscarded(US, numCards, triggerRole = Some(Jihadist))
   
     if (game.usPosture != Soft) {
-      log(s"\nThe Quagmire event affects the $US posture.", Color.Event)
+      log(tr"\nThe Quagmire event affects the $US posture.", Color.Event)
       setUSPosture(Soft)
     }
   }

@@ -86,7 +86,7 @@ object Card_121 extends Card(121, "Advisors", US, 1, NoRemove, NoLapsing, NoAuto
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry(s"Place Advisors in which country: ", getCandidates)
+      askCountry(tr"Place Advisors in which country: ", getCandidates)
     else
       USBot.deployToPriority(getCandidates).get
     println()

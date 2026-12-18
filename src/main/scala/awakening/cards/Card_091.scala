@@ -96,7 +96,7 @@ object Card_091 extends Card(91, "Regional al-Qaeda", Jihadist, 3, NoRemove, NoL
       else {
         val (target, numCells) = if (isHuman(role)) {
           val num = existingTargets.size + 1
-          val target = askCountry(s"\nSelect ${ordinal(num)} unmarked Muslim country: ", candidates)
+          val target = askCountry(tr"\nSelect ${ordinal(num)} unmarked Muslim country: ", candidates)
           (target, maxPerTarget min available)
         }
         else if (game.botEnhancements) {
@@ -119,7 +119,7 @@ object Card_091 extends Card(91, "Regional al-Qaeda", Jihadist, 3, NoRemove, NoL
     }
 
     if (game.cellsAvailable == 0)
-      log("There are no available cells on the funding Track.  The event has not effect.", Color.Event)
+      log(tr"There are no available cells on the funding Track.  The event has not effect.", Color.Event)
     else
       for (Target(name, num) <- getTargets(game.cellsAvailable, getCandidates, Vector.empty)) {
         addEventTarget(name)

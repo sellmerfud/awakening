@@ -53,10 +53,10 @@ object SavedGame {
     catch {
       case e: IOException =>
         val suffix = if (e.getMessage == null) "" else s": ${e.getMessage}"
-        println(s"IO Error writing saved game ($filepath)$suffix")
+        println(tr"IO Error writing saved game ($filepath)$suffix")
       case e: Throwable =>
         val suffix = if (e.getMessage == null) "" else s": ${e.getMessage}"
-        println(s"Error writing saved game ($filepath)$suffix")
+        println(tr"Error writing saved game ($filepath)$suffix")
     }
   }
 
@@ -441,10 +441,10 @@ object SavedGame {
     catch {
       case e: IOException =>
         val suffix = if (e.getMessage == null) "" else s": ${e.getMessage}"
-        println(s"IO Error writing log file ($filepath)$suffix")
+        println(tr"IO Error writing log file ($filepath)$suffix")
       case e: Throwable =>
         val suffix = if (e.getMessage == null) "" else s": ${e.getMessage}"
-        println(s"Error writing log file ($filepath)$suffix")
+        println(tr"Error writing log file ($filepath)$suffix")
     }
   }
 

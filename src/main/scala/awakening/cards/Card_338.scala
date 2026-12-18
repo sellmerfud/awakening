@@ -111,7 +111,7 @@ object Card_338 extends Card(338, "Abu Muhammad al-Shimali", Unassociated, 2, US
     if (role == US) {
       if (removeCellCandidates.nonEmpty) {
         val (target, (cell, sadr)) = if (isHuman(role)) {
-          val t = askCountry("Remove a Cell from which country: ", removeCellCandidates)
+          val t = askCountry(tr"Remove a Cell from which country: ", removeCellCandidates)
           (t, askCells(t, 1, true))
         }
         else {
@@ -123,17 +123,17 @@ object Card_338 extends Card(338, "Abu Muhammad al-Shimali", Unassociated, 2, US
         removeCellsFromCountry(target, cell, sadr, addCadre = true)
       }
       else
-        log("\nThere are no cells on the map to remove.", Color.Event)
+        log(tr"\nThere are no cells on the map to remove.", Color.Event)
 
       increasePrestige(1)
     }
     else if (game.cellsAvailable == 0)
-      log("\nThere are no available cells.  The event has not effect.", Color.Event)
+      log(tr"\nThere are no available cells.  The event has not effect.", Color.Event)
     else { // Jihadist
       val maxCells = game.cellsAvailable min 3
       val (target, num) = if (isHuman(role)) {
-        val name = askCountry("Place cells in which country: ", placeCellCandidates)
-        val num  = askInt("Place how many cells", 1, maxCells, Some(maxCells))
+        val name = askCountry(tr"Place cells in which country: ", placeCellCandidates)
+        val num  = askInt(tr"Place how many cells", 1, maxCells, Some(maxCells))
         (name, num)
       }
       else {

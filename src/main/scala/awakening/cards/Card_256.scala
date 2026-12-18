@@ -72,21 +72,21 @@ object Card_256 extends Card(256, "White Helmets", US, 1, NoRemove, NoLapsing, N
   override
   def executeEvent(role: Role): Unit = {
     val choices = List(
-      choice(game.prestige < MaxPrestige, increasePrestige _, "+1 Prestige"),
-      choice(game.funding > 1,   decreaseFunding _, "-1 Funding")
+      choice(game.prestige < MaxPrestige, increasePrestige _, tr"+1 Prestige"),
+      choice(game.funding > 1,   decreaseFunding _, tr"-1 Funding")
     ).flatten
 
     val action = if (game.prestige == MaxPrestige && game.funding == 1)
       None
     else if (isHuman(role))
-      askMenu("Choose one:", choices).headOption
+      askMenu(tr"Choose one:", choices).headOption
     else if (game.prestige < MaxPrestige)
       Some(increasePrestige _)
     else
       Some(decreaseFunding _)
 
     action match {
-      case None => log("\nThe event has no effect.", Color.Event)
+      case None => log(tr"\nThe event has no effect.", Color.Event)
       case Some(action) => action(1)
     }
   }

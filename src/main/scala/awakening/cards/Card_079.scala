@@ -248,19 +248,19 @@ object Card_079 extends Card(79, "Clean Operatives", Jihadist, 3, NoRemove, NoLa
         yield CellsItem(c.name, c.pieces.only(Cells))
     }
     else {
-      println(s"Select 2 cells to travel anywhere: ")
+      println(tr"Select 2 cells to travel anywhere: ")
       askCellsFromAnywhere(num, trackOK = false, allCountries, sleeperFocus = false)
     }
     var i = 1
     for (CellsItem(from, cells) <- travellers) {
       for (a <- 1 to cells.activeCells) {
-        val to = askCountry(s"Select ${ordinal(i)} destination country: ", destCountries)
+        val to = askCountry(tr"Select ${ordinal(i)} destination country: ", destCountries)
         addEventTarget(to)
         moveCellsBetweenCountries(from, to, 1, true, forTravel = true)
         i += 1
       }
       for (a <- 1 to cells.sleeperCells) {
-        val to = askCountry(s"Select ${ordinal(i)} destination country: ", destCountries)
+        val to = askCountry(tr"Select ${ordinal(i)} destination country: ", destCountries)
         addEventTarget(to)
         moveCellsBetweenCountries(from, to, 1, false, forTravel = true)
         i += 1
@@ -272,11 +272,11 @@ object Card_079 extends Card(79, "Clean Operatives", Jihadist, 3, NoRemove, NoLa
       addEventTarget(target)
       if (from == target) {
         if (active) {
-          log(s"\nJihadist travels an active cell in place in $target")
+          log(tr"\nJihadist travels an active cell in place in $target")
           hideActiveCells(target, 1)
         }
         else
-          log(s"\nJihadist travels a sleeper cell in place in $target (no effect)")
+          log(tr"\nJihadist travels a sleeper cell in place in $target (no effect)")
       }
       else {
         moveCellsBetweenCountries(from, target, 1, active, forTravel = true)
@@ -307,11 +307,11 @@ object Card_079 extends Card(79, "Clean Operatives", Jihadist, 3, NoRemove, NoLa
             addEventTarget(UnitedStates)
             if (from == UnitedStates) {
               if (active) {
-                log(s"\nJihadist travels an active cell within the United States")
+                log(tr"\nJihadist travels an active cell within the United States")
                 hideActiveCells(UnitedStates, 1)
               }
               else
-                log(s"\nJihadist travels a sleeper cell within the United States (no effect)")
+                log(tr"\nJihadist travels a sleeper cell within the United States (no effect)")
             }
             else
               moveCellsBetweenCountries(from, UnitedStates, 1, active, forTravel = true)

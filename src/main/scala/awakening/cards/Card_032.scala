@@ -67,7 +67,7 @@ object Card_032 extends Card(32, "Back Channel", US, 3, NoRemove, NoLapsing, NoA
   def eventConditionsMet(role: Role) =
     game.usPosture == Soft &&
     getCandidates.nonEmpty &&
-    cacheYesOrNo(s"Do you have a card in hand with an Ops value exactly matching the resource value of an Adversary country? ")
+    cacheYesOrNo(tr"Do you have a card in hand with an Ops value exactly matching the resource value of an Adversary country? ")
 
   // Returns true if the Bot associated with the given role will execute the event
   // on its turn.  This implements the special Bot instructions for the event.
@@ -80,10 +80,10 @@ object Card_032 extends Card(32, "Back Channel", US, 3, NoRemove, NoLapsing, NoA
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    val name = askCountry("Select adversary country: ", getCandidates)
+    val name = askCountry(tr"Select adversary country: ", getCandidates)
     val ops = (game getMuslim name).resourceValue
     
-    displayLine(s"\nYou must discard card with Ops value: $ops", Color.Info)
+    displayLine(tr"\nYou must discard card with Ops value: $ops", Color.Info)
     printSummary(game.countrySummary(name))
     askCardBeingDiscarded(role, opsRequired = Set(ops)) match {
       case Some(_) =>
@@ -93,7 +93,7 @@ object Card_032 extends Card(32, "Back Channel", US, 3, NoRemove, NoLapsing, NoA
         addAidMarker(name)
 
       case None =>
-        log(s"The $US chose to not discard a card.", Color.Event)
+        log(tr"The $US chose to not discard a card.", Color.Event)
     }
   }
 }

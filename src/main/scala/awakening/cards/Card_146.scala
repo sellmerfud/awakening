@@ -91,7 +91,7 @@ object Card_146 extends Card(146, "Sharia", US, 2, NoRemove, NoLapsing, NoAutoTr
       awakeningCandidates
 
     val target = if (isHuman(role))
-      askCountry("Select country: ", candidates)
+      askCountry(tr"Select country: ", candidates)
     else
       USBot.markerAlignGovTarget(candidates).get
 

@@ -72,7 +72,7 @@ object Anaconda extends Scenario {
     val candidates = countryNames(game.countries) filterNot (_ == UnitedStates)
     log()
     val targets = if (isHuman(Jihadist)) {
-      println("Choose three countries where you would like to place a sleeper cell:")
+      println(tr"Choose three countries where you would like to place a sleeper cell:")
       askCountries(3, candidates)
     }
     else if (game.botEnhancements)

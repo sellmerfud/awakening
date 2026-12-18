@@ -78,10 +78,10 @@ object Card_092 extends Card(92, "Saddam", Jihadist, 3, NoRemove, NoLapsing, NoA
   override
   def executeEvent(role: Role): Unit = {
     if (game.funding < MaxFunding) {
-      log(s"\nSet funding to $MaxFunding", Color.Event)
+      log(tr"\nSet funding to $MaxFunding", Color.Event)
       game = game.copy(funding = MaxFunding)
     }
     else
-      log(s"\nFunding is already at $MaxFunding", Color.Event)
+      log(tr"\nFunding is already at $MaxFunding", Color.Event)
   }
 }

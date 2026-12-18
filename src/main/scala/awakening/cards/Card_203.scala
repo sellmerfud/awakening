@@ -76,13 +76,13 @@ object Card_203 extends Card(203, "Day of Rage", Unassociated, 1, Remove, NoLaps
   def executeEvent(role: Role): Unit = {
     val placementAction = if (isHuman(role)) {
       val choices = List(
-        addAwakeningMarker _ -> "Place awakening marker",
-        addReactionMarker _ -> "Place reaction marker")
+        addAwakeningMarker _ -> tr"Place awakening marker",
+        addReactionMarker _ -> tr"Place reaction marker")
       val orderedChoices = if (role == US)
         choices
       else
         choices.reverse
-      askMenu("Choose one:", orderedChoices).head
+      askMenu(tr"Choose one:", orderedChoices).head
     }
     else if (role == Jihadist)
       addReactionMarker _

@@ -81,12 +81,12 @@ object Card_210 extends Card(210, "Sectarian Violence", Unassociated, 1, NoRemov
     case object Reaction extends Choice
     case object Awakening extends Choice
     val choices = List(
-      Reaction -> "Remove a reaction marker.",
-      Awakening -> "Remove an awakening marker.",
+      Reaction -> tr"Remove a reaction marker.",
+      Awakening -> tr"Remove an awakening marker.",
     )
 
     val action = role match {
-      case _ if isHuman(role) => askMenu("Chosse one:", choices).head
+      case _ if isHuman(role) => askMenu(tr"Chosse one:", choices).head
       case US => Reaction
       case Jihadist => Awakening
     }
@@ -94,7 +94,7 @@ object Card_210 extends Card(210, "Sectarian Violence", Unassociated, 1, NoRemov
     action match {
       case Reaction if getReactionCandidates.nonEmpty =>
         val name = if (isHuman(role))
-          askCountry("Remove reaction marker from which country: ", getReactionCandidates)
+          askCountry(tr"Remove reaction marker from which country: ", getReactionCandidates)
         else
           USBot.markerAlignGovTarget(getReactionCandidates).get
         addEventTarget(name)
@@ -102,17 +102,17 @@ object Card_210 extends Card(210, "Sectarian Violence", Unassociated, 1, NoRemov
 
       case Awakening if getAwakeningCandidates.nonEmpty =>
         val name = if (isHuman(role))
-          askCountry("Remove awakening marker from which country: ", getAwakeningCandidates)
+          askCountry(tr"Remove awakening marker from which country: ", getAwakeningCandidates)
         else
           JihadistBot.markerTarget(getAwakeningCandidates).get
         addEventTarget(name)
         removeAwakeningMarker(name)
 
       case Reaction =>
-        log("There are no countries with reaction markers.  The event has no effect.", Color.Event)
+        log(tr"There are no countries with reaction markers.  The event has no effect.", Color.Event)
 
       case Awakening =>
-        log("There are no countries with awakening markers.  The event has no effect.", Color.Event)
+        log(tr"There are no countries with awakening markers.  The event has no effect.", Color.Event)
     }
   }
 }

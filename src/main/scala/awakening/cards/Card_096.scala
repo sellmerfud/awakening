@@ -133,7 +133,7 @@ object Card_096 extends Card(96, "Danish Cartoons", Unassociated, 1, Remove, NoL
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    log("\nUS selects Scandinavia's Posture.", Color.Event)
+    log(tr"\nUS selects Scandinavia's Posture.", Color.Event)
     val posture = if (isHuman(US))
       askPosture(Scandinavia)
     else
@@ -145,13 +145,13 @@ object Card_096 extends Card(96, "Danish Cartoons", Unassociated, 1, Remove, NoL
     val plotCandidates = getPlotCandidates
     if (plotCandidates.nonEmpty) {
       if (game.numIslamistRule > 0)
-        log(s"\n$Jihadist places any available plot in a Non-Islamist Rule muslim country.", Color.Event)
+        log(tr"\n$Jihadist places any available plot in a Non-Islamist Rule muslim country.", Color.Event)
       else
-        log(s"\n$Jihadist places an available Plot-1 in a Non-Islamist Rule muslim country.", Color.Event)
+        log(tr"\n$Jihadist places an available Plot-1 in a Non-Islamist Rule muslim country.", Color.Event)
 
       val candidates = countryNames(game.muslims.filter(m => !m.truce && !m.isIslamistRule))
       val name: String = if (isHuman(Jihadist))
-        askCountry(s"Place a plot in which country: ", candidates)
+        askCountry(tr"Place a plot in which country: ", candidates)
       else if (game.botEnhancements) {
         val (candidates, priorities) = enhBotCandidates.get
         JihadistBot.topPriority(candidates, priorities)
@@ -171,8 +171,8 @@ object Card_096 extends Card(96, "Danish Cartoons", Unassociated, 1, Remove, NoL
       addAvailablePlotToCountry(name, plot)
     }
     else if (game.numIslamistRule > 0)
-      log("\nThere are no available Plots.", Color.Event)
+      log(tr"\nThere are no available Plots.", Color.Event)
     else
-      log("\nThere is no available level 1 plot.", Color.Event)
+      log(tr"\nThere is no available level 1 plot.", Color.Event)
   }
 }

@@ -78,7 +78,7 @@ object Card_029 extends Card(29, "Tony Blair", US, 2, Remove, NoLapsing, NoAutoT
   def executeEvent(role: Role): Unit = {
     setCountryPosture(UnitedKingdom, game.usPosture)
     val schengens = if (isHuman(role)) {
-      val num = askInt("Roll War of Ideas in how many Schengen countries", 0, 3)
+      val num = askInt(tr"Roll War of Ideas in how many Schengen countries", 0, 3)
       askCountries(num, Schengen)
     }
     else

@@ -77,12 +77,12 @@ object Card_351 extends Card(351, "Advanced Persistent Threat (APT)", Unassociat
   def executeEvent(role: Role): Unit = {
     val opponent = role.opponent
     if (isHuman(role))
-      log(s"\n$role takes the top card of the $opponent Bot's hand", Color.Event)
+      log(tr"\n$role takes the top card of the $opponent Bot's hand", Color.Event)
     else
-      log(s"\n$role Bot take a random card from your ($opponent) hand", Color.Event)
+      log(tr"\n$role Bot take a random card from your ($opponent) hand", Color.Event)
 
     // This will return None if Avenger was drawn, triggers and discarded
-    askCardDrawnFromOpponent(role, Some(s"What is the # of the card taken: "))
+    askCardDrawnFromOpponent(role, Some(tr"What is the # of the card taken: "))
       .foreach { cardNum =>
         sealed trait Choice
         case object Event extends Choice
@@ -96,12 +96,12 @@ object Card_351 extends Card(351, "Advanced Persistent Threat (APT)", Unassociat
         cachedEventPlayableAnswer = None
         val action = if (isHuman(role)) {
           val choices = List(
-            choice(true,              Event,  s"Play the $cardDisplay event"),
-            choice(!card.autoTrigger, Discard,s"Discard $cardDisplay"),
-            choice(true,              Return, s"Return $cardDisplay to the $opponent hand"),
-            choice(true,              Keep,   s"Keep $cardDisplay and give another card to the $opponent")
+            choice(true,              Event,  tr"Play the $cardDisplay event"),
+            choice(!card.autoTrigger, Discard,tr"Discard $cardDisplay"),
+            choice(true,              Return, tr"Return $cardDisplay to the $opponent hand"),
+            choice(true,              Keep,   tr"Keep $cardDisplay and give another card to the $opponent")
           ).flatten
-          askMenu("Choose one:", choices).head
+          askMenu(tr"Choose one:", choices).head
         }
         else if (card.eventIsPlayable(role) && (!game.botEnhancements || card.botWillPlayEvent(role)))
           Event  // Bot will play event if possible
@@ -113,16 +113,16 @@ object Card_351 extends Card(351, "Advanced Persistent Threat (APT)", Unassociat
             processDiscardedCard(role, cardNum)
 
           case Return =>
-            log(s"\nReturn $cardDisplay to the top of the $opponent hand", Color.Event)
+            log(tr"\nReturn $cardDisplay to the top of the $opponent hand", Color.Event)
             decreaseCardsInHand(role, 1)
             increaseCardsInHand(role.opponent, 1)
 
           case Keep =>
             if (opponent == Jihadist && game.botEnhancements)
-              log(s"\nKeep $cardDisplay and shuffle another card from your hand into the $opponent hand", Color.Event)
+              log(tr"\nKeep $cardDisplay and shuffle another card from your hand into the $opponent hand", Color.Event)
             else
-              log(s"\nKeep $cardDisplay and place another card from your hand on the $opponent hand", Color.Event)
-            askCardDrawnFromOpponent(role.opponent, Some(s"What is the # of the card given: "), except = Set(cardNum))
+              log(tr"\nKeep $cardDisplay and place another card from your hand on the $opponent hand", Color.Event)
+            askCardDrawnFromOpponent(role.opponent, Some(tr"What is the # of the card given: "), except = Set(cardNum))
 
           case Event =>
             val eventRole = if (card.association == role ||  card.association == Unassociated)
@@ -132,7 +132,7 @@ object Card_351 extends Card(351, "Advanced Persistent Threat (APT)", Unassociat
 
             addAdditionalCardToPlayedCard(card.number)
             decreaseCardsInHand(role, 1)
-            log(s"\n$role executes the $cardDisplay event")
+            log(tr"\n$role executes the $cardDisplay event")
             log(separator())
             if (card.eventConditionsMet(eventRole)) {
               card.executeEvent(eventRole)
@@ -144,7 +144,7 @@ object Card_351 extends Card(351, "Advanced Persistent Threat (APT)", Unassociat
                 addCardToDiscardPile(card.number)
               }
               else {
-                log(s"The event conditions are not satisfied.  The event has no effect.", Color.Event)                
+                log(tr"The event conditions are not satisfied.  The event has no effect.", Color.Event)                
                 addCardToDiscardPile(card.number)
             }
         }

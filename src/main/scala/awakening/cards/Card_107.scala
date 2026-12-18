@@ -99,7 +99,7 @@ object Card_107 extends Card(107, "Kurdistan", Unassociated, 2, NoRemove, NoLaps
   def executeEvent(role: Role): Unit = {
     if (role == US) {
       if (game.getMuslim(Iraq).truce)
-        log("\nIraq under TRUCE. The event has not effect", Color.Event)
+        log(tr"\nIraq under TRUCE. The event has not effect", Color.Event)
       else {
         addEventTarget(Iraq)
         addAidMarker(Iraq)
@@ -118,7 +118,7 @@ object Card_107 extends Card(107, "Kurdistan", Unassociated, 2, NoRemove, NoLaps
       // candidates could be empty if Iraq is Poor and Turkey just tested to Poor
       if (getJihadistCandidates.nonEmpty) {
         val name = if (isHuman(role))
-          askCountry("Select country degrade governance: ", getJihadistCandidates)
+          askCountry(tr"Select country degrade governance: ", getJihadistCandidates)
         else if (game.botEnhancements)
           enhBotTarget(getJihadistCandidates).get
         else
@@ -129,7 +129,7 @@ object Card_107 extends Card(107, "Kurdistan", Unassociated, 2, NoRemove, NoLaps
         worsenGovernance(name, 1, canShiftToIR = false)
       }
       else
-        log("\nThe governance of Turkey and Iraq cannot be worsened.  The event has no effect.", Color.Event)
+        log(tr"\nThe governance of Turkey and Iraq cannot be worsened.  The event has no effect.", Color.Event)
     }
   }
 }

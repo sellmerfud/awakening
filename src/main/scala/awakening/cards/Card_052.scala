@@ -73,12 +73,12 @@ object Card_052 extends Card(52, "IEDs", Jihadist, 1, NoRemove, NoLapsing, NoAut
   override
   def executeEvent(role: Role): Unit = {
     if (isHuman(role))
-      log(s"\nDiscard the top card of the $US Bot's hand", Color.Event)
+      log(tr"\nDiscard the top card of the $US Bot's hand", Color.Event)
     else
-      log(s"\nYou ($US) must randomly discard one card", Color.Event)
+      log(tr"\nYou ($US) must randomly discard one card", Color.Event)
     if (hasCardInHand(US))
       askCardsDiscarded(US, 1)
     else
-      log(s"\nThe US does not have any cards to discard.", Color.Event)
+      log(tr"\nThe US does not have any cards to discard.", Color.Event)
   }
 }

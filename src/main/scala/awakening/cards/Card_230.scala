@@ -116,16 +116,16 @@ object Card_230 extends Card(230, "Sellout", Unassociated, 2, NoRemove, NoLapsin
     case object Alignment extends Choice
     val (name, (cells, sadr), action) = role match {
       case _ if isHuman(role) =>
-        val name = askCountry("Select country: ", getCandidates)
+        val name = askCountry(tr"Select country: ", getCandidates)
         val m = game.getMuslim(name)
         val numCells = m.totalCells - 1
-        displayLine(s"\nRemove ${amountOf(numCells, "cell")} from $name", Color.Event)
+        displayLine(tr"\nRemove ${amountOf(numCells, "cell")} from $name", Color.Event)
         val cells = askCells(name, numCells, sleeperFocus = (role == US))
         val choices = List(
-          choice(!m.isPoor,      Governance, "Worsen governance 1 level"),
-          choice(!m.isAdversary, Alignment,  "Shift alignment 1 box toward Adversary")
+          choice(!m.isPoor,      Governance, tr"Worsen governance 1 level"),
+          choice(!m.isAdversary, Alignment,  tr"Shift alignment 1 box toward Adversary")
         ).flatten
-        val action = askMenu("Choose one:", choices).headOption
+        val action = askMenu(tr"Choose one:", choices).headOption
         (name, cells, action)
 
       case Jihadist if game.botEnhancements =>
@@ -176,7 +176,7 @@ object Card_230 extends Card(230, "Sellout", Unassociated, 2, NoRemove, NoLapsin
     action match {
       case Some(Governance) => worsenGovernance(name, 1, canShiftToIR = false)
       case Some(Alignment) => shiftAlignmentRight(name)
-      case _               => log(s"\n$name is already Poor Adversary.", Color.Event)
+      case _               => log(tr"\n$name is already Poor Adversary.", Color.Event)
     }
   }
 }

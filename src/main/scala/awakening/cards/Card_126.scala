@@ -82,16 +82,16 @@ object Card_126 extends Card(126, "Reaper", US, 1, NoRemove, NoLapsing, NoAutoTr
         case object Remove extends Choice
         case object Discard extends Choice
         val choices = List(
-          choice(getCandidates.nonEmpty, Remove,   "Remove up to 2 cells in one Muslim country"),
-          choice(hasCardInHand(Jihadist), Discard, "Discard 1 card from the Jihadist hand")
+          choice(getCandidates.nonEmpty, Remove,   tr"Remove up to 2 cells in one Muslim country"),
+          choice(hasCardInHand(Jihadist), Discard, tr"Discard 1 card from the Jihadist hand")
         ).flatten
-        askMenu("Choose one:", choices).head match {
+        askMenu(tr"Choose one:", choices).head match {
           case Discard =>
-            log("\nDiscard the top card in the Jihadist hand", Color.Event)
+            log(tr"\nDiscard the top card in the Jihadist hand", Color.Event)
             askCardsDiscarded(Jihadist, 1)
 
           case Remove =>
-            val target = askCountry("Remove 2 cells in which country? ", getCandidates)
+            val target = askCountry(tr"Remove 2 cells in which country? ", getCandidates)
             val (cells, sadr) = askCells(target, 2, sleeperFocus = true)
             addEventTarget(target)
             println()
@@ -112,7 +112,7 @@ object Card_126 extends Card(126, "Reaper", US, 1, NoRemove, NoLapsing, NoAutoTr
           val nonIRWith5Cells = countryNames(game.muslims.filter(m => !m.isIslamistRule && m.totalCells >= 5))
           if (nonIRWith5Cells.isEmpty && hasCardInHand(Jihadist)) {
             println()
-            log(s"\nYou ($Jihadist) must discard one random card", Color.Event)
+            log(tr"\nYou ($Jihadist) must discard one random card", Color.Event)
             askCardsDiscarded(Jihadist, 1)
           }
           else {
@@ -129,6 +129,6 @@ object Card_126 extends Card(126, "Reaper", US, 1, NoRemove, NoLapsing, NoAutoTr
       }
     }
     else
-      log(s"\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
   }
 }

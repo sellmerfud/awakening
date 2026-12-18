@@ -104,7 +104,7 @@ object Card_218 extends Card(218, "Al-Nusra Front", Unassociated, 2, NoRemove, N
     // See Event Instructions table
     val target = role match {
       case _ if isHuman(role) =>
-        askCountry("Select country: ", getCandidates)
+        askCountry(tr"Select country: ", getCandidates)
       case US =>
         USBot.disruptPriority(USBot.highestCellsMinusTandM(getUSCandidates)).get
       case Jihadist if game.botEnhancements =>
@@ -134,6 +134,6 @@ object Card_218 extends Card(218, "Al-Nusra Front", Unassociated, 2, NoRemove, N
     else if (m.pieces.militia > m.totalCells)
       removeMilitiaFromCountry(target, m.pieces.militia - m.totalCells)
     else
-      log(s"\nEqual number of cells and militia in $target.  The event has no effect", Color.Event)
+      log(tr"\nEqual number of cells and militia in $target.  The event has no effect", Color.Event)
   }
 }

@@ -78,12 +78,12 @@ object Card_310 extends Card(310, "Forever War", Jihadist, 3, NoRemove, NoLapsin
   override
   def executeEvent(role: Role): Unit = {
     val difference = game.totalTroopsOnMap + game.militiaOnMap - game.cellsOnMap
-    log(f"\n${game.totalTroopsOnMap}%2d troops on map", Color.Event)
-    log(f"${game.militiaOnMap}%2d militia on map", Color.Event)
-    log(f"${game.cellsOnMap}%2d cells on map", Color.Event)
+    log(tr"\n${f"${game.totalTroopsOnMap}%2d"} troops on map", Color.Event)
+    log(tr"${f"${game.militiaOnMap}%2d"} militia on map", Color.Event)
+    log(tr"${f"${game.cellsOnMap}%2d"} cells on map", Color.Event)
     if (tandM_Minus_Cells > 0)
       decreasePrestige(tandM_Minus_Cells min 3)
     else
-      log("No change to US Prestige.", Color.MapMarker)
+      log(tr"No change to US Prestige.", Color.MapMarker)
   }
 }

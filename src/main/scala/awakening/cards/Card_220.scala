@@ -89,7 +89,7 @@ object Card_220 extends Card(220, "Daraa", Unassociated, 2, Remove, NoLapsing, N
     testCountry(Syria)  // Event specifially says to test
     role match {
       case _ if !isEffective(role) =>
-        log("\nThe event has no effect.", Color.Event)
+        log(tr"\nThe event has no effect.", Color.Event)
 
       case US =>
         improveGovernance(Syria, 1, canShiftToGood = false)

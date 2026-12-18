@@ -81,23 +81,23 @@ object Card_305 extends Card(305, "Presidential Whistleblower", Jihadist, 2, NoR
     val result = game.prestigeModifier - game.gwotPenalty
     val opsPoints = -result
 
-    log(s"\nGWOT penalty (-${game.gwotPenalty}) + prestige modifier (${game.prestigeModifier}) = $result", Color.Event)
+    log(tr"\nGWOT penalty (-${game.gwotPenalty}) + prestige modifier (${game.prestigeModifier}) = $result", Color.Event)
     log(separator(), Color.Event)
     if (result >= 0)
-      log("There is no effect.", Color.Event)
+      log(tr"There is no effect.", Color.Event)
     else if (hasCardInHand(US)) {
       println()
       if (isHuman(role)) {
-        log(s"Discard from the top of the $US Bot's hand until the combined")
-        log(s"Operational value is at least $opsPoints")
+        log(tr"Discard from the top of the $US Bot's hand until the combined")
+        log(tr"Operational value is at least $opsPoints")
       }
       else {
-        log(s"You ($US) must discard cards until the combined Operational value")
-        log(s"is at least $opsPoints")
+        log(tr"You ($US) must discard cards until the combined Operational value")
+        log(tr"is at least $opsPoints")
       }
       askCardsDiscardedByOps(US, opsPoints, triggerRole = Some(Jihadist)) 
     }
     else
-      log(s"\nThe $US has not cards to discard.", Color.Event)
+      log(tr"\nThe $US has not cards to discard.", Color.Event)
   }
 }

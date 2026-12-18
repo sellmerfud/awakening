@@ -101,7 +101,7 @@ object Card_313 extends Card(313, "Hayat Tahir al-Sham", Jihadist, 3, Remove, No
     addEventTarget(Syria)
 
     if (trackCells + mapCells == 0)
-      log(s"\nThere are no cells on the track or adjacent to Syria. The event has no effect.", Color.Event)
+      log(tr"\nThere are no cells on the track or adjacent to Syria. The event has no effect.", Color.Event)
     else {
       addSleeperCellsToCountry(Syria, trackCells)
   

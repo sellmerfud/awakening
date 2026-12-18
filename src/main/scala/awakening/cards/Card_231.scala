@@ -86,13 +86,13 @@ object Card_231 extends Card(231, "Siege of Kobanigrad", Unassociated, 2, NoRemo
     case object Cells extends Choice
     case object Militia extends Choice
     val actionChoices = List(
-      choice(getCellsCandidates.nonEmpty,   Cells,   "Remove cells."),
-      choice(getMilitiaCandidates.nonEmpty, Militia, "Remove militia."),
+      choice(getCellsCandidates.nonEmpty,   Cells,   tr"Remove cells."),
+      choice(getMilitiaCandidates.nonEmpty, Militia, tr"Remove militia."),
     ).flatten
     val orderedActionChoices = if (role == US) actionChoices else actionChoices.reverse
 
     val action = role match {
-      case _ if isHuman(role) => askMenu("Choose one:", orderedActionChoices).head
+      case _ if isHuman(role) => askMenu(tr"Choose one:", orderedActionChoices).head
       case US => Cells
       case Jihadist => Militia
     }
@@ -101,9 +101,9 @@ object Card_231 extends Card(231, "Siege of Kobanigrad", Unassociated, 2, NoRemo
       case Cells if isHuman(role) =>
         getCellsCandidates match {
           case Nil =>
-            log("\nThere are no Civil War countries with cells.  The event has no effect.", Color.Event)
+            log(tr"\nThere are no Civil War countries with cells.  The event has no effect.", Color.Event)
           case candidates =>
-            val name = askCountry("Select country: ", candidates)
+            val name = askCountry(tr"Select country: ", candidates)
             val (cells, sadr) = askCells(name, 3 min game.getMuslim(name).totalCells, sleeperFocus = true)
             addEventTarget(name)
             removeCellsFromCountry(name, cells, sadr, addCadre = true)
@@ -118,9 +118,9 @@ object Card_231 extends Card(231, "Siege of Kobanigrad", Unassociated, 2, NoRemo
       case Militia  if isHuman(role) =>
         getMilitiaCandidates match {
           case Nil =>
-            log("\nThere are no Civil War countries with militia.  The event has no effect.", Color.Event)
+            log(tr"\nThere are no Civil War countries with militia.  The event has no effect.", Color.Event)
           case candidates =>
-            val name = askCountry("Select country: ", candidates)
+            val name = askCountry(tr"Select country: ", candidates)
             addEventTarget(name)
             removeMilitiaFromCountry(name, 2 min (game getMuslim name).pieces.militia)
         }

@@ -83,7 +83,7 @@ object Card_163 extends Card(163, "Status Quo", US, 3, NoRemove, NoLapsing, NoAu
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Select country: ", getCandidates)
+      askCountry(tr"Select country: ", getCandidates)
     else
       USBot.statusQuoTarget(getCandidates).get  // See Event Instructions table
 

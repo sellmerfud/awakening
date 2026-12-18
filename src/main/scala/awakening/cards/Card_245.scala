@@ -79,9 +79,9 @@ object Card_245 extends Card(245, "Green Movement 2.0", US, 1, NoRemove, NoLapsi
   def executeEvent(role: Role): Unit = {
     addEventTarget(Iran)
     if (lapsingEventInPlay(ArabWinter))
-      log("\nCannot place awakening markers. [Arab Winter]", Color.Event)
+      log(tr"\nCannot place awakening markers. [Arab Winter]", Color.Event)
     else if (!game.getMuslim(Iran).canTakeAwakeningOrReactionMarker)
-      log("\nIran cannot take an awakening marker.", Color.Event)
+      log(tr"\nIran cannot take an awakening marker.", Color.Event)
     else {
       println()
       addAwakeningMarker(Iran)

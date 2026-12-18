@@ -83,7 +83,7 @@ object Card_291 extends Card(291, "Vehicle-ramming Attacks", Jihadist, 1, NoRemo
   def executeEvent(role: Role): Unit = {
     if (game.availablePlots.contains(Plot1)) {
       val target = if (isHuman(role))
-        askCountry("Place level 1 Plot in which Hard Schengen country: ", getCandidates)
+        askCountry(tr"Place level 1 Plot in which Hard Schengen country: ", getCandidates)
       else
         JihadistBot.plotPriority(getCandidates).get
 
@@ -91,6 +91,6 @@ object Card_291 extends Card(291, "Vehicle-ramming Attacks", Jihadist, 1, NoRemo
       addAvailablePlotToCountry(target, Plot1, visible = true)
     }
     else
-      log("\nThere are no available level 1 plots.  The event has no effect.", Color.Event)
+      log(tr"\nThere are no available level 1 plots.  The event has no effect.", Color.Event)
   }
 }
