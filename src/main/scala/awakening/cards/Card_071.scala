@@ -78,7 +78,7 @@ object Card_071 extends Card(71, "Loose Nuke", Jihadist, 2, Remove, NoLapsing, N
     addEventTarget(Russia)
     val die = getDieRoll(tr"Enter event die roll: ", Some(role))
     val success = die <= (game getCountry Russia).governance
-    log(tr"Die roll: $die - ${if (success) "Success" else "Failure"}", Color.Event)
+    log(tr"Die roll: $die - ${if (success) tr"Success" else tr"Failure"}", Color.Event)
     if (success) {
       log(tr"The Loose Nukes WMD plot is now available")
       addRemovedWMDToAvailable(1)

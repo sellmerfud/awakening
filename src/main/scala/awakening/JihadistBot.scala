@@ -2587,7 +2587,7 @@ object JihadistBot extends BotHelpers {
       else {
         val die     = getDieRoll(tr"Enter die roll for recruit in $target: ")
         val success = c.recruitSucceeds(die)
-        val result  = if (success) "succeeds" else "fails"
+        val result  = if (success) tr"succeeds" else tr"fails"
         log(tr"${ordinal(i)} Recruit $result in $target with a roll of $die")
         success
       }
@@ -3420,7 +3420,7 @@ object JihadistBot extends BotHelpers {
             else {
               val die = getDieRoll(tr"Enter die roll for recruit in $target: ")
               val success = c.recruitSucceeds(die)
-              val result  = if (success) "succeeds" else "fails"
+              val result  = if (success) tr"succeeds" else tr"fails"
               log(tr"Recruit $result in $target with a roll of $die")
               if (success) {
                 val numCells = if (game.jihadistIdeology(Potent)) {
@@ -3501,7 +3501,7 @@ object JihadistBot extends BotHelpers {
             else {
               val die = getDieRoll(tr"Enter die roll for recruit in $target: ")
               val success = c.recruitSucceeds(die)
-              val result  = if (success) "succeeds" else "fails"
+              val result  = if (success) tr"succeeds" else tr"fails"
               log(tr"Recruit $result in $target with a roll of $die")
               if (success) {
                 val numCells = if (game.jihadistIdeology(Potent)) {
@@ -4010,7 +4010,7 @@ object JihadistBot extends BotHelpers {
             else {
               val die = getDieRoll(tr"Enter die roll for recruit in $target: ")
               val success = c.recruitSucceeds(die)
-              val result  = if (success) "succeeds" else "fails"
+              val result  = if (success) tr"succeeds" else tr"fails"
               log(tr"Recruit $result in $target with a roll of $die")
               if (success) {
                 val numCells = if (game.jihadistIdeology(Potent)) {

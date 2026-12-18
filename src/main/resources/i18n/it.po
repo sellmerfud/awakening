@@ -99,6 +99,18 @@ msgstr ""
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/LabyrinthAwakening.scala
+#: src/main/scala/awakening/cards/Card_048.scala
+msgid "succeeds"
+msgstr ""
+
+#: src/main/scala/awakening/JihadistBot.scala
+#: src/main/scala/awakening/LabyrinthAwakening.scala
+#: src/main/scala/awakening/cards/Card_048.scala
+msgid "fails"
+msgstr ""
+
+#: src/main/scala/awakening/JihadistBot.scala
+#: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} Recruit {1} in {2} with a roll of {3}"
 msgstr ""
 
@@ -249,10 +261,6 @@ msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Enter die roll: "
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Off Guard"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
@@ -1291,6 +1299,10 @@ msgid "Do you wish to declare a Caliphate with {0} as the Capital? (y/n) "
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
+msgid "Player"
+msgstr ""
+
+#: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nJihadist {0} declares {1} as the Caliphate Capital."
 msgstr ""
 
@@ -1716,11 +1728,19 @@ msgid "Regime Change"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "{0} Caliphate Capital marker"
+msgid "Add Caliphate Capital marker"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "{0} Caliphate member marker"
+msgid "Remove Caliphate Capital marker"
+msgstr ""
+
+#: src/main/scala/awakening/LabyrinthAwakening.scala
+msgid "Add Caliphate member marker"
+msgstr ""
+
+#: src/main/scala/awakening/LabyrinthAwakening.scala
+msgid "Remove Caliphate member marker"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
@@ -1950,6 +1970,9 @@ msgid "Enter WoI die roll for {0}: "
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
+#: src/main/scala/awakening/cards/Card_065.scala
+#: src/main/scala/awakening/cards/Card_069.scala
+#: ... (1 more)
 msgid "Failure"
 msgstr ""
 
@@ -1958,6 +1981,9 @@ msgid "{0} remains {1} {2}"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
+#: src/main/scala/awakening/cards/Card_065.scala
+#: src/main/scala/awakening/cards/Card_069.scala
+#: ... (1 more)
 msgid "Success"
 msgstr ""
 
@@ -2595,11 +2621,19 @@ msgid "Set funding to 1 (WMD Plot that was backlashed)"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "{0} funding by {1} (Muslim country at Good governance)"
+msgid "Increase funding by {0} (Muslim country at Good governance)"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "{0} funding by {1} (Muslim country at worse than Good governance)"
+msgid "Decrease funding by {0} (Muslim country at Good governance)"
+msgstr ""
+
+#: src/main/scala/awakening/LabyrinthAwakening.scala
+msgid "Increase funding by {0} (Muslim country at worse than Good governance)"
+msgstr ""
+
+#: src/main/scala/awakening/LabyrinthAwakening.scala
+msgid "Decrease funding by {0} (Muslim country at worse than Good governance)"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala

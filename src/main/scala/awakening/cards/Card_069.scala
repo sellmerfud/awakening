@@ -82,7 +82,7 @@ object Card_069 extends Card(69, "Kazakh Strain", Jihadist, 2, Remove, NoLapsing
       true
     else {
       val ok = die <= game.getCountry(CentralAsia).governance
-      log(tr"Die roll: $die - ${if (ok) "Success" else "Failure"}", Color.Event)
+      log(tr"Die roll: $die - ${if (ok) tr"Success" else tr"Failure"}", Color.Event)
       ok
     }
 

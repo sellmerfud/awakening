@@ -222,7 +222,7 @@ object LabyrinthAwakening {
   def isHuman(role: Role) = (role == game.humanRole)
 
   // US
-  val OffGuard  = BotDifficulty(1, tr"Off Guard", tr"Standard rules")
+  val OffGuard  = BotDifficulty(1, "Off Guard", tr"Standard rules")
   val Competent = BotDifficulty(2, "Competent", tr"Alert affects two plots in the same country")
   val Adept     = BotDifficulty(3, "Adept"    , tr"Disrupt at two or more troops awards +2 prestige")
   val Vigilant  = BotDifficulty(4, "Vigilant" , tr"No auto recruit in Regime Change or Civil War countries")
@@ -4396,7 +4396,7 @@ object LabyrinthAwakening {
 
   // Throws an exception if a Caliphate already exists
   def declareCaliphate(name: String): Unit = {
-    val side = if (isHuman(Jihadist)) "Player" else "Bot"
+    val side = if (isHuman(Jihadist)) tr"Player" else "Bot"
     val prevGameState = game
     assert(!game.caliphateDeclared, "declareCaliphate() called and a Caliphate Capital already on the map")
     assert(game.isMuslim(name), s"setCaliphateCapital() called on non-muslim country: $name")
@@ -5533,9 +5533,9 @@ object LabyrinthAwakening {
         val toMem   = to.isCaliphateMember(t.name)
 
         if (fromCap != toCap)
-          b += tr"${if (toCap) "Add" else "Remove"} Caliphate Capital marker"
+          b += (if (toCap) tr"Add Caliphate Capital marker" else tr"Remove Caliphate Capital marker")
         if (fromMem != toMem)
-          b += tr"${if (toMem) "Add" else "Remove"} Caliphate member marker"
+          b += (if (toMem) tr"Add Caliphate member marker" else tr"Remove Caliphate member marker")
       }
       showC(fromM, toM orElse toN, _.wmdCache, tr"WMD cache")
       (toM orElse toN) foreach { t =>
@@ -6331,7 +6331,7 @@ object LabyrinthAwakening {
           else
             die
           val success = modRoll <= game.getCountry(to).governance
-          log(if (success) "Success" else "Failure")
+          log(if (success) tr"Success" else tr"Failure")
           handleResult(success, from, to, active)
         }
         (to, success) :: performTravels(remaining)
@@ -6365,7 +6365,7 @@ object LabyrinthAwakening {
         val die = getDieRoll(tr"Enter plot die roll: ", Some(Jihadist))
         log(tr"Die roll: $die")
         val success = die <= game.getCountry(name).governance
-        log(if (success) "Success" else "Failure")
+        log(if (success) tr"Success" else tr"Failure")
 
         if (success) {
           // Ask the user which plot to place.  The Bot takes a random plot regardless of ops spent.
@@ -6460,7 +6460,7 @@ object LabyrinthAwakening {
             log(tr"\n${ord}Die roll: $die")
             val modRoll = modifyJihadRoll(die, m, major)
             val result  = modRoll <= m.governance
-            log(if (result) "Success" else "Failure")
+            log(if (result) tr"Success" else tr"Failure")
             (if (result) 1 else 0) + nextAttempt(num + 1)
           case _ => 0  // No more attempts
         }
@@ -6474,7 +6474,7 @@ object LabyrinthAwakening {
         )
         log()
         if (major)
-          log(tr"Major Jihad ${if (majorSuccess) "succeeds" else "fails"}")
+          log(tr"Major Jihad ${if (majorSuccess) tr"succeeds" else tr"fails"}")
         // Remove one active cell for each failure
         if (!ignoreFailures) {
           val actives = Pieces(activeCells = if (sadrFailure) failures -1 else failures)
@@ -7799,7 +7799,6 @@ object LabyrinthAwakening {
   // Returns the number of unblock plots that are resolved
   def resolvePlots(): Int = {
     case class Unblocked(name: String, isMuslim: Boolean, mapPlot: PlotOnMap)
-    def chng(amt: Int) = if (amt > 0) "Increase" else "Decrease"
 
     // Order plots so that backlashed plots are resolved first
     // This will ensure that beneficial plots do not increase
@@ -7877,12 +7876,14 @@ object LabyrinthAwakening {
             }
             else if (m.isGood) {
               val delta = if (mapPlot.backlashed) -2 else 2
-              log(tr"${chng(delta)} funding by ${delta.abs} (Muslim country at Good governance)")
+              log(if (delta > 0) tr"Increase funding by ${delta.abs} (Muslim country at Good governance)"
+                  else tr"Decrease funding by ${delta.abs} (Muslim country at Good governance)")
               adjustFundingByDelta(delta)
             }
             else {
               val delta = if (mapPlot.backlashed) -1 else 1
-              log(tr"${chng(delta)} funding by ${delta.abs} (Muslim country at worse than Good governance)")
+              log(if (delta > 0) tr"Increase funding by ${delta.abs} (Muslim country at worse than Good governance)"
+                  else tr"Decrease funding by ${delta.abs} (Muslim country at worse than Good governance)")
               adjustFundingByDelta(delta)
             }
             // Prestige
@@ -10779,7 +10780,7 @@ object LabyrinthAwakening {
         }
         val die     = getDieRoll(tr"Enter $ord recruit die roll in $dest: ", Some(Jihadist))
         val success = c.recruitSucceeds(die)
-        val result  = if (success) "succeeds" else "fails"
+        val result  = if (success) tr"succeeds" else tr"fails"
         log(tr"$ord Recruit $result in $dest with a roll of $die")
         (dest, success)
       }

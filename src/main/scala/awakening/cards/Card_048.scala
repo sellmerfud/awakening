@@ -89,7 +89,7 @@ object Card_048 extends Card(48, "Adam Gadahn", Jihadist, 1, NoRemove, NoLapsing
         val ord = ordinal(completed + 1)
         val die     = getDieRoll(tr"Enter $ord recruit die roll: ", Some(role))
         val success = die < 3
-        val result  = if (success) "succeeds" else "fails"
+        val result  = if (success) tr"succeeds" else tr"fails"
         log(tr"$ord recruit $result with a roll of $die", Color.Event)
         if (success) {
           val numCells = if (game.jihadistIdeology(Potent)) {
