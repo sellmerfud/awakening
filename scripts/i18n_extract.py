@@ -3,8 +3,9 @@
 Extract the translatable messages from the Scala sources and update the
 translation files in src/main/resources/i18n.
 
-A translatable message is either a  tr"..."  interpolated string or a
-tr("...")  call with a plain string literal.  The singular and plural form
+A translatable message is either a  tr"..."  interpolated string, a
+tr("...")  call with a plain string literal, or a  N_("...")  call (text
+marked for translation that is translated later with tr()).  The singular and plural form
 of the nouns passed as string literals to the helper functions that
 build counted phrases (amountOf, pluralize, numItem, askMapItems) and the
 names of the piece types are also extracted, since pluralize() translates
@@ -31,7 +32,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC_DIR = os.path.join(ROOT, "src", "main", "scala")
 I18N_DIR = os.path.join(ROOT, "src", "main", "resources", "i18n")
 
-TR_START = re.compile(r'(?<![A-Za-z0-9_$])tr(\(?)"')
+TR_START = re.compile(r'(?<![A-Za-z0-9_$])(?:tr|N_)(\(?)"')
 IDENT = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 # Functions taking a noun to be pluralized: name -> index of the noun argument.
 # The argument after the noun may be Some("plural form").
@@ -225,7 +226,7 @@ def extract_file(path):
         except ParseError as e:
             sys.exit("%s:%d: %s" % (rel, lineno, e))
         if not interpolated and not src.startswith(')', end):
-            sys.exit('%s:%d: tr("...") must be called with a single string literal' % (rel, lineno))
+            sys.exit('%s:%d: tr("...") and N_("...") must be called with a single string literal' % (rel, lineno))
         # Ignore keys that are only placeholders and punctuation
         if re.search(r'[A-Za-z]', re.sub(r'\{\d+\}', '', key)):
             messages.append((key, rel))

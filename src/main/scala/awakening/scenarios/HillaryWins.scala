@@ -42,7 +42,7 @@ import scala.annotation.tailrec
 import awakening.LabyrinthAwakening._
 
 object HillaryWins extends Scenario {
-  val name           = tr"Hillary Wins"
+  val name           = "Hillary Wins"
   val startingMode   = ForeverWarMode
   val allowsCampaign = false
   val prestige       = 6

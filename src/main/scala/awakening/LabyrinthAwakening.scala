@@ -56,6 +56,10 @@ object LabyrinthAwakening {
     def tr(args: Any*): String = I18n.interpolate(sc, args)
   }
   def tr(text: String): String = I18n.tr(text)
+  // Marks text for translation without translating it.  Use for text that
+  // is created before the language is selected or saved in the game file;
+  // translate it with tr() when it is displayed.
+  def N_(text: String): String = text
 
   lazy val SOFTWARE_VERSION: String = {
     def classLoader: ClassLoader =
@@ -213,8 +217,9 @@ object LabyrinthAwakening {
     }
   }
 
+  // The description is translated when displayed.
   case class BotDifficulty(val order: Int, name: String, description: String) {
-    override def toString() = f"$name%-10s - $description"
+    override def toString() = f"$name%-10s - ${tr(description)}"
     val key = name.toLowerCase
   }
 
@@ -222,20 +227,20 @@ object LabyrinthAwakening {
   def isHuman(role: Role) = (role == game.humanRole)
 
   // US
-  val OffGuard  = BotDifficulty(1, "Off Guard", tr"Standard rules")
-  val Competent = BotDifficulty(2, "Competent", tr"Alert affects two plots in the same country")
-  val Adept     = BotDifficulty(3, "Adept"    , tr"Disrupt at two or more troops awards +2 prestige")
-  val Vigilant  = BotDifficulty(4, "Vigilant" , tr"No auto recruit in Regime Change or Civil War countries")
-  val Ruthless  = BotDifficulty(5, "Ruthless" , tr"US associated events trigger on first plot")
-  val NoMercy   = BotDifficulty(6, "NoMercy"  , tr"Ignore DRM penalty on War of Ideas")
+  val OffGuard  = BotDifficulty(1, "Off Guard", N_("Standard rules"))
+  val Competent = BotDifficulty(2, "Competent", N_("Alert affects two plots in the same country"))
+  val Adept     = BotDifficulty(3, "Adept"    , N_("Disrupt at two or more troops awards +2 prestige"))
+  val Vigilant  = BotDifficulty(4, "Vigilant" , N_("No auto recruit in Regime Change or Civil War countries"))
+  val Ruthless  = BotDifficulty(5, "Ruthless" , N_("US associated events trigger on first plot"))
+  val NoMercy   = BotDifficulty(6, "NoMercy"  , N_("Ignore DRM penalty on War of Ideas"))
 
   // Jihadist
-  val Muddled    = BotDifficulty(1, "Muddled"   , tr"Standard rules")
-  val Coherent   = BotDifficulty(2, "Coherent"  , tr"Ignore DRM penalty during Minor Jihad")
-  val Attractive = BotDifficulty(3, "Attractive", tr"Each successful plot places two available plot markers")
-  val Potent     = BotDifficulty(4, "Potent"    , tr"Each successful recruit places two available cells")
-  val Infectious = BotDifficulty(5, "Infectious", tr"US must play all cards")
-  val Virulent   = BotDifficulty(6, "Virulent"  , tr"Ignore all DRM penalties")
+  val Muddled    = BotDifficulty(1, "Muddled"   , N_("Standard rules"))
+  val Coherent   = BotDifficulty(2, "Coherent"  , N_("Ignore DRM penalty during Minor Jihad"))
+  val Attractive = BotDifficulty(3, "Attractive", N_("Each successful plot places two available plot markers"))
+  val Potent     = BotDifficulty(4, "Potent"    , N_("Each successful recruit places two available cells"))
+  val Infectious = BotDifficulty(5, "Infectious", N_("US must play all cards"))
+  val Virulent   = BotDifficulty(6, "Virulent"  , N_("Ignore all DRM penalties"))
 
   object BotDifficulty {
     implicit val BotDifficultyOrdering: Ordering[BotDifficulty] =
@@ -330,7 +335,7 @@ object LabyrinthAwakening {
   val TanRegimeChange   = "Tan"
 
   // Troop commitment
-  val LowIntensity = tr"Low Intensity"
+  val LowIntensity = "Low Intensity"
   val War          = "War"
   val Overstretch  = "Overstretch"
   val USCardDraw = Map(LowIntensity -> 9, War -> 8, Overstretch -> 7)
@@ -339,7 +344,7 @@ object LabyrinthAwakening {
   val Low      = "Low"
   val Medium   = "Medium"
   val High     = "High"
-  val VeryHigh = tr"Very High"
+  val VeryHigh = "Very High"
 
   def getPrestigeLevel(prestigeValue: Int) =
     prestigeValue match {
@@ -420,13 +425,13 @@ object LabyrinthAwakening {
   val Adversary = "Adversary"
 
   val Canada            = "Canada"
-  val UnitedStates      = tr"United States"
-  val UnitedKingdom     = tr"United Kingdom"
+  val UnitedStates      = "United States"
+  val UnitedKingdom     = "United Kingdom"
   val Serbia            = "Serbia"
   val Israel            = "Israel"
   val India             = "India"
   val Scandinavia       = "Scandinavia"
-  val EasternEurope     = tr"Eastern Europe"
+  val EasternEurope     = "Eastern Europe"
   val Benelux           = "Benelux"
   val Germany           = "Germany"
   val France            = "France"
@@ -446,14 +451,14 @@ object LabyrinthAwakening {
   val Somalia           = "Somalia"
   val Jordan            = "Jordan"
   val Syria             = "Syria"
-  val CentralAsia       = tr"Central Asia"
+  val CentralAsia       = "Central Asia"
   val IndonesiaMalaysia = "Indonesia/Malaysia"
   val Turkey            = "Turkey"
   val Lebanon           = "Lebanon"
   val Yemen             = "Yemen"
   val Iraq              = "Iraq"
-  val SaudiArabia       = tr"Saudi Arabia"
-  val GulfStates        = tr"Gulf States"
+  val SaudiArabia       = "Saudi Arabia"
+  val GulfStates        = "Gulf States"
   val Pakistan          = "Pakistan"
   val Afghanistan       = "Afghanistan"
   val Iran              = "Iran"
@@ -1272,7 +1277,7 @@ object LabyrinthAwakening {
       .map(t => amtPiece(totalOf(t), t))
 
     override def toString() =
-      if (isEmpty) "none"
+      if (isEmpty) tr"none"
       else descriptions.mkString(", ")
 
     // Return true of this Pieces instance contains at least all of the specified pieces.
@@ -2216,7 +2221,7 @@ object LabyrinthAwakening {
         summary.add(tr"")
         summary.add(tr"Scenario Notes:")
         summary.add(separator())
-        summary.addSeq(scenarioNotes)
+        summary.addSeq(scenarioNotes.map(tr))
       }
 
       summary.add(tr"")
@@ -8692,7 +8697,7 @@ object LabyrinthAwakening {
     }
   }
 
-  val AbortCard = tr"abort card"
+  val AbortCard = "abort card"
   case class ExitProgram(code: Int) extends Exception
   case object QuitGame    extends Exception
   case object AbortAction extends Exception
@@ -8759,7 +8764,7 @@ object LabyrinthAwakening {
     def diffHelp(diffs: Seq[BotDifficulty]): Seq[String] = {
       val maxLen = longestString(diffs.map(_.name))
       val fmt = tr"%%-%ds - %%s".format(maxLen)
-      diffs.map(d => fmt.format(d.name, d.description))
+      diffs.map(d => fmt.format(d.name, tr(d.description)))
     }
     case class JihadDiff(diff: BotDifficulty)
     case class USDiff(diff: BotDifficulty)

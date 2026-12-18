@@ -41,7 +41,7 @@ package awakening.scenarios
 import awakening.LabyrinthAwakening._
 
 object LetsRoll extends Scenario {
-  val name           = tr"Let's Roll"
+  val name           = "Let's Roll"
   val startingMode   = LabyrinthMode
   val allowsCampaign = true
   val prestige       = 7

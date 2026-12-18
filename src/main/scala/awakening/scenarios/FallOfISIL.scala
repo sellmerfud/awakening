@@ -41,7 +41,7 @@ package awakening.scenarios
 import awakening.LabyrinthAwakening._
 
 object FallOfISIL extends Scenario {
-  val name           = tr"Fall Of ISIL"
+  val name           = "Fall Of ISIL"
   val startingMode   = ForeverWarMode
   val allowsCampaign = false
   val prestige       = 5

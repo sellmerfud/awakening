@@ -312,39 +312,7 @@ msgid "{0} (backlashed)"
 msgstr "{0} (backlashed)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Low Intensity"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Very High"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Islamist Rule"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "United States"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "United Kingdom"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Eastern Europe"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Central Asia"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Saudi Arabia"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Gulf States"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
@@ -3051,10 +3019,6 @@ msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Beginning of game"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "abort card"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
@@ -8201,45 +8165,9 @@ msgstr ""
 msgid "Choose three countries where you would like to place a sleeper cell:"
 msgstr ""
 
-#: src/main/scala/awakening/scenarios/FallOfISIL.scala
-msgid "Fall Of ISIL"
-msgstr ""
-
-#: src/main/scala/awakening/scenarios/HillaryWins.scala
-msgid "Hillary Wins"
-msgstr ""
-
 #: src/main/scala/awakening/scenarios/HillaryWins.scala
 #: src/main/scala/awakening/scenarios/TrumpTakesCommand.scala
 msgid "\nAs part of setup we place an Awakening marker in two different random Muslim countries"
-msgstr ""
-
-#: src/main/scala/awakening/scenarios/IslamicStateOfIraq.scala
-msgid "Islamic State of Iraq & the Levant (ISIL)"
-msgstr ""
-
-#: src/main/scala/awakening/scenarios/LetsRoll.scala
-msgid "Let's Roll"
-msgstr ""
-
-#: src/main/scala/awakening/scenarios/MissionAccomplished.scala
-msgid "Mission Accomplished"
-msgstr ""
-
-#: src/main/scala/awakening/scenarios/MittsTurn.scala
-msgid "Mitt's Turn"
-msgstr ""
-
-#: src/main/scala/awakening/scenarios/StatusOfForces.scala
-msgid "Status of Forces Agreement"
-msgstr ""
-
-#: src/main/scala/awakening/scenarios/Surge.scala
-msgid "Surge: The New Way Forward"
-msgstr ""
-
-#: src/main/scala/awakening/scenarios/TrumpTakesCommand.scala
-msgid "Trump Takes Command"
 msgstr ""
 
 #: src/main/scala/awakening/scenarios/TrumpTakesCommand.scala
@@ -8252,8 +8180,4 @@ msgstr ""
 
 #: src/main/scala/awakening/scenarios/TrumpTakesCommand.scala
 msgid "during the game."
-msgstr ""
-
-#: src/main/scala/awakening/scenarios/YouCanCallMeAl.scala
-msgid "You Can Call Me Al"
 msgstr ""
