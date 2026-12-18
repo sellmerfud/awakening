@@ -2894,7 +2894,7 @@ object LabyrinthAwakening {
       println(tr"\n$countryName has ${andList(cellsPresent.descriptions)}")
 
       if (maxCells == 1) {
-        val choices = List((1, 0) -> "Active", (0, 1) -> "Sleeper")
+        val choices = List((1, 0) -> tr("Active"), (0, 1) -> tr("Sleeper"))
         askMenu(tr"Which cell:", choices).head
       }
       else {
@@ -3221,7 +3221,7 @@ object LabyrinthAwakening {
     if (initial.isEmpty && onlyList.nonEmpty) {
       val cardChoices = onlyList.map(n => Some(n) -> cardNumAndName(n))
       val menuChoices = if (allowNone)
-        cardChoices :+ (None -> "None")
+        cardChoices :+ (None -> tr("None"))
       else
         cardChoices
       askMenu(prompt, menuChoices).head
@@ -8450,14 +8450,14 @@ object LabyrinthAwakening {
       Some(LabyrinthMode)  -> tr"Labyrinth: The War on Terror, 2001 - ?",
       Some(AwakeningMode)  -> tr"Labyrinth The Awakening, 2010 - ?",
       Some(ForeverWarMode) -> tr"Labyrinth The Forever War, 2015 - ?",
-      None                 -> "Cancel"
+      None                 -> tr("Cancel")
     )
 
     askMenu(tr"Play a scenario from which game:", gameChoices, allowAbort = false).head.flatMap { mode =>
       val scenarioChoices = scenarios.toList
         .filter(_._2.startingMode == mode)
         .map { case (key, scenario) => Some(key) -> scenario.name }
-      val choices = scenarioChoices :+ (None -> "Cancel")
+      val choices = scenarioChoices :+ (None -> tr("Cancel"))
 
       askMenu(tr"Choose a scenario:", choices, allowAbort = false).head
     }
@@ -8489,7 +8489,7 @@ object LabyrinthAwakening {
         Some(len -> true) -> tr"Campaign game   ($len decks, $modes)"
       }
 
-    val choices = singleChoices:::campChoices:::(None, "Cancel")::Nil
+    val choices = singleChoices:::campChoices:::(None, tr("Cancel"))::Nil
 
     askMenu(tr"Choose game style:", choices, allowAbort = false).head
   }
@@ -8499,7 +8499,7 @@ object LabyrinthAwakening {
     val choices = List(
       Some(US)       -> tr"Play as US",
       Some(Jihadist) -> tr"Play as Jihadist",
-      None           -> "Cancel")
+      None           -> tr("Cancel"))
     askMenu(tr"Choose a side:", choices, allowAbort = false).head
   }
 
@@ -8540,7 +8540,7 @@ object LabyrinthAwakening {
             .dropWhile(_ == "")
           Some(name) -> (name, summary)
         }
-      choices :+ (None -> ("Cancel", Seq.empty))
+      choices :+ (None -> (tr("Cancel"), Seq.empty))
     }
     val games = savedGames()
     sealed trait MenuChoice
@@ -8587,7 +8587,7 @@ object LabyrinthAwakening {
     val choices = List(
       Some(false) -> tr"Standard Awakening Jihadist Bot",
       Some(true)  -> tr"Enhanced Jihadist Bot",
-      None        -> "Cancel"
+      None        -> tr("Cancel")
     )
     askMenu(tr"\nChoose Bot opponent:", choices).head
   }
@@ -9117,9 +9117,9 @@ object LabyrinthAwakening {
       (prev, levels) match {
         case (_, Nil) => Nil
         case (None, (d@BotDifficulty(_, name, desc)) :: rest) =>
-          (num.toString -> tr"${fmt.format(name)}: $desc") :: nextChoice(num+1, Some(d), rest)
+          (num.toString -> tr"${fmt.format(name)}: ${tr(desc)}") :: nextChoice(num+1, Some(d), rest)
         case (Some(BotDifficulty(_, pname, _)), (d@BotDifficulty(_, name, desc)) :: rest) =>
-          (num.toString -> tr"${fmt.format(name)}: $pname plus $desc") :: nextChoice(num+1, Some(d), rest)
+          (num.toString -> tr"${fmt.format(name)}: $pname plus ${tr(desc)}") :: nextChoice(num+1, Some(d), rest)
       }
 
     levels.take(askMenu(tr"Choose a difficulty level:", nextChoice(1, None, levels), allowAbort = false).head.toInt)
@@ -9459,7 +9459,7 @@ object LabyrinthAwakening {
     else
       tr"$activeRole Bot's ${ordinal(phaseNum)} action phase"
     val turn = tr"Turn ${game.turn}"
-    val played = tr"${amountOf(numCardsPlayed, "Card")} played"
+    val played = if (numCardsPlayed == 1) tr"$numCardsPlayed Card played" else tr"$numCardsPlayed Cards played"
     val drawPile = tr"${numCardsInDrawPile()} in draw pile"
     val inHand = tr"$numInHand in hand"
     val lineLen = 56
@@ -11833,7 +11833,7 @@ object LabyrinthAwakening {
         case Nil => None
         case _ =>
           val choices = source.plots.toList.sorted.map(p => Some(p) -> p.toString) :+
-            (None, "Cancel")
+            (None, tr("Cancel"))
           askMenu(tr"Move which plot:", choices, allowAbort = false).head
       }
 
@@ -11846,7 +11846,7 @@ object LabyrinthAwakening {
           else
             List(Avail, Resolved).filter(l => l != source)
           val locChoices = dests.map(l => Some(l) -> l.name)
-          val choices = locChoices ::: List(None ->"Cancel")
+          val choices = locChoices ::: List(None ->tr("Cancel"))
           askMenu(tr"Move $plot to: ", choices, allowAbort = false).head match {
             case None =>
             case Some(dest) =>
@@ -11862,7 +11862,7 @@ object LabyrinthAwakening {
       val locChoices = locations
         .filter(_.plots.nonEmpty)
         .map(l => Some(l) -> l.name)
-      val choices = locChoices ::: List(None ->"Finished")
+      val choices = locChoices ::: List(None ->tr("Finished"))
 
       showAll()
       askMenu(tr"Move a plot from: ", choices, allowAbort = false).head match {
