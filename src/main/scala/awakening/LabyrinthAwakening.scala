@@ -2936,7 +2936,7 @@ object LabyrinthAwakening {
         val (actives, sleepers) = if (maxCells == 1 && sadr)
           (0, 0)
         else if (maxCells == 1) // Not selecting Sadr
-          askMenu(tr"Which cell:", List((1, 0) -> "Active", (0, 1) -> "Sleeper")).head
+          askMenu(tr"Which cell:", List((1, 0) -> tr("Active"), (0, 1) -> tr("Sleeper"))).head
         else {
           val adjustedMax = if (sadr) maxCells - 1 else maxCells
           if (adjustedMax == cellsPresent.total)
@@ -9913,9 +9913,9 @@ object LabyrinthAwakening {
   def humanUsCardPlay(card: Card, ignoreEvent: Boolean): Unit = {
     val maxOps        = (card.ops + game.reserves.us) min 3
     val ExecuteEvent  = tr"Execute event"
-    val WarOfIdeas    = tr"War of ideas"
+    val WarOfIdeas    = "War of ideas"
     val Deploy        = "Deploy"
-    val RegimeChg     = tr"Regime change"
+    val RegimeChg     = "Regime change"
     val RegimeChgDisp = if (card.ops == 3) RegimeChg else tr"$RegimeChg (using reserves)"
     val Withdraw      = "Withdraw"
     val WithdrawDisp = if (card.ops == 3) Withdraw else tr"$Withdraw (using reserves)"
@@ -10189,9 +10189,9 @@ object LabyrinthAwakening {
   // This method allows the human player to execute an operation with the
   // given number of Ops.  This is called by some event card actions.
   def humanExecuteOperation(ops: Int): Unit = {
-    val WarOfIdeas   = tr"War of Ideas"
+    val WarOfIdeas   = "War of Ideas"
     val Deploy       = "Deploy"
-    val RegimeChg    = tr"Regime change"
+    val RegimeChg    = "Regime change"
     val Withdraw     = "Withdraw"
     val Disrupt      = "Disrupt"
     val Alert        = "Alert"

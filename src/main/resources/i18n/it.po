@@ -3470,14 +3470,6 @@ msgid "Execute event"
 msgstr "Esegui l'evento"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "War of ideas"
-msgstr "War of Ideas"
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Regime change"
-msgstr "Regime Change"
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} (using reserves)"
 msgstr "{0} (usando le riserve)"
 
@@ -3584,10 +3576,6 @@ msgstr "\nL'operazione di {0} richiede 3 Ops."
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} player expends their reserves of {1}"
 msgstr "Il giocatore {0} spende le sue riserve di {1}"
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "War of Ideas"
-msgstr "War of Ideas"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Add 1 OP to reserves"
@@ -4327,6 +4315,10 @@ msgstr "Il segnalino Training Camps verrà rimosso"
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Do you wish to continue? (y/n) "
 msgstr "Vuoi continuare? (s/n) "
+
+#: src/main/scala/awakening/LabyrinthAwakening.scala
+msgid "Regime change"
+msgstr "Regime Change"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Awakening markers"
