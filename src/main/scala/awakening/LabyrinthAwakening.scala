@@ -9376,7 +9376,8 @@ object LabyrinthAwakening {
   // This is the main prompt for taking an action during
   // the game.
   def actionPhasePrompt(): (UserAction, Option[String]) = {
-    val PlayCardName = tr"Play card"
+    // The action names are typed by the user, so they are not translated.
+    val PlayCardName = "Play card"
     def getResponse(prompt: String, options: Seq[String], allowInt: Boolean, allow2Ints: Boolean): Option[(String, Option[String])] = {
       val HELP = raw"(?i)(?:\?|he|hel|help)".r
       val TWO_INTS = raw"(\d+)(?:,\s*|\s+,?\s*)(\d+)".r
@@ -9427,14 +9428,14 @@ object LabyrinthAwakening {
     else
       None
     val (holdLast, holdMsg) = if (isUSHuman && numInHand == 1)
-      (true, tr" (holding last card)")
+      (true, " (holding last card)")
     else
       (false, "")
     val mainChoices = ListMap(List(
       choice(canPlay,     PlayCardName, PlayCard),
-      choice(canDiscard,  tr"Discard last card (with no effect)", DiscardLast),
-      choice(canCadre,    tr"Volunatary cadre removal", RemoveCadre),
-      choice(canEndPhase, tr"End action phase$holdMsg", EndPhase(holdLast)),
+      choice(canDiscard,  "Discard last card (with no effect)", DiscardLast),
+      choice(canCadre,    "Volunatary cadre removal", RemoveCadre),
+      choice(canEndPhase, s"End action phase$holdMsg", EndPhase(holdLast)),
     ).flatten:_*)
 
     val otherChoices = ListMap(List(
@@ -9453,8 +9454,10 @@ object LabyrinthAwakening {
     else
         tr"${amountOf(game.reserves.us, "Op")} in reserve"
     val phaseNum = actionPhaseCount(activeRole) + 1
-    val roleType = if (isHuman(activeRole)) "Player's" else "Bot's"
-    val phase = tr"$activeRole $roleType ${ordinal(phaseNum)} action phase"
+    val phase = if (isHuman(activeRole))
+      tr"$activeRole Player's ${ordinal(phaseNum)} action phase"
+    else
+      tr"$activeRole Bot's ${ordinal(phaseNum)} action phase"
     val turn = tr"Turn ${game.turn}"
     val played = tr"${amountOf(numCardsPlayed, "Card")} played"
     val drawPile = tr"${numCardsInDrawPile()} in draw pile"
@@ -9551,7 +9554,7 @@ object LabyrinthAwakening {
       val numCardsPlayed = numCardsPlayedInCurrentPhase()
       val numInHand = numCardsInHand(activeRole)
       val owner = if (isHuman(activeRole))
-        "your"
+        tr"your"
       else
         tr"$activeRole Bot's"
       val isUSHuman = activeRole == US && isHuman(US)

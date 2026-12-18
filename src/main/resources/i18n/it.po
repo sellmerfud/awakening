@@ -1977,756 +1977,756 @@ msgstr "Imposta l'allineamento di {0} a Ally"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove aid markers from {0}"
-msgstr ""
+msgstr "Rimuovi i segnalini Aid da {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove aid marker from {0}"
-msgstr ""
+msgstr "Rimuovi il segnalino Aid da {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Add besieged regime marker to {0}"
-msgstr ""
+msgstr "Aggiungi il segnalino Besieged regime a {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Disrupt removes only 1 cell [{0}]"
-msgstr ""
+msgstr "Disrupt rimuove solo 1 cellula [{0}]"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} Bot with Adept resolve disrupt increases prestige by 2"
-msgstr ""
+msgstr "Il Bot {0} con determinazione Adept: il disrupt aumenta il prestigio di 2"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} alerted in {1}, remove it from the game."
-msgstr ""
+msgstr "{0} sottoposto ad Alert in {1}: rimuovilo dal gioco."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Increase prestige 1 (alerting WMD plot)"
-msgstr ""
+msgstr "Aumenta il prestigio di 1 (Alert di un complotto WMD)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} alerted in {1}, move it to the resolved plots box."
-msgstr ""
+msgstr "{0} sottoposto ad Alert in {1}: spostalo nel box dei complotti risolti."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} alerted in {1}, move it to the available plots box."
-msgstr ""
+msgstr "{0} sottoposto ad Alert in {1}: spostalo nel box dei complotti disponibili."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Travelling a sleeper cell within the same country has no further effect"
-msgstr ""
+msgstr "Il Travel di una cellula dormiente all'interno dello stesso paese non ha altri effetti"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Attempt travel from {0} to {1}"
-msgstr ""
+msgstr "Tentativo di Travel da {0} a {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Travel from {0} to {1} succeeds automatically{2}"
-msgstr ""
+msgstr "Il Travel da {0} a {1} riesce automaticamente{2}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Enter travel die roll: "
-msgstr ""
+msgstr "Inserisci il tiro di dado per il Travel: "
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "-1 Travelling from Training Camps"
-msgstr ""
+msgstr "-1 Travel dai Training Camps"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There are no more available plots"
-msgstr ""
+msgstr "Non ci sono altri complotti disponibili"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Plot attempt in {0}"
-msgstr ""
+msgstr "Tentativo di Plot in {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Using an already active cell"
-msgstr ""
+msgstr "Si usa una cellula già attiva"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Enter plot die roll: "
-msgstr ""
+msgstr "Inserisci il tiro di dado per il Plot: "
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} Bot with Attractive Ideology places two plots"
-msgstr ""
+msgstr "Il Bot {0} con Ideologia Attractive piazza due complotti"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Major Jihad"
-msgstr ""
+msgstr "Major Jihad"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Conduct {0} in {1}"
-msgstr ""
+msgstr "Esegue {0} in {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid ", ignoring failures"
-msgstr ""
+msgstr ", ignorando i fallimenti"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Rolling {0}{1}"
-msgstr ""
+msgstr "Tiro {0}{1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid ", using {0}"
-msgstr ""
+msgstr ", usando {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Rolling {0}{1}{2}"
-msgstr ""
+msgstr "Tiro {0}{1}{2}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Enter {0}Jihad die roll: "
-msgstr ""
+msgstr "Inserisci il {0}tiro di dado per la Jihad: "
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\n{0}Die roll: {1}"
-msgstr ""
+msgstr "\n{0}Tiro di dado: {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Major Jihad {0}"
-msgstr ""
+msgstr "Major Jihad: {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\n%s event \"%s\" is cancelled by \"Fake News\""
-msgstr ""
+msgstr "\nL'evento %s \"%s\" viene annullato da \"Fake News\""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\n%s automatic event \"%s\" triggers"
-msgstr ""
+msgstr "\nL'evento automatico %s \"%s\" si attiva"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\n%s event \"%s\" triggers"
-msgstr ""
+msgstr "\nL'evento %s \"%s\" si attiva"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\n%s executes the \"%s\" event"
-msgstr ""
+msgstr "\n%s esegue l'evento \"%s\""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nIMPORTANT!"
-msgstr ""
+msgstr "\nIMPORTANTE!"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Place the \"Critical Middle\" card in the approximate middle of the draw pile."
-msgstr ""
+msgstr "Metti la carta \"Critical Middle\" circa a metà del mazzo di pesca."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nPut %s in the discard pile"
-msgstr ""
+msgstr "\nMetti %s nella pila degli scarti"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nRemove %s from the game"
-msgstr ""
+msgstr "\nRimuovi %s dal gioco"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nPut %s in the lapsing box"
-msgstr ""
+msgstr "\nMetti %s nel box lapsing"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\n%s drawn from the 1st Plot box"
-msgstr ""
+msgstr "\n%s pescata dal box First Plot"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nRoll Prestige..."
-msgstr ""
+msgstr "\nTiro per il prestigio..."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Enter die roll for prestige change direction: "
-msgstr ""
+msgstr "Inserisci il tiro di dado per la direzione del cambio di prestigio: "
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Enter 1st die roll for prestige change value: "
-msgstr ""
+msgstr "Inserisci il 1° tiro di dado per l'entità del cambio di prestigio: "
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Enter 2nd die roll for prestige change value: "
-msgstr ""
+msgstr "Inserisci il 2° tiro di dado per l'entità del cambio di prestigio: "
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Direction roll: {0}"
-msgstr ""
+msgstr "Tiro per la direzione: {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "-1: GWOT penalty is not zero"
-msgstr ""
+msgstr "-1: la penalità GWOT non è zero"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Rolls for shift amount: {0} and {1} (lowest value is used)"
-msgstr ""
+msgstr "Tiri per l'entità dello spostamento: {0} e {1} (si usa il valore più basso)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "The governance of {0} remains {1}"
-msgstr ""
+msgstr "La governance di {0} resta {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Improve governance of {0} to {1}"
-msgstr ""
+msgstr "Migliora la governance di {0} a {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove besieged regime marker from {0}"
-msgstr ""
+msgstr "Rimuovi il segnalino Besieged regime da {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove {0} from {1}"
-msgstr ""
+msgstr "Rimuovi {0} da {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 #: src/main/scala/awakening/cards/Card_259.scala
 msgid "Remove {0} militia from {1}"
-msgstr ""
+msgstr "Rimuovi {0} milizie da {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Improve the governance of {0} to {1}"
-msgstr ""
+msgstr "Migliora la governance di {0} a {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Set governance of {0} to {1}"
-msgstr ""
+msgstr "Imposta la governance di {0} a {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Set US prestige to 1 (troops present)"
-msgstr ""
+msgstr "Imposta il prestigio US a 1 (truppe presenti)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Degrade the governance of {0} to {1}"
-msgstr ""
+msgstr "Peggiora la governance di {0} a {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Set {0} to {1} {2}"
-msgstr ""
+msgstr "Imposta {0} a {1} {2}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Set the alignment of {0} to {1}"
-msgstr ""
+msgstr "Imposta l'allineamento di {0} a {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Iran may resume oil exports"
-msgstr ""
+msgstr "L'Iran può riprendere le esportazioni di petrolio"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "The alignment of {0} remains {1}"
-msgstr ""
+msgstr "L'allineamento di {0} resta {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Revert {0} to an untested country"
-msgstr ""
+msgstr "Riporta {0} a paese non testato"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove the {0} governance marker from {1}"
-msgstr ""
+msgstr "Rimuovi il segnalino di governance {0} da {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove the {0} posture marker from {1}"
-msgstr ""
+msgstr "Rimuovi il segnalino di postura {0} da {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Set posture of {0} to {1}"
-msgstr ""
+msgstr "Imposta la postura di {0} a {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nFlip Iran country mat to its Shia-Mix Muslim side"
-msgstr ""
+msgstr "\nGira la scheda paese dell'Iran sul lato musulmano Shia-Mix"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Set Iran to Fair Adversary"
-msgstr ""
+msgstr "Imposta l'Iran a Fair Adversary"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "The {0} has been disrupted."
-msgstr ""
+msgstr "Il {0} è stato sottoposto a disrupt."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Iran is now a 2 Resource country again."
-msgstr ""
+msgstr "L'Iran torna a essere un paese da 2 risorse."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Place \"{0}\" marker in the Events In Play box"
-msgstr ""
+msgstr "Piazza il segnalino \"{0}\" nel box Events In Play"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nSouth China Seas Crisis ends"
-msgstr ""
+msgstr "\nLa South China Seas Crisis finisce"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Sequestration ends"
-msgstr ""
+msgstr "La Sequestration finisce"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove \"{0}\" marker from the Events In Play box"
-msgstr ""
+msgstr "Rimuovi il segnalino \"{0}\" dal box Events In Play"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Flip the \"Trump Tweets\" marker to ON"
-msgstr ""
+msgstr "Gira il segnalino \"Trump Tweets\" su ON"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Flip the \"Trump Tweets\" marker to OFF"
-msgstr ""
+msgstr "Gira il segnalino \"Trump Tweets\" su OFF"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Place \"{0}\" marker in {1}"
-msgstr ""
+msgstr "Piazza il segnalino \"{0}\" in {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove \"{0}\" marker from {1}"
-msgstr ""
+msgstr "Rimuovi il segnalino \"{0}\" da {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Training Camps marker remains in {0}"
-msgstr ""
+msgstr "Il segnalino Training Camps resta in {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There is no longer an event in play that grants extra cells"
-msgstr ""
+msgstr "Non c'è più in gioco un evento che concede cellule extra"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} is in play and a Caliphate has been declared"
-msgstr ""
+msgstr "{0} è in gioco ed è stato dichiarato un Caliphate"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} is in a Caliphate country"
-msgstr ""
+msgstr "{0} è in un paese del Caliphate"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} is in play and no Caliphate has been declared"
-msgstr ""
+msgstr "{0} è in gioco e non è stato dichiarato alcun Caliphate"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} is in play in a non-Caliphate country"
-msgstr ""
+msgstr "{0} è in gioco in un paese non del Caliphate"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "The \"extra cells\" area now has a capacity of {0}"
-msgstr ""
+msgstr "L'area \"extra cells\" ora ha una capacità di {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Add {0} to the right of the Ample Funding Box"
-msgstr ""
+msgstr "Aggiungi {0} a destra del box Ample Funding"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove the {0} from the \"extra cells\" area to out of play"
-msgstr ""
+msgstr "Togli {0} dall'area \"extra cells\" e mettile fuori gioco"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Add civil war marker to {0}"
-msgstr ""
+msgstr "Aggiungi il segnalino Civil War a {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove regime change marker from {0}"
-msgstr ""
+msgstr "Rimuovi il segnalino Regime Change da {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There are no militia available to replace awakening markers"
-msgstr ""
+msgstr "Non ci sono milizie disponibili per sostituire i segnalini Awakening"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There is only 1 militia available to replace an awakening marker"
-msgstr ""
+msgstr "C'è solo 1 milizia disponibile per sostituire un segnalino Awakening"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There are only {0} militia available to replace awakening markers."
-msgstr ""
+msgstr "Ci sono solo {0} milizie disponibili per sostituire i segnalini Awakening."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} replaced by militia"
-msgstr ""
+msgstr "{0} sostituiti da milizie"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There are no cells available to replace reaction markers"
-msgstr ""
+msgstr "Non ci sono cellule disponibili per sostituire i segnalini Reaction"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There is only 1 cells available to replace a reaction marker"
-msgstr ""
+msgstr "C'è solo 1 cellula disponibile per sostituire un segnalino Reaction"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There are only {0} cells available to replace reaction markers."
-msgstr ""
+msgstr "Ci sono solo {0} cellule disponibili per sostituire i segnalini Reaction."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} replaced by cells"
-msgstr ""
+msgstr "{0} sostituiti da cellule"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove civil war marker from {0}"
-msgstr ""
+msgstr "Rimuovi il segnalino Civil War da {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "the troops track"
-msgstr ""
+msgstr "il track delle truppe"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Move {0} from {1} to {2}"
-msgstr ""
+msgstr "Sposta {0} da {1} a {2}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Move the troop commitment marker from {0} to {1}"
-msgstr ""
+msgstr "Sposta il segnalino dell'impegno truppe da {0} a {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Move {0} from {1} to the off-map box"
-msgstr ""
+msgstr "Sposta {0} da {1} al box fuori mappa"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Move {0} from the off-map box to the troops track"
-msgstr ""
+msgstr "Sposta {0} dal box fuori mappa al track delle truppe"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Add {0} militia to {1} from the track"
-msgstr ""
+msgstr "Aggiungi {0} milizie a {1} dal track"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove {0} militia from {1} to the track"
-msgstr ""
+msgstr "Rimuovi {0} milizie da {1} e rimettile sul track"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "%sAdd %s to %s from the funding track"
-msgstr ""
+msgstr "%sAggiungi %s a %s dal track del funding"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "%sAdd %s to %s from the \"extra cells\" available area"
-msgstr ""
+msgstr "%sAggiungi %s a %s dall'area \"extra cells\" disponibili"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "%sRemove %s from %s to out of play"
-msgstr ""
+msgstr "%sRimuovi %s da %s e mettile fuori gioco"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "%sRemove %s from %s to the \"extra cells\" area"
-msgstr ""
+msgstr "%sRimuovi %s da %s e mettile nell'area \"extra cells\""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "%sRemove %s from %s to the funding track"
-msgstr ""
+msgstr "%sRimuovi %s da %s e rimettile sul track del funding"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} in {1} travels in place and becomes {2}"
-msgstr ""
+msgstr "{0} in {1} fa Travel sul posto e diventa {2}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} in {1} travel in place and become {2}"
-msgstr ""
+msgstr "{0} in {1} fanno Travel sul posto e diventano {2}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Move {0} from {1} to {2} as {3}"
-msgstr ""
+msgstr "Sposta {0} da {1} a {2} come {3}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Flip {0} in {1} to active"
-msgstr ""
+msgstr "Gira {0} in {1} su attive"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Flip all sleeper cells in {0} to active"
-msgstr ""
+msgstr "Gira tutte le cellule dormienti in {0} su attive"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Flip {0} in {1} to hidden"
-msgstr ""
+msgstr "Gira {0} in {1} su nascoste"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Add cadre marker to {0}."
-msgstr ""
+msgstr "Aggiungi un segnalino cadre a {0}."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove {0} from {1}."
-msgstr ""
+msgstr "Rimuovi {0} da {1}."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} already has a besieged regime marker"
-msgstr ""
+msgstr "{0} ha già un segnalino Besieged regime"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Add a besieged regime marker to {0}"
-msgstr ""
+msgstr "Aggiungi un segnalino Besieged regime a {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Add {0} to {1}"
-msgstr ""
+msgstr "Aggiungi {0} a {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} cannot take an aid marker"
-msgstr ""
+msgstr "{0} non può ricevere un segnalino Aid"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nAwakening markers cannot be placed in {0} because \"Arab Winter\" is in effect"
-msgstr ""
+msgstr "\nNon si possono piazzare segnalini Awakening in {0} perché \"Arab Winter\" è in vigore"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There is only 1 available awakening marker"
-msgstr ""
+msgstr "C'è solo 1 segnalino Awakening disponibile"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There are only {0}"
-msgstr ""
+msgstr "Ci sono solo {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "it is under TRUCE"
-msgstr ""
+msgstr "è sotto TRUCE"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "it has Good governance"
-msgstr ""
+msgstr "ha governance Good"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "it is in Civil War"
-msgstr ""
+msgstr "è in Civil War"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "there are no available Awakening markers"
-msgstr ""
+msgstr "non ci sono segnalini Awakening disponibili"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "it is under Islamist Rule"
-msgstr ""
+msgstr "è sotto Islamist Rule"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\n{0} cannot take an awakening marker because {1}."
-msgstr ""
+msgstr "\n{0} non può ricevere un segnalino Awakening perché {1}."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} cannot take an awakening marker because it is Non-Muslim."
-msgstr ""
+msgstr "{0} non può ricevere un segnalino Awakening perché non è musulmano."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nReaction markers cannot be placed in {0} because \"Arab Winter\" is in effect"
-msgstr ""
+msgstr "\nNon si possono piazzare segnalini Reaction in {0} perché \"Arab Winter\" è in vigore"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There is only 1 available reaction marker"
-msgstr ""
+msgstr "C'è solo 1 segnalino Reaction disponibile"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "there are no available Reaction markers"
-msgstr ""
+msgstr "non ci sono segnalini Reaction disponibili"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\n{0} cannot take a reaction marker because {1}."
-msgstr ""
+msgstr "\n{0} non può ricevere un segnalino Reaction perché {1}."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} cannot take a reaction marker because it is Non-Muslim."
-msgstr ""
+msgstr "{0} non può ricevere un segnalino Reaction perché non è musulmano."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Move {0} from {1} to the available plots box"
-msgstr ""
+msgstr "Sposta {0} da {1} al box dei complotti disponibili"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Add {0} to the cache in {1}"
-msgstr ""
+msgstr "Aggiungi {0} al deposito in {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove {0} from the cache in {1}"
-msgstr ""
+msgstr "Rimuovi {0} dal deposito in {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Increase prestige for removing WMD plots"
-msgstr ""
+msgstr "Aumenta il prestigio per la rimozione di complotti WMD"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Add {0} to the available box"
-msgstr ""
+msgstr "Aggiungi {0} al box dei disponibili"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove {0} from the available plots box"
-msgstr ""
+msgstr "Rimuovi {0} dal box dei complotti disponibili"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "remains"
-msgstr ""
+msgstr "resta"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "now"
-msgstr ""
+msgstr "ora"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "+{0} to funding ({1} {2})"
-msgstr ""
+msgstr "+{0} al funding ({1} {2})"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "-{0} to funding ({1} {2})"
-msgstr ""
+msgstr "-{0} al funding ({1} {2})"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "+{0} to prestige ({1} {2})"
-msgstr ""
+msgstr "+{0} al prestigio ({1} {2})"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "-{0} to prestige ({1} {2})"
-msgstr ""
+msgstr "-{0} al prestigio ({1} {2})"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Nigeria is an Ally with no cells, so it becomes a non-Muslim country"
-msgstr ""
+msgstr "La Nigeria è un Ally senza cellule, quindi diventa un paese non musulmano"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Flip Nigeria over to its non-Muslim side"
-msgstr ""
+msgstr "Gira la Nigeria sul lato non musulmano"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Place a {0} governance marker in Nigeria"
-msgstr ""
+msgstr "Piazza un segnalino di governance {0} in Nigeria"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "An unblocked WMD plot was resolved in the United States"
-msgstr ""
+msgstr "Un complotto WMD non bloccato è stato risolto negli United States"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Game Over - Jihadist automatic victory!"
-msgstr ""
+msgstr "Partita finita - vittoria automatica del Jihadista!"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Ignoring instant victory conditions."
-msgstr ""
+msgstr "Le condizioni di vittoria istantanea vengono ignorate."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Resolve plots"
-msgstr ""
+msgstr "Risoluzione dei complotti"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There are no unblocked plots on the map"
-msgstr ""
+msgstr "Non ci sono complotti non bloccati sulla mappa"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Unblocked {0} in {1}"
-msgstr ""
+msgstr "{0} non bloccato in {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Set funding to 1 (WMD Plot that was backlashed)"
-msgstr ""
+msgstr "Imposta il funding a 1 (complotto WMD con backlash)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Increase funding by {0} (Muslim country at Good governance)"
-msgstr ""
+msgstr "Aumenta il funding di {0} (paese musulmano con governance Good)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Decrease funding by {0} (Muslim country at Good governance)"
-msgstr ""
+msgstr "Diminuisci il funding di {0} (paese musulmano con governance Good)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Increase funding by {0} (Muslim country at worse than Good governance)"
-msgstr ""
+msgstr "Aumenta il funding di {0} (paese musulmano con governance peggiore di Good)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Decrease funding by {0} (Muslim country at worse than Good governance)"
-msgstr ""
+msgstr "Diminuisci il funding di {0} (paese musulmano con governance peggiore di Good)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Set prestige to 1 (Troops present with WMD)"
-msgstr ""
+msgstr "Imposta il prestigio a 1 (truppe presenti con WMD)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Decrease prestige by -1 (Troops present)"
-msgstr ""
+msgstr "Diminuisci il prestigio di 1 (truppe presenti)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nWMD plot resolved while Sequestration in effect"
-msgstr ""
+msgstr "\nComplotto WMD risolto mentre è in vigore la Sequestration"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "A WMD plot in a civil war country removes a militia"
-msgstr ""
+msgstr "Un complotto WMD in un paese in Civil War rimuove una milizia"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Enter die roll plot placement: "
-msgstr ""
+msgstr "Inserisci il tiro di dado per il piazzamento del complotto: "
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} (success)"
-msgstr ""
+msgstr "{0} (successo)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} (failure)"
-msgstr ""
+msgstr "{0} (fallimento)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Dice rolls to degrade governance: {0}"
-msgstr ""
+msgstr "Tiri di dado per peggiorare la governance: {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "This results in a Jihadist automatic victory!"
-msgstr ""
+msgstr "Questo porta alla vittoria automatica del Jihadista!"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "But since you have opted to continue playing after Victory has been achieved"
-msgstr ""
+msgstr "Ma dato che hai scelto di continuare a giocare dopo il raggiungimento della vittoria"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "the plot will be treated as a normal WMD plot resolved in a NonMuslim country.\n"
-msgstr ""
+msgstr "il complotto sarà trattato come un normale complotto WMD risolto in un paese non musulmano.\n"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Increase funding by 1 (Iran at Fair governance)"
-msgstr ""
+msgstr "Aumenta il funding di 1 (Iran con governance Fair)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Set funding to {0}.  (Plot in the United States)"
-msgstr ""
+msgstr "Imposta il funding a {0}.  (complotto negli United States)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Set funding to {0}.  (WMD plot in a non-Muslim country)"
-msgstr ""
+msgstr "Imposta il funding a {0}.  (complotto WMD in un paese non musulmano)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Increase funding by {0} (Plot number times 2, non-Muslim Good country)"
-msgstr ""
+msgstr "Aumenta il funding di {0} (numero del complotto per 2, paese non musulmano Good)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Increase funding by {0} (Plot number, non-Muslim country)"
-msgstr ""
+msgstr "Aumenta il funding di {0} (numero del complotto, paese non musulmano)"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Flip Nigeria over to its Muslim side"
-msgstr ""
+msgstr "Gira la Nigeria sul lato musulmano"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Nigeria is now a Poor Neutral Muslim country"
-msgstr ""
+msgstr "La Nigeria è ora un paese musulmano Poor Neutral"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Jihadist selects two other Schengen countries: {0} and {1}"
-msgstr ""
+msgstr "Il Jihadista sceglie altri due paesi Schengen: {0} e {1}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Select two other Schengen countries for posture rolls"
-msgstr ""
+msgstr "Scegli altri due paesi Schengen per i tiri di postura"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "First Schengen country: "
-msgstr ""
+msgstr "Primo paese Schengen: "
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Second Schengen country: "
-msgstr ""
+msgstr "Secondo paese Schengen: "
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Remove the {0} from the game"
-msgstr ""
+msgstr "Rimuovi {0} dal gioco"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Put the {0} in the resolved plots box"
-msgstr ""
+msgstr "Metti {0} nel box dei complotti risolti"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Put the {0} in the available plots box"
-msgstr ""
+msgstr "Metti {0} nel box dei complotti disponibili"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Funding level is {0}"
-msgstr ""
+msgstr "Il livello di funding è {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Troop commitment is {0}"
-msgstr ""
+msgstr "L'impegno truppe è {0}"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Draw Cards"
-msgstr ""
+msgstr "Pesca delle carte"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "There are not enough cards in the draw pile to fill both hands."
-msgstr ""
+msgstr "Non ci sono abbastanza carte nel mazzo di pesca per riempire entrambe le mani."
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nDraw cards alternately into the {0} and {1} hands"
@@ -3250,10 +3250,6 @@ msgid "|\n        |Action prompt help\n        |--------------------------------
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Play card"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "You cannot play 2 cards at this time."
 msgstr ""
 
@@ -3262,27 +3258,15 @@ msgid "You cannot play a card at this time."
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid " (holding last card)"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Discard last card (with no effect)"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Volunatary cadre removal"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "End action phase{0}"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} in reserve"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "{0} {1} {2} action phase"
+msgid "{0} Player's {1} action phase"
+msgstr ""
+
+#: src/main/scala/awakening/LabyrinthAwakening.scala
+msgid "{0} Bot's {1} action phase"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
@@ -3307,6 +3291,10 @@ msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nDo you wish to decrease {0} by {1} to end the TRUCE in {2}? (y/n) "
+msgstr ""
+
+#: src/main/scala/awakening/LabyrinthAwakening.scala
+msgid "your"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
