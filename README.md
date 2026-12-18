@@ -160,19 +160,9 @@ so that they match the printed game components and the rules.
 
 ### Adding or updating a translation
 
-Translations are stored in [gettext](https://www.gnu.org/software/gettext/) `.po` files in
-`src/main/resources/i18n/`, one per language (for example `it.po`).  The English text is the key,
-so a message without a translation is simply shown in English.
-
-In the code, text to be translated is written with the `tr"..."` interpolator (or `tr("...")`).
-After changing or adding messages run:
-```
-python3 scripts/i18n_extract.py
-```
-This updates every `.po` file with the new messages and drops the ones no longer used.
-`python3 scripts/i18n_extract.py --check` lists missing translations without changing anything.
-To add a new language, create an empty `src/main/resources/i18n/<code>.po`, run the script,
-and add the language to `I18n.scala`.
+The translations are stored in `.po` files inside the program (`src/main/resources/i18n/`).
+See [docs/i18n.md](docs/i18n.md) for how the translation system works, how to update a
+translation and how to add a new language.
 
 ## Color on Windows
 
