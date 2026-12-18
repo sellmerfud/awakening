@@ -115,7 +115,7 @@ object USBot extends BotHelpers {
   case class PlotInCountry(onMap: PlotOnMap, country: Country) {
     val id = PlotInCountry.nextId
     def isWMD = onMap.plot == PlotWMD
-    override def toString() = tr"$onMap in ${country.name}"
+    override def toString() = s"$onMap in ${country.name}"
   }
   object PlotInCountry {
     // In order to distinguish between on map plots during the US Bot alert process
@@ -202,7 +202,7 @@ object USBot extends BotHelpers {
     new PlotCriteria("With troops",
       plot => inMuslimCountry(plot) && 
               getMuslim(plot).totalTroopsThatAffectPrestige > 0),
-    new PlotHighestScore(tr"Plot #", 
+    new PlotHighestScore("Plot #", 
       plot => plot.onMap.plot.number),
     new PlotCriteria("Poor with Aid",
       plot => inMuslimCountry(plot) && 
@@ -409,7 +409,7 @@ object USBot extends BotHelpers {
 
   // This is the starting point of the ARF Flowchart
   object WMDPlacedInCountry extends AlertDecision {
-    val desc = tr"WMD place in country?"
+    val desc = "WMD place in country?"
     def yesPath = ThreeOpsForWMD
     def noPath  = ThreeOpsAvailable
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) =
@@ -417,14 +417,14 @@ object USBot extends BotHelpers {
   }
   
   object ThreeOpsForWMD extends AlertDecision {
-    val desc = tr"3 Ops available for WMD alert?"
+    val desc = "3 Ops available for WMD alert?"
     def yesPath = WMDInUS
     def noPath  = LastCardOrEventAlertsPriorityPlot
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = ops >= 3
   }
   
   object WMDInUS extends AlertDecision {
-    val desc = tr"WMD in the United States?"
+    val desc = "WMD in the United States?"
     def yesPath = AlertPlot
     def noPath  = WMDWithTroopsAndPrestigeAbove3
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = 
@@ -432,7 +432,7 @@ object USBot extends BotHelpers {
   }
   
   object LastCardOrEventAlertsPriorityPlot extends AlertDecision {
-    val desc = tr"Last card of phase or Event would alert priority plot?"
+    val desc = "Last card of phase or Event would alert priority plot?"
     def yesPath = PARFlowchart
     def noPath  = AddToUSReserves
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = {
@@ -443,7 +443,7 @@ object USBot extends BotHelpers {
   }
   
   object WMDWithTroopsAndPrestigeAbove3 extends AlertDecision {
-    val desc = tr"WMD with troops and Prestige > 3?"
+    val desc = "WMD with troops and Prestige > 3?"
     def yesPath = AlertPlot
     def noPath  = WMDAtNonMuslimAndFundingBelow8
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) =
@@ -454,7 +454,7 @@ object USBot extends BotHelpers {
   }
   
   object WMDAtNonMuslimAndFundingBelow8 extends AlertDecision {
-    val desc = tr"WMD at non-Muslim and Funding <8?"
+    val desc = "WMD at non-Muslim and Funding <8?"
     def yesPath = AlertPlot
     def noPath  = AlertTable
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) =
@@ -463,14 +463,14 @@ object USBot extends BotHelpers {
   
   
   object ThreeOpsAvailable extends AlertDecision {
-    val desc = tr"3 Ops available?"
+    val desc = "3 Ops available?"
     def yesPath = LastCardOrOrReservesBelow2
     def noPath  = PlayableNonJihadistEvent
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = ops >= 3
   }
   
   object LastCardOrOrReservesBelow2 extends AlertDecision {
-    val desc = tr"Last card of phase or US reserves < 2?"
+    val desc = "Last card of phase or US reserves < 2?"
     def yesPath = AlertTable
     def noPath  = MultiplePlots
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = {
@@ -479,14 +479,14 @@ object USBot extends BotHelpers {
   }
   
   object PlayableNonJihadistEvent extends AlertDecision {
-    val desc = tr"Playable non-Jihadist event?"
+    val desc = "Playable non-Jihadist event?"
     def yesPath = PARFlowchart
     def noPath  = LastCardOrEventAlertsPriorityPlot
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = playableEvent
   }
   
   object MultiplePlots extends AlertDecision {
-    val desc = tr"Multiple plots?"
+    val desc = "Multiple plots?"
     def yesPath = AlertTable
     def noPath  = PARFlowchart
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = plots.size > 1
@@ -620,7 +620,7 @@ object USBot extends BotHelpers {
   
   // This is the starting point of the PAR Flowchart
   object DisruptMuslim2MoreCellsDecision extends OperationDecision {
-    def desc = tr"Disrupt Muslim at least 2 more cells than TandM and JSP?"
+    def desc = "Disrupt Muslim at least 2 more cells than TandM and JSP?"
     def yesPath = Disrupt
     def noPath  = IR3AndRegimeChangeDecision
     def condition(ops: Int) = game.disruptMuslimTargets(ops)
@@ -632,14 +632,14 @@ object USBot extends BotHelpers {
   }
   
   object IR3AndRegimeChangeDecision extends OperationDecision {
-    def desc = tr"Islamist Rule resources >= 3 and Regime Change possible?"
+    def desc = "Islamist Rule resources >= 3 and Regime Change possible?"
     def yesPath = RegimeChange
     def noPath  = WoiMuslimNoPenaltyDecision
     def condition(ops: Int) = game.islamistResources >= 3 && game.regimeChangePossible(ops)
   }
   
   object WoiMuslimNoPenaltyDecision extends OperationDecision {
-    def desc = tr"WoI in Muslim with DRM >= 0?"
+    def desc = "WoI in Muslim with DRM >= 0?"
     def yesPath = WoiMuslimHighestDRM
     def noPath  = PrestigeLowDecision
     def condition(ops: Int) = 
@@ -647,14 +647,14 @@ object USBot extends BotHelpers {
   }
   
   object PrestigeLowDecision extends OperationDecision {
-    def desc = tr"Prestige Low?"
+    def desc = "Prestige Low?"
     def yesPath = DisruptForPrestigeDecision
     def noPath  = DeployDecision
     def condition(ops: Int) = game.prestigeLevel == Low
   }
   
   object DisruptForPrestigeDecision extends OperationDecision {
-    def desc = tr"Disrupt for Prestige gain?"
+    def desc = "Disrupt for Prestige gain?"
     def yesPath = Disrupt
     def noPath  = USSoftDecision
     def condition(ops: Int) = game.disruptMuslimTargets(ops)
@@ -663,7 +663,7 @@ object USBot extends BotHelpers {
   }
     
   object DeployDecision extends OperationDecision {
-    def desc = tr"Deploy Possible?"
+    def desc = "Deploy Possible?"
     def yesPath = Deploy
     def noPath  = RegimeChangeDecision
     def condition(ops: Int) = botDeployTargets(ops) match {
@@ -676,21 +676,21 @@ object USBot extends BotHelpers {
   }
   
   object USSoftDecision extends OperationDecision {
-    def desc = tr"US Soft?"
+    def desc = "US Soft?"
     def yesPath = WoiNonMuslim
     def noPath  = DeployDecision
     def condition(ops: Int) = game.usPosture == Soft
   }
   
   object RegimeChangeDecision extends OperationDecision {
-    def desc = tr"Regime Change Possible?"
+    def desc = "Regime Change Possible?"
     def yesPath = RegimeChange
     def noPath  = DisruptForPrestigeOrPlaceCadreDecision
     def condition(ops: Int) = game.regimeChangePossible(ops)
   }
   
   object DisruptForPrestigeOrPlaceCadreDecision extends OperationDecision {
-    def desc = tr"Disrupt for Prestige gain or to place a Cadre?"
+    def desc = "Disrupt for Prestige gain or to place a Cadre?"
     def yesPath = Disrupt
     def noPath  = WoiMuslimMinus1DrmDecision
     def condition(ops: Int) = game.disruptMuslimTargets(ops)
@@ -699,7 +699,7 @@ object USBot extends BotHelpers {
   }
   
   object WoiMuslimMinus1DrmDecision extends OperationDecision {
-    def desc = tr"WoI in Muslim with DRM of -1?"
+    def desc = "WoI in Muslim with DRM of -1?"
     def yesPath = WoiMuslimMinusOneDRM
     def noPath  = HomelandSecurity
     def condition(ops: Int) = woiMuslimTargets(ops)
@@ -989,7 +989,7 @@ object USBot extends BotHelpers {
     topPriority(game getCountries names, woiMuslimPriorities).map(_.name)
   }
   
-  val BestWoiDRMFilter = new HighestScoreNode(tr"Highest WoI DRM",
+  val BestWoiDRMFilter = new HighestScoreNode("Highest WoI DRM",
     muslimTest(_ => true),
     muslimScore(m => modifyWoiRoll(0, m, silent = true)))
   
@@ -1105,7 +1105,7 @@ object USBot extends BotHelpers {
   def expendBotReserves(ops: Int): Unit = {
     if (ops > 0) {
       assert(game.reserves.us >= ops,
-         tr"expendBotReserves($ops): Only ${opsString(game.reserves.us)} in reserve")
+         s"expendBotReserves($ops): Only ${opsString(game.reserves.us)} in reserve")
      game = game.copy(reserves = game.reserves.copy(us = game.reserves.us - ops))
      log(tr"\n$US expends ${opsString(ops)} from reserves.  Reserves now ${opsString(game.reserves.us)}")
     }
