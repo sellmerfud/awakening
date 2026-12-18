@@ -103,10 +103,10 @@ object Card_062 extends Card(62, "Ex-KGB", Jihadist, 2, NoRemove, NoLapsing, NoA
         Russia
       else if (isHuman(role)) {
         val choices = List(
-          choice(canShift,   CentralAsia, "Shift Central Asia 1 box toward Adversary"),
-          choice(canPosture, Caucasus,    "Set Caucasus to opposite posture of the US")
+          choice(canShift,   CentralAsia, tr"Shift Central Asia 1 box toward Adversary"),
+          choice(canPosture, Caucasus,    tr"Set Caucasus to opposite posture of the US")
         ).flatten
-        askMenu("Choose one:", choices).head
+        askMenu(tr"Choose one:", choices).head
       }
       else if (botWillShift)
         CentralAsia
@@ -125,6 +125,6 @@ object Card_062 extends Card(62, "Ex-KGB", Jihadist, 2, NoRemove, NoLapsing, NoA
       }
     }
     else
-      log(s"\nThe event has no effect", Color.Event)
+      log(tr"\nThe event has no effect", Color.Event)
   }
 }

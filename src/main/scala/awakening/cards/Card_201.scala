@@ -115,17 +115,17 @@ object Card_201 extends Card(201, "Cross Border Support", Unassociated, 1, NoRem
     else
       0
     val choices = List(
-      choice(canPlaceMilitia, MilitiaAction, "Place militia"),
-      choice(canPlaceCells, CellsAction, "Place cells")
+      choice(canPlaceMilitia, MilitiaAction, tr"Place militia"),
+      choice(canPlaceCells, CellsAction, tr"Place cells")
     ).flatten
     
 
     val (target, action) = role match {
       case r if isHuman(r) =>
-        val action = askMenu("Choose one:", choices).headOption
+        val action = askMenu(tr"Choose one:", choices).headOption
         val name = action match {
-          case Some(MilitiaAction) => askCountry("Select African country: ", getMilitiaCandidates)
-          case Some(CellsAction) => askCountry("Select African country: ", getCellsCandidates)
+          case Some(MilitiaAction) => askCountry(tr"Select African country: ", getMilitiaCandidates)
+          case Some(CellsAction) => askCountry(tr"Select African country: ", getCellsCandidates)
           case _ => ""
         }
       (name, action)
@@ -171,7 +171,7 @@ object Card_201 extends Card(201, "Cross Border Support", Unassociated, 1, NoRem
           declareCaliphate(target)
 
       case None =>
-        log("The event has no effect.", Color.Event)
+        log(tr"The event has no effect.", Color.Event)
     }
   }
 }

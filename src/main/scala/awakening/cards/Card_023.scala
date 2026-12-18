@@ -77,7 +77,7 @@ object Card_023 extends Card(23, "Predator", US, 2, NoRemove, NoLapsing, NoAutoT
   override
   def executeEvent(role: Role): Unit = {
     val (name, (cells, sadr)) = if (isHuman(role)) {
-      val target = askCountry("Select country with a cell: ", getCandidates)
+      val target = askCountry(tr"Select country with a cell: ", getCandidates)
       (target, askCells(target, 1, sleeperFocus = true))
     }
     else {

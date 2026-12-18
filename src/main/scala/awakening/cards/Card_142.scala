@@ -76,7 +76,7 @@ object Card_142 extends Card(142, "Militia", US, 2, NoRemove, NoLapsing, NoAutoT
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Place militia in which country: ", getCandidates)
+      askCountry(tr"Place militia in which country: ", getCandidates)
     else
       USBot.deployToPriority(getCandidates).get
 
@@ -88,6 +88,6 @@ object Card_142 extends Card(142, "Militia", US, 2, NoRemove, NoLapsing, NoAutoT
       addMilitiaToCountry(target, num)
     }
     else
-      log("\nNo available militia. The event has no effect.", Color.Event)
+      log(tr"\nNo available militia. The event has no effect.", Color.Event)
   }
 }

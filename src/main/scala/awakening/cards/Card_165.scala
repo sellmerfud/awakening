@@ -102,7 +102,7 @@ object Card_165 extends Card(165, "Coup", Jihadist, 1, NoRemove, NoLapsing, NoAu
     // The Bots preferred candidate may be empty if the event
     // was triggere during the US player's turn.
     val target = if (isHuman(role))
-      askCountry("Select country: ", getCandidates)
+      askCountry(tr"Select country: ", getCandidates)
     else if (game.botEnhancements && getEnhBotCandidates.nonEmpty)
       JihadistBot.goodThenFairThenPoorPriority(getEnhBotCandidates).get
     else if (getBotCandidates.nonEmpty)
@@ -113,7 +113,7 @@ object Card_165 extends Card(165, "Coup", Jihadist, 1, NoRemove, NoLapsing, NoAu
     addEventTarget(target)
     val m = game.getMuslim(target)
     if (m.civilWar && m.besiegedRegime)
-      log(s"\n$target already a besieged regime in Civil War.  The event has no effect.", Color.Event)
+      log(tr"\n$target already a besieged regime in Civil War.  The event has no effect.", Color.Event)
     else {
       if (!m.civilWar)
         startCivilWar(target)

@@ -83,15 +83,15 @@ object Card_161 extends Card(161, "PRISM", US, 3, NoRemove, NoLapsing, NoAutoTri
       case object Activate extends Choice
       case object Alert extends Choice
       val choices = List(
-        choice(game.sleeperCellsOnMap > 0, Activate, "Activate half (rounded up) of all sleeper cells on the map"),
-        choice(game.alertTargets.nonEmpty, Alert, "Alert all plots on the map")
+        choice(game.sleeperCellsOnMap > 0, Activate, tr"Activate half (rounded up) of all sleeper cells on the map"),
+        choice(game.alertTargets.nonEmpty, Alert, tr"Alert all plots on the map")
       ).flatten
 
       if (choices.isEmpty && game.prestige == 1)
-        log("\nNo sleeper cells or plots on the map and prestige is 1. The event has no effect.", Color.Event)
+        log(tr"\nNo sleeper cells or plots on the map and prestige is 1. The event has no effect.", Color.Event)
 
       if (choices.nonEmpty) {
-        askMenu("Choose one:", choices).head match {
+        askMenu(tr"Choose one:", choices).head match {
           case Activate =>
             val numToFlip = (game.sleeperCellsOnMap + 1) / 2  // half rounded up
             // Ask which cells to activate
@@ -99,7 +99,7 @@ object Card_161 extends Card(161, "PRISM", US, 3, NoRemove, NoLapsing, NoAutoTri
               .filter(c => !c.truce && c.pieces.sleeperCells > 0)
               .map(c => MapItem(c.name, c.pieces.sleeperCells))
 
-            println(s"Activate a total of ${amountOf(numToFlip, "sleeper cell")}")
+            println(tr"Activate a total of ${amountOf(numToFlip, "sleeper cell")}")
             val toFlip = askMapItems(withSleepers.sortBy(_.country), numToFlip, "sleeper cell")
 
             // It is possible that the same country was chosen multiple times

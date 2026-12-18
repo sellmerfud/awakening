@@ -77,7 +77,7 @@ object Card_219 extends Card(219, "Ayman al-Zawahiri", Unassociated, 2, USRemove
   override
   def executeEvent(role: Role): Unit = {
     if (!isEffective(role))
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
     else if (role == US) {
       // Values adjusted if the #237 Osama Bin Laden card has been rmoved
       val num = if (game.cardRemoved(237)) 2 else 1

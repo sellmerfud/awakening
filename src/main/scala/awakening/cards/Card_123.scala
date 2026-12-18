@@ -78,7 +78,7 @@ object Card_123 extends Card(123, "Humanitarian Aid", US, 1, NoRemove, NoLapsing
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry(s"Humanitarian Aid in which country: ", getCandidates)
+      askCountry(tr"Humanitarian Aid in which country: ", getCandidates)
     else
       USBot.markerAlignGovTarget(getCandidates).get
 

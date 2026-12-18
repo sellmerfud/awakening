@@ -108,7 +108,7 @@ object Card_110 extends Card(110, "Zarqawi", Unassociated, 2, USRemove, NoLapsin
       // If the Jihadist Bot can win by declaring a caliphate then it will
       // do so, otherwise it will prioritze by Plot placement if possible.
       val name = if (isHuman(role))
-        askCountry("Select country: ", candidates)
+        askCountry(tr"Select country: ", candidates)
       else if (game.availablePlots.contains(Plot2) && !canWinByDeclaringCaliphate)
         JihadistBot.plotPriority(candidates).get
       else

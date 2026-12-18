@@ -103,11 +103,11 @@ object Card_342 extends Card(342, "Gulmurod Khalimov", Unassociated, 2, USRemove
       decreaseFunding(1)
     }
     else if (game.jihadTargets.isEmpty)
-      log("\nThere are no Muslim countries where Jihad may be performed.", Color.Event)
+      log(tr"\nThere are no Muslim countries where Jihad may be performed.", Color.Event)
     else { // Jihadist
       val candidates = jihadistCandidates
       val (target, cells) = if (isHuman(role)) {
-        val name = askCountry("Which country: ", candidates)
+        val name = askCountry(tr"Which country: ", candidates)
         val cells = askCellsFromAnywhere(2, true, cellSources(name), sleeperFocus = false)
         (name, cells)
       }

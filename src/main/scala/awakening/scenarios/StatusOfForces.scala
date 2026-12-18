@@ -41,7 +41,7 @@ package awakening.scenarios
 import awakening.LabyrinthAwakening._
 
 object StatusOfForces extends Scenario {
-  val name           = "Status of Forces Agreement"
+  val name           = tr"Status of Forces Agreement"
   val startingMode   = AwakeningMode
   val allowsCampaign = true
   val prestige       = 6

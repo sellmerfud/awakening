@@ -99,22 +99,22 @@ object Card_209 extends Card(209, "Quds Force", Unassociated, 1, NoRemove, NoLap
     def numToRemove(name: String) = if (game.getMuslim(name).isSunni) 1 else 2
 
     val choices = List(
-      choice(canRemoveCells, Cells,   "Remove cell(s)"),
-      choice(canRemoveMilitia, Militia, "Remove militia"),
+      choice(canRemoveCells, Cells,   tr"Remove cell(s)"),
+      choice(canRemoveMilitia, Militia, tr"Remove militia"),
     ).flatten
     val orderedChoices = if (role == US) choices else choices.reverse
 
     val action = role match {
-      case _ if isHuman(role) => askMenu("Choose one:", choices).head
+      case _ if isHuman(role) => askMenu(tr"Choose one:", choices).head
       case US => Cells
       case Jihadist => Militia
     }
 
     val target = action match {
       case Cells if isHuman(role) =>
-        askCountry("Select country with cells: ", getCellCandidates)
+        askCountry(tr"Select country with cells: ", getCellCandidates)
       case Militia if isHuman(role) =>
-        askCountry("Select country with militia: ", getMilitiaCandidates)
+        askCountry(tr"Select country with militia: ", getMilitiaCandidates)
       case Cells =>
         USBot.disruptPriority(getCellCandidates).get
       case Militia if game.botEnhancements =>

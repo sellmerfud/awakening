@@ -89,25 +89,25 @@ object Card_275 extends Card(275, "Operation Inherent Resolve", US, 3, NoRemove,
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Place militia and Advisors in which country: ", advisorCandidates)
+      askCountry(tr"Place militia and Advisors in which country: ", advisorCandidates)
     else
       USBot.deployToPriority(advisorCandidates).get
 
     addEventTarget(target)
     if (game.militiaAvailable == 0)
-      log(s"\nThere are no available militia to add to $target.", Color.Event)
+      log(tr"\nThere are no available militia to add to $target.", Color.Event)
     else
       addMilitiaToCountry(target, 1)
         
     if (game.advisorsAvailable == 0)
-      log(s"\nAll three Advisors are already on the map.", Color.Event)
+      log(tr"\nAll three Advisors are already on the map.", Color.Event)
     else if (game.getMuslim(target).isAdversary)
-      log(s"\nCannot place Advisors in $target because its alignment is Adversary.", Color.Event)
+      log(tr"\nCannot place Advisors in $target because its alignment is Adversary.", Color.Event)
     else
       addAdvisorsToCountry(target)
 
     if (cellCandidates.isEmpty)
-      log(s"\nThere are no cells to remove in ${orList(advisorCandidates)}.", Color.Event)
+      log(tr"\nThere are no cells to remove in ${orList(advisorCandidates)}.", Color.Event)
     else if (isHuman(role)) {
       val removed = askToRemoveCells(3, true, cellCandidates, sleeperFocus = true)
       for (CellsToRemove(name, cells, sadr) <- removed) {

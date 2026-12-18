@@ -75,7 +75,7 @@ object Card_145 extends Card(145, "Russian Aid", US, 2, NoRemove, NoLapsing, NoA
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Place militia and aid in which country: ", getCandidates)
+      askCountry(tr"Place militia and aid in which country: ", getCandidates)
     else
       USBot.deployToPriority(getCandidates).get
 

@@ -112,20 +112,20 @@ object Card_259 extends Card(259, "Arab NATO", US, 2, NoRemove, NoLapsing, NoAut
   override
   def executeEvent(role: Role): Unit = {
     if (!canPlace && !canReposition)
-      log("\nThere are no milita to place or reposition. The event has no effect.", Color.Event)
+      log(tr"\nThere are no milita to place or reposition. The event has no effect.", Color.Event)
     else if (isHuman(role)) {
       sealed trait Choice
       case object Place extends Choice
       case object Reposition extends Choice
       val actionChoices = List(
-        choice(canPlace,      Place,      "Place militia"),
-        choice(canReposition, Reposition, "Reposition militia")
+        choice(canPlace,      Place,      tr"Place militia"),
+        choice(canReposition, Reposition, tr"Reposition militia")
       ).flatten
 
-      if (askMenu("Choose one:", actionChoices).head == Place) {
+      if (askMenu(tr"Choose one:", actionChoices).head == Place) {
         val numMilita  = game.militiaAvailable min 2
         val targetCandidates = countryNames(game.muslims.filter(isTarget))
-        val placementTarget = askCountry("\nPlace militia in or adjacent to which country: ", targetCandidates)
+        val placementTarget = askCountry(tr"\nPlace militia in or adjacent to which country: ", targetCandidates)
         val candidates = countryNames(
           (game.getMuslim(placementTarget) :: game.adjacentMuslims(placementTarget)).filter(canPlaceMililta)
         )
@@ -139,8 +139,8 @@ object Card_259 extends Card(259, "Arab NATO", US, 2, NoRemove, NoLapsing, NoAut
             remaining match {
               case 0 =>
               case x =>
-                val target = askCountry("\nPlace militia in which country: ", candidates)
-                val num    = askInt(s"Place how many militia in $target", 1, remaining)
+                val target = askCountry(tr"\nPlace militia in which country: ", candidates)
+                val num    = askInt(tr"Place how many militia in $target", 1, remaining)
                 if (num > 0) {
                   addEventTarget(target)
                   addMilitiaToCountry(target, num)
@@ -166,7 +166,7 @@ object Card_259 extends Card(259, "Arab NATO", US, 2, NoRemove, NoLapsing, NoAut
             case x::Nil                  => MilitiaCountry(x, remaining) :: Nil
             case x::xs if remaining == 0 => MilitiaCountry(x, 0) :: nextCountry(xs, 0)
             case x::xs                   =>
-              val num = askInt(s"How many militia in $x", 0, remaining)
+              val num = askInt(tr"How many militia in $x", 0, remaining)
               MilitiaCountry(x, num) :: nextCountry(xs, remaining - num)
           }
         }
@@ -177,30 +177,30 @@ object Card_259 extends Card(259, "Arab NATO", US, 2, NoRemove, NoLapsing, NoAut
           MilitiaCountry(name, game.getMuslim(name).pieces.militia)
         }
         val width = longestString(reposCandidates)
-        println(s"\nThere are a total of $totalMilitia militia in the target countries.")
+        println(tr"\nThere are a total of $totalMilitia militia in the target countries.")
         println(separator())
         for (MilitiaCountry(name, numMilita) <- starting)
-          println(s"${padLeft(name, width)}: $numMilita militia")
+          println(tr"${padLeft(name, width)}: $numMilita militia")
         println()
-        println("Assume that we start by taking all of those militia off of the map.")
-        println("You will be prompted with the name of each country one by one.")
-        println("Specify the number of militia that you would like in each country:\n")
+        println(tr"Assume that we start by taking all of those militia off of the map.")
+        println(tr"You will be prompted with the name of each country one by one.")
+        println(tr"Specify the number of militia that you would like in each country:\n")
         val placements = nextCountry(reposCandidates, totalMilitia).filterNot(_.noChange)
         println()
         if (placements.isEmpty)
-          log("No change to the position of the existing militia.", Color.Event)
+          log(tr"No change to the position of the existing militia.", Color.Event)
         else {
           for (p <- placements; if p.hasLess) {
             addEventTarget(p.name)
             val m = game.getMuslim(p.name)
             game = game.updateCountry(m.setPieces(m.pieces.set(p.newMilitia, Militia)))
-            log(s"Remove ${p.muslim.pieces.militia - p.newMilitia} militia from ${p.name}", Color.MapPieces)
+            log(tr"Remove ${p.muslim.pieces.militia - p.newMilitia} militia from ${p.name}", Color.MapPieces)
           }
           for (p <- placements; if !p.hasLess) {
             addEventTarget(p.name)
             val m = game.getMuslim(p.name)
             game = game.updateCountry(m.setPieces(m.pieces.set(p.newMilitia, Militia)))
-            log(s"Add ${p.newMilitia - p.muslim.pieces.militia} militia to ${p.name}", Color.MapPieces)
+            log(tr"Add ${p.newMilitia - p.muslim.pieces.militia} militia to ${p.name}", Color.MapPieces)
           }
         }
       }

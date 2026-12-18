@@ -91,7 +91,7 @@ object Card_093 extends Card(93, "Taliban", Jihadist, 3, NoRemove, NoLapsing, No
   override
   def executeEvent(role: Role): Unit = {
     if (!eventEffective)
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
     else {
       val afghanistan = game.getMuslim(Afghanistan)
       val pakistan    = game.getMuslim(Pakistan)
@@ -109,14 +109,14 @@ object Card_093 extends Card(93, "Taliban", Jihadist, 3, NoRemove, NoLapsing, No
         .filter(name => !game.getCountry(name).truce)
 
       if (game.cellsAvailable == 0)
-        log("\nNo cells available for placement", Color.Event)
+        log(tr"\nNo cells available for placement", Color.Event)
       else if (game.cellsAvailable >= cellTargets.size) {
         for (target <- cellTargets)
         addSleeperCellsToCountry(target, 1)
       }
       else if (isHuman(role)) {
-        displayLine("There is only 1 cell available for placement", Color.Event)
-        val name = askCountry("Place a cell in which country: ", Afghanistan::Pakistan::Nil)
+        displayLine(tr"There is only 1 cell available for placement", Color.Event)
+        val name = askCountry(tr"Place a cell in which country: ", Afghanistan::Pakistan::Nil)
         addSleeperCellsToCountry(name, 1)
       }
       else {

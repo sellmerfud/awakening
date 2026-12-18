@@ -75,7 +75,7 @@ object Card_258 extends Card(258, "75th Ranger Regiment", US, 2, NoRemove, NoLap
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Remove cells from which Civil War country: ", getCandidates)
+      askCountry(tr"Remove cells from which Civil War country: ", getCandidates)
     else
       USBot.disruptPriority(getCandidates).get
 

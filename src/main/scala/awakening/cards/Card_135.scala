@@ -86,33 +86,33 @@ object Card_135 extends Card(135, "Delta / SEALS", US, 2, NoRemove, NoLapsing, N
         case object Reveal extends Choice
         case object Draw extends Choice
         val choices = List(
-          choice(canRevealPlots, Reveal, "Reveal all WMD plots and remove one"),
-          choice(canDraw,        Draw,   "Randomly draw 1 card from the Jihadist hand")
+          choice(canRevealPlots, Reveal, tr"Reveal all WMD plots and remove one"),
+          choice(canDraw,        Draw,   tr"Randomly draw 1 card from the Jihadist hand")
         ).flatten
 
-        askMenu("Choose one:", choices).head match {
+        askMenu(tr"Choose one:", choices).head match {
           case Draw =>
-            log("\nDraw the top card in the Jihadist Bot's hand", Color.Event)
+            log(tr"\nDraw the top card in the Jihadist Bot's hand", Color.Event)
             askCardDrawnFromOpponent(role)
 
           case Reveal =>
-            val Available = "Available Plots box"
+            val Available = tr"Available Plots box"
             val wmdOnMap = for (c <- game.countries; PlotOnMap(PlotWMD, _) <- c.plots)
               yield c.name
             val wmdAvailable = game.availablePlots.sorted.takeWhile(_ == PlotWMD)
             if (wmdOnMap.isEmpty && wmdAvailable.isEmpty)
-              log("\nThere are no WMD plots on the map or in the available plots box.", Color.Event)
+              log(tr"\nThere are no WMD plots on the map or in the available plots box.", Color.Event)
             else {
-              log(s"\nWMD plots in the available plots box: ${wmdAvailable.size}")
+              log(tr"\nWMD plots in the available plots box: ${wmdAvailable.size}")
               val onMapDisplay = if (wmdOnMap.isEmpty) "none" else wmdOnMap.mkString(", ")
-              log(s"WMD plots on the map: " + onMapDisplay)
+              log(tr"WMD plots on the map: " + onMapDisplay)
               val target = if (wmdOnMap.isEmpty)
                 Available
               else if (wmdAvailable.isEmpty)
-                askCountry("Select country with WMD: ", wmdOnMap)
+                askCountry(tr"Select country with WMD: ", wmdOnMap)
               else {
-                val choices = (Available :: wmdOnMap).map(n => n -> s"Remove WMD plot in $n")
-                askMenu("Choose one", choices).head
+                val choices = (Available :: wmdOnMap).map(n => n -> tr"Remove WMD plot in $n")
+                askMenu(tr"Choose one", choices).head
               }
 
               if (target == Available)
@@ -131,8 +131,8 @@ object Card_135 extends Card(135, "Delta / SEALS", US, 2, NoRemove, NoLapsing, N
         if (game.availablePlots.contains(PlotWMD))
           removeAvailableWMD(1)
         else if (hasCardInHand(Jihadist)) {
-          log(s"\nYou ($Jihadist) must place one random card on top of the $US hand", Color.Event)
-          askCardDrawnFromOpponent(role, optPrompt = Some(s"What is the card # of card given to the $US: "))
+          log(tr"\nYou ($Jihadist) must place one random card on top of the $US hand", Color.Event)
+          askCardDrawnFromOpponent(role, optPrompt = Some(tr"What is the card # of card given to the $US: "))
         }
         else {
           val plots = for {
@@ -142,7 +142,7 @@ object Card_135 extends Card(135, "Delta / SEALS", US, 2, NoRemove, NoLapsing, N
           } yield PlotInCountry(plot, country)
 
           if (plots.isEmpty)
-            log("\nThere are no WMD plots on the map or in the available plots box.", Color.Event)
+            log(tr"\nThere are no WMD plots on the map or in the available plots box.", Color.Event)
           else {
             val target = USBot.priorityPlot(plots).country.name
             addEventTarget(target)
@@ -152,6 +152,6 @@ object Card_135 extends Card(135, "Delta / SEALS", US, 2, NoRemove, NoLapsing, N
       }
     }
     else
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
   }
 }

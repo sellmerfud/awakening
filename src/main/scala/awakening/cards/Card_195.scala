@@ -110,13 +110,13 @@ object Card_195 extends Card(195, "Taliban Resurgent", Jihadist, 3, NoRemove, No
   override
   def executeEvent(role: Role): Unit = {
     val (target, plots, (cells, sadr)) = if (isHuman(role)) {
-      val name = askCountry("Select country: ", getCandidates)
+      val name = askCountry(tr"Select country: ", getCandidates)
       val plots = askPlots(game.availablePlots.filterNot(_ == PlotWMD), 2)
       val m = game.getMuslim(name)
       if (m.totalCells == 3)
         (name, plots, (m.pieces.only(Cells), m.hasSadr))
       else {
-        println("\nChoose cells to remove:")
+        println(tr"\nChoose cells to remove:")
         (name, plots, askCells(name, 3, sleeperFocus = false))
       }
     }
@@ -135,7 +135,7 @@ object Card_195 extends Card(195, "Taliban Resurgent", Jihadist, 3, NoRemove, No
     addEventTarget(target)
     removeCellsFromCountry(target, cells, sadr, addCadre = true)
     if (plots.isEmpty)
-      log(s"\nThere are no available non-WMD plots to place in $target.", Color.Event)
+      log(tr"\nThere are no available non-WMD plots to place in $target.", Color.Event)
     else
       plots.foreach(p => addAvailablePlotToCountry(target, p))
 

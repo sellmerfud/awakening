@@ -77,7 +77,7 @@ object Card_137 extends Card(137, "FMS", US, 2, NoRemove, NoLapsing, NoAutoTrigg
     if (game.militiaAvailable > 0) {
       val candidates = countryNames(game.muslims.filter(m =>  m.canTakeMilitia && m.isAlly))
       val target = if (isHuman(role))
-        askCountry("Select country: ", candidates)
+        askCountry(tr"Select country: ", candidates)
       else
         USBot.deployToPriority(candidates).get
 
@@ -86,6 +86,6 @@ object Card_137 extends Card(137, "FMS", US, 2, NoRemove, NoLapsing, NoAutoTrigg
       addMilitiaToCountry(target, game.militiaAvailable min 3)
     }
     else
-      log("There are no available Militia.  The event has no effect.", Color.Event)
+      log(tr"There are no available Militia.  The event has no effect.", Color.Event)
   }
 }

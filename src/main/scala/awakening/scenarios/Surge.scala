@@ -41,7 +41,7 @@ package awakening.scenarios
 import awakening.LabyrinthAwakening._
 
 object Surge extends Scenario {
-  val name           = "Surge: The New Way Forward"
+  val name           = tr"Surge: The New Way Forward"
   val startingMode   = AwakeningMode
   val allowsCampaign = false
   val prestige       = 4

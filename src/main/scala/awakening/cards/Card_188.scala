@@ -96,7 +96,7 @@ object Card_188 extends Card(188, "ISIL", Jihadist, 3, Remove, NoLapsing, NoAuto
   def executeEvent(role: Role): Unit = {
 
     if (getCandidates.isEmpty && game.prestige == 1)
-      log("The event has no effect.", Color.Event)
+      log(tr"The event has no effect.", Color.Event)
     else {
       for (target <- getCandidates) {
         addEventTarget(target)

@@ -75,9 +75,9 @@ object Card_095 extends Card(95, "Wahhabism", Jihadist, 3, NoRemove, NoLapsing, 
   def executeEvent(role: Role): Unit = {
     val saudi = game.getMuslim(SaudiArabia)
     if (saudi.isIslamistRule && game.funding == MaxFunding)
-      log(s"\nFunding is already at $MaxFunding", Color.Event)
+      log(tr"\nFunding is already at $MaxFunding", Color.Event)
     else if (saudi.isIslamistRule) {
-      log(s"\nSet funding to $MaxFunding", Color.Event)
+      log(tr"\nSet funding to $MaxFunding", Color.Event)
       game = game.copy(funding = MaxFunding)
     }
     else

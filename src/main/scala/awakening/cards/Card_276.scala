@@ -90,7 +90,7 @@ object Card_276 extends Card(276, "Populism/Euroscepticism", US, 3, NoRemove, No
     val untestedCandidates = countryNames(game.getNonMuslims(Schengen).filter(_.posture == PostureUntested))
 
     val softTarget = if (isHuman(role))
-      askCountry("Flip posture of which Schengen country: ", schengenCandidates(Soft))
+      askCountry(tr"Flip posture of which Schengen country: ", schengenCandidates(Soft))
     else
       USBot.posturePriority(schengenCandidates(Soft)).get
 
@@ -100,7 +100,7 @@ object Card_276 extends Card(276, "Populism/Euroscepticism", US, 3, NoRemove, No
     if (trumpTweetsON && schengenCandidates(PostureUntested).nonEmpty) {
       println()
       val untestedTarget = if (isHuman(role))
-        askCountry("Set posture of which untested Schengen country: ", schengenCandidates(PostureUntested))
+        askCountry(tr"Set posture of which untested Schengen country: ", schengenCandidates(PostureUntested))
       else
         USBot.posturePriority(schengenCandidates(PostureUntested)).get
 
@@ -115,14 +115,14 @@ object Card_276 extends Card(276, "Populism/Euroscepticism", US, 3, NoRemove, No
 
     val prestigeAdjust = ((numSchengen(Hard) - numSchengen(Soft)) min 3) max -3
     def amtSchengen(posture: String) = numSchengen(posture) match {
-      case 1 => s"1 $posture Schengen country"
-      case n => s"$n $posture Schengen countries"
+      case 1 => tr"1 $posture Schengen country"
+      case n => tr"$n $posture Schengen countries"
     }
 
     println()
-    log(s"\nNow ${amtSchengen(Hard)} and ${amtSchengen(Soft)}", Color.Event)
+    log(tr"\nNow ${amtSchengen(Hard)} and ${amtSchengen(Soft)}", Color.Event)
     if (prestigeAdjust == 0)
-      log("US Prestige is not changed.", Color.Event)
+      log(tr"US Prestige is not changed.", Color.Event)
     else if (prestigeAdjust > 0)
       increasePrestige(prestigeAdjust)
     else

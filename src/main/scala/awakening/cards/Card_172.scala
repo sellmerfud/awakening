@@ -216,43 +216,43 @@ object Card_172 extends Card(172, "Al-Shabaab", Jihadist, 2, NoRemove, NoLapsing
       val canBesiege  = getBesiegeCandidates.nonEmpty
       val canDraw     = candidateCards.nonEmpty
       val choices = List(
-        choice(canReaction,PlaceReaction, "Place 1 Reaction marker"),
-        choice(canCell,    PlaceCell,     "Place 1 cell"),
-        choice(canPlot1,   PlacePlot1,    "Place a level 1 plot"),
-        choice(canPlot2,   PlacePlot2,    "Place a level 2 plot"),
-        choice(canBesiege, Besiege,       "Place a besieged regime marker"),
-        choice(canDraw,    Draw,          "Select Pirates, Boko Haram, or Islamic Maghreb from discard pile")
+        choice(canReaction,PlaceReaction, tr"Place 1 Reaction marker"),
+        choice(canCell,    PlaceCell,     tr"Place 1 cell"),
+        choice(canPlot1,   PlacePlot1,    tr"Place a level 1 plot"),
+        choice(canPlot2,   PlacePlot2,    tr"Place a level 2 plot"),
+        choice(canBesiege, Besiege,       tr"Place a besieged regime marker"),
+        choice(canDraw,    Draw,          tr"Select Pirates, Boko Haram, or Islamic Maghreb from discard pile")
       ).flatten
 
-      askMenu("Do any 2 of the following:", choices, 2, repeatsOK = false) foreach { action =>
+      askMenu(tr"Do any 2 of the following:", choices, 2, repeatsOK = false) foreach { action =>
         println()
         action match {
           case PlaceReaction =>
-            val target = askCountry("Place reaction marker in which country: ", getReactionCandidates)
+            val target = askCountry(tr"Place reaction marker in which country: ", getReactionCandidates)
             addEventTarget(target)
             addReactionMarker(target)
           case PlaceCell =>
-            val target = askCountry("Place a cell in which country: ", getCandidates)
+            val target = askCountry(tr"Place a cell in which country: ", getCandidates)
             addEventTarget(target)
             addSleeperCellsToCountry(target, 1)
           case PlacePlot1 =>
-            val target = askCountry("Place a level 1 plot in which country: ", getCandidates)
+            val target = askCountry(tr"Place a level 1 plot in which country: ", getCandidates)
             addEventTarget(target)
             addAvailablePlotToCountry(target, Plot1)
           case PlacePlot2 =>
-            val target = askCountry("Place a level 2 plot in which country: ", getCandidates)
+            val target = askCountry(tr"Place a level 2 plot in which country: ", getCandidates)
             addEventTarget(target)
             addAvailablePlotToCountry(target, Plot2)
           case Besiege  =>
-            val target = askCountry("Place besieged regime marker in which country: ", getBesiegeCandidates)
+            val target = askCountry(tr"Place besieged regime marker in which country: ", getBesiegeCandidates)
             addEventTarget(target)
             addBesiegedRegimeMarker(target)
           case Draw =>
-            log(s"\nThe $role player draws one of the listed cards from the discard pile.", Color.Event)
+            log(tr"\nThe $role player draws one of the listed cards from the discard pile.", Color.Event)
             askCardDrawnFromDiscardPile(role, only = candidateCards.toSet)
               .map(deck(_).numAndName)
               .foreach { cardDisplay =>
-                log(s"\nAdd $cardDisplay to your hand.", Color.Event)
+                log(tr"\nAdd $cardDisplay to your hand.", Color.Event)
               }
           case _ => // Avoid compiler warning
         }
@@ -340,14 +340,14 @@ object Card_172 extends Card(172, "Al-Shabaab", Jihadist, 2, NoRemove, NoLapsing
               shuffle(candidateCards).head  // Standard Bot take one at random
             val display = cardNumAndName(cardNum)
 
-            log(s"\nThe $role Bot draws $display from the discard pile.", Color.Event)
+            log(tr"\nThe $role Bot draws $display from the discard pile.", Color.Event)
             processCardDrawn(role, cardNum, FromDiscard)
 
-            log(s"\nTake $display from the discard pile and", Color.Event)
+            log(tr"\nTake $display from the discard pile and", Color.Event)
             if (game.botEnhancements)
-              log(s"shuffle it into the $role Bot's hand.", Color.Event)
+              log(tr"shuffle it into the $role Bot's hand.", Color.Event)
             else
-              log(s"place it on top of the $role Bot's hand.", Color.Event)
+              log(tr"place it on top of the $role Bot's hand.", Color.Event)
         }
       }
     }

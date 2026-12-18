@@ -92,7 +92,7 @@ object Card_324 extends Card(324, "BREXIT", Unassociated, 1, USRemove, NoLapsing
         val source = closestWithCells(UnitedKingdom) match {
           case Nil => None
           case candidates if isHuman(role) =>
-            Some(askCountry(s"Move cell to $UnitedKingdom from which country: ", candidates))
+            Some(askCountry(tr"Move cell to $UnitedKingdom from which country: ", candidates))
           case candidates if game.botEnhancements =>
             JihadistBot.enhancedTravelFromTarget(UnitedKingdom, candidates, autoSuccess = true) orElse
             JihadistBot.standardTravelFromTarget(UnitedKingdom, candidates, inPlaceOk = false) orElse

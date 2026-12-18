@@ -115,7 +115,7 @@ object USBot extends BotHelpers {
   case class PlotInCountry(onMap: PlotOnMap, country: Country) {
     val id = PlotInCountry.nextId
     def isWMD = onMap.plot == PlotWMD
-    override def toString() = s"$onMap in ${country.name}"
+    override def toString() = tr"$onMap in ${country.name}"
   }
   object PlotInCountry {
     // In order to distinguish between on map plots during the US Bot alert process
@@ -202,7 +202,7 @@ object USBot extends BotHelpers {
     new PlotCriteria("With troops",
       plot => inMuslimCountry(plot) && 
               getMuslim(plot).totalTroopsThatAffectPrestige > 0),
-    new PlotHighestScore("Plot #", 
+    new PlotHighestScore(tr"Plot #", 
       plot => plot.onMap.plot.number),
     new PlotCriteria("Poor with Aid",
       plot => inMuslimCountry(plot) && 
@@ -233,10 +233,10 @@ object USBot extends BotHelpers {
   }
   
   def roll(plot: Plot, m: MuslimCountry) =
-    getDieRoll(s"Enter Alert Plot die roll for ${m.name}: ") - m.aidMarkers <= plot.number  
+    getDieRoll(tr"Enter Alert Plot die roll for ${m.name}: ") - m.aidMarkers <= plot.number  
 
   def roll(plot: Plot, n: NonMuslimCountry) =
-    getDieRoll(s"Enter Alert Plot die roll for ${n.name}: ") <= plot.number  
+    getDieRoll(tr"Enter Alert Plot die roll for ${n.name}: ") <= plot.number  
   
   // ------------------------------------------------------------------
   // US Alert Table
@@ -341,7 +341,7 @@ object USBot extends BotHelpers {
       alertPlot(card, plot)
       val otherPlotsInCountry = plots.filter(p => p.id != plot.id && p.country.name == plot.country.name)
       if (game.usResolve(Competent) && otherPlotsInCountry.nonEmpty) {
-        log(s"$US Bot with Competent resolve alerts two plots in the same country")
+        log(tr"$US Bot with Competent resolve alerts two plots in the same country")
         val plot2 = priorityPlot(otherPlotsInCountry)
         performAlert(plot2.country.name, plot2.onMap)
       }
@@ -409,7 +409,7 @@ object USBot extends BotHelpers {
 
   // This is the starting point of the ARF Flowchart
   object WMDPlacedInCountry extends AlertDecision {
-    val desc = "WMD place in country?"
+    val desc = tr"WMD place in country?"
     def yesPath = ThreeOpsForWMD
     def noPath  = ThreeOpsAvailable
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) =
@@ -417,14 +417,14 @@ object USBot extends BotHelpers {
   }
   
   object ThreeOpsForWMD extends AlertDecision {
-    val desc = "3 Ops available for WMD alert?"
+    val desc = tr"3 Ops available for WMD alert?"
     def yesPath = WMDInUS
     def noPath  = LastCardOrEventAlertsPriorityPlot
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = ops >= 3
   }
   
   object WMDInUS extends AlertDecision {
-    val desc = "WMD in the United States?"
+    val desc = tr"WMD in the United States?"
     def yesPath = AlertPlot
     def noPath  = WMDWithTroopsAndPrestigeAbove3
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = 
@@ -432,7 +432,7 @@ object USBot extends BotHelpers {
   }
   
   object LastCardOrEventAlertsPriorityPlot extends AlertDecision {
-    val desc = "Last card of phase or Event would alert priority plot?"
+    val desc = tr"Last card of phase or Event would alert priority plot?"
     def yesPath = PARFlowchart
     def noPath  = AddToUSReserves
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = {
@@ -443,7 +443,7 @@ object USBot extends BotHelpers {
   }
   
   object WMDWithTroopsAndPrestigeAbove3 extends AlertDecision {
-    val desc = "WMD with troops and Prestige > 3?"
+    val desc = tr"WMD with troops and Prestige > 3?"
     def yesPath = AlertPlot
     def noPath  = WMDAtNonMuslimAndFundingBelow8
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) =
@@ -454,7 +454,7 @@ object USBot extends BotHelpers {
   }
   
   object WMDAtNonMuslimAndFundingBelow8 extends AlertDecision {
-    val desc = "WMD at non-Muslim and Funding <8?"
+    val desc = tr"WMD at non-Muslim and Funding <8?"
     def yesPath = AlertPlot
     def noPath  = AlertTable
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) =
@@ -463,14 +463,14 @@ object USBot extends BotHelpers {
   
   
   object ThreeOpsAvailable extends AlertDecision {
-    val desc = "3 Ops available?"
+    val desc = tr"3 Ops available?"
     def yesPath = LastCardOrOrReservesBelow2
     def noPath  = PlayableNonJihadistEvent
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = ops >= 3
   }
   
   object LastCardOrOrReservesBelow2 extends AlertDecision {
-    val desc = "Last card of phase or US reserves < 2?"
+    val desc = tr"Last card of phase or US reserves < 2?"
     def yesPath = AlertTable
     def noPath  = MultiplePlots
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = {
@@ -479,14 +479,14 @@ object USBot extends BotHelpers {
   }
   
   object PlayableNonJihadistEvent extends AlertDecision {
-    val desc = "Playable non-Jihadist event?"
+    val desc = tr"Playable non-Jihadist event?"
     def yesPath = PARFlowchart
     def noPath  = LastCardOrEventAlertsPriorityPlot
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = playableEvent
   }
   
   object MultiplePlots extends AlertDecision {
-    val desc = "Multiple plots?"
+    val desc = tr"Multiple plots?"
     def yesPath = AlertTable
     def noPath  = PARFlowchart
     def condition(card: Card, ops: Int, playableEvent: Boolean, plots: List[PlotInCountry]) = plots.size > 1
@@ -620,7 +620,7 @@ object USBot extends BotHelpers {
   
   // This is the starting point of the PAR Flowchart
   object DisruptMuslim2MoreCellsDecision extends OperationDecision {
-    def desc = "Disrupt Muslim at least 2 more cells than TandM and JSP?"
+    def desc = tr"Disrupt Muslim at least 2 more cells than TandM and JSP?"
     def yesPath = Disrupt
     def noPath  = IR3AndRegimeChangeDecision
     def condition(ops: Int) = game.disruptMuslimTargets(ops)
@@ -632,14 +632,14 @@ object USBot extends BotHelpers {
   }
   
   object IR3AndRegimeChangeDecision extends OperationDecision {
-    def desc = "Islamist Rule resources >= 3 and Regime Change possible?"
+    def desc = tr"Islamist Rule resources >= 3 and Regime Change possible?"
     def yesPath = RegimeChange
     def noPath  = WoiMuslimNoPenaltyDecision
     def condition(ops: Int) = game.islamistResources >= 3 && game.regimeChangePossible(ops)
   }
   
   object WoiMuslimNoPenaltyDecision extends OperationDecision {
-    def desc = "WoI in Muslim with DRM >= 0?"
+    def desc = tr"WoI in Muslim with DRM >= 0?"
     def yesPath = WoiMuslimHighestDRM
     def noPath  = PrestigeLowDecision
     def condition(ops: Int) = 
@@ -647,14 +647,14 @@ object USBot extends BotHelpers {
   }
   
   object PrestigeLowDecision extends OperationDecision {
-    def desc = "Prestige Low?"
+    def desc = tr"Prestige Low?"
     def yesPath = DisruptForPrestigeDecision
     def noPath  = DeployDecision
     def condition(ops: Int) = game.prestigeLevel == Low
   }
   
   object DisruptForPrestigeDecision extends OperationDecision {
-    def desc = "Disrupt for Prestige gain?"
+    def desc = tr"Disrupt for Prestige gain?"
     def yesPath = Disrupt
     def noPath  = USSoftDecision
     def condition(ops: Int) = game.disruptMuslimTargets(ops)
@@ -663,7 +663,7 @@ object USBot extends BotHelpers {
   }
     
   object DeployDecision extends OperationDecision {
-    def desc = "Deploy Possible?"
+    def desc = tr"Deploy Possible?"
     def yesPath = Deploy
     def noPath  = RegimeChangeDecision
     def condition(ops: Int) = botDeployTargets(ops) match {
@@ -676,21 +676,21 @@ object USBot extends BotHelpers {
   }
   
   object USSoftDecision extends OperationDecision {
-    def desc = "US Soft?"
+    def desc = tr"US Soft?"
     def yesPath = WoiNonMuslim
     def noPath  = DeployDecision
     def condition(ops: Int) = game.usPosture == Soft
   }
   
   object RegimeChangeDecision extends OperationDecision {
-    def desc = "Regime Change Possible?"
+    def desc = tr"Regime Change Possible?"
     def yesPath = RegimeChange
     def noPath  = DisruptForPrestigeOrPlaceCadreDecision
     def condition(ops: Int) = game.regimeChangePossible(ops)
   }
   
   object DisruptForPrestigeOrPlaceCadreDecision extends OperationDecision {
-    def desc = "Disrupt for Prestige gain or to place a Cadre?"
+    def desc = tr"Disrupt for Prestige gain or to place a Cadre?"
     def yesPath = Disrupt
     def noPath  = WoiMuslimMinus1DrmDecision
     def condition(ops: Int) = game.disruptMuslimTargets(ops)
@@ -699,7 +699,7 @@ object USBot extends BotHelpers {
   }
   
   object WoiMuslimMinus1DrmDecision extends OperationDecision {
-    def desc = "WoI in Muslim with DRM of -1?"
+    def desc = tr"WoI in Muslim with DRM of -1?"
     def yesPath = WoiMuslimMinusOneDRM
     def noPath  = HomelandSecurity
     def condition(ops: Int) = woiMuslimTargets(ops)
@@ -989,7 +989,7 @@ object USBot extends BotHelpers {
     topPriority(game getCountries names, woiMuslimPriorities).map(_.name)
   }
   
-  val BestWoiDRMFilter = new HighestScoreNode("Highest WoI DRM",
+  val BestWoiDRMFilter = new HighestScoreNode(tr"Highest WoI DRM",
     muslimTest(_ => true),
     muslimScore(m => modifyWoiRoll(0, m, silent = true)))
   
@@ -1105,9 +1105,9 @@ object USBot extends BotHelpers {
   def expendBotReserves(ops: Int): Unit = {
     if (ops > 0) {
       assert(game.reserves.us >= ops,
-         s"expendBotReserves($ops): Only ${opsString(game.reserves.us)} in reserve")
+         tr"expendBotReserves($ops): Only ${opsString(game.reserves.us)} in reserve")
      game = game.copy(reserves = game.reserves.copy(us = game.reserves.us - ops))
-     log(s"\n$US expends ${opsString(ops)} from reserves.  Reserves now ${opsString(game.reserves.us)}")
+     log(tr"\n$US expends ${opsString(ops)} from reserves.  Reserves now ${opsString(game.reserves.us)}")
     }
   }
   
@@ -1187,7 +1187,7 @@ object USBot extends BotHelpers {
             alertPlot(card, plot)
             
             if (game.usResolve(Competent) && otherPlotsInCountry.nonEmpty) {
-              log(s"$US Bot with Competent resolve alerts two plots in the same country")
+              log(tr"$US Bot with Competent resolve alerts two plots in the same country")
               val plot2 = priorityPlot(otherPlotsInCountry)
               performAlert(plot2.country.name, plot2.onMap)
             }
@@ -1234,7 +1234,7 @@ object USBot extends BotHelpers {
   
   // Alert the given plot
   def alertPlot(card: Card, plot: PlotInCountry): Unit = {
-    log(s"\n$US performs an Alert operation")
+    log(tr"\n$US performs an Alert operation")
     log(separator())
     assert(maxOpsPlusReserves(card) >= 3, "Not enough Ops for Alert")
     if (3 > card.ops)
@@ -1257,8 +1257,8 @@ object USBot extends BotHelpers {
       // Reassessment is desired. Ask if the next US card has enough Ops
       val opsNeeded = 6 - card.ops - game.reserves.us
 
-      if (opsNeeded == 1 || askYorN(s"Does the next card in the $US Bot hand have at least $opsNeeded Ops? (y/n) ")) {
-        val prompt = "Enter the next card in the US hand. Card # "
+      if (opsNeeded == 1 || askYorN(tr"Does the next card in the $US Bot hand have at least $opsNeeded Ops? (y/n) ")) {
+        val prompt = tr"Enter the next card in the US hand. Card # "
         val cardNum = askCardNumber(FromRole(US)::Nil, prompt, allowNone = false).get
         val card2 = deck(cardNum)
         if (card2.ops >= opsNeeded) {
@@ -1277,14 +1277,14 @@ object USBot extends BotHelpers {
             performCardEvent(card2, US)
 
           expendBotReserves(6 - card.ops - card2.ops)
-          log(s"\n$US performs a Reassessment operation")
+          log(tr"\n$US performs a Reassessment operation")
           log(separator())
           setUSPosture(newPosture)
           true
         }
         else {
-          println(s"$card2 does not have enough Ops")
-          println("Place the card back on top of the US hand of cards")
+          println(tr"$card2 does not have enough Ops")
+          println(tr"Place the card back on top of the US hand of cards")
           false
         }
       }
@@ -1361,13 +1361,13 @@ object USBot extends BotHelpers {
       expendBotReserves(opsUsed - card.ops)
 
     if (withdraw) {
-      log(s"\n$US performs a Withdraw operation")
+      log(tr"\n$US performs a Withdraw operation")
       log(separator())
       addOpsTarget(from)
       performWithdraw(from, to, numTroops)
     }
     else {
-      log(s"\n$US performs a Deploy operation")
+      log(tr"\n$US performs a Deploy operation")
       log(separator())
       addOpsTarget(to)
       moveTroops(from, to, numTroops)
@@ -1381,7 +1381,7 @@ object USBot extends BotHelpers {
     val opsUsed = (game getMuslim target).governance
     if (opsUsed > card.ops)
       expendBotReserves(opsUsed - card.ops)
-    log(s"\n$US performs a Disrupt operation in $target")
+    log(tr"\n$US performs a Disrupt operation in $target")
     log(separator())
     addOpsTarget(target)
     performDisrupt(target)
@@ -1412,7 +1412,7 @@ object USBot extends BotHelpers {
     val (target, source)  = getTarget(game.regimeChangeTargets)
     if (opsUsed > card.ops)
       expendBotReserves(opsUsed - card.ops)
-    log(s"\n$US performs a Regime Change operation in $target")
+    log(tr"\n$US performs a Regime Change operation in $target")
     log(separator())
     addOpsTarget(target)
     performRegimeChange(source, target, 6) // Bot always uses exactly 6 troops
@@ -1473,7 +1473,7 @@ object USBot extends BotHelpers {
       val maxRadOps  = unusedOps + game.reserves.us
       val unusedDisp = amountOf(unusedOps, "unused Op")
       val resDisp    = amountOf(game.reserves.us,"reserve")
-      log(s"\n$US performs Homeland Security with ${unusedDisp} (${resDisp})")
+      log(tr"\n$US performs Homeland Security with ${unusedDisp} (${resDisp})")
       log(separator())
       
       def nextAction(completed: Int): Unit = {
@@ -1509,7 +1509,7 @@ object USBot extends BotHelpers {
     if (cardOps < opsUsed)
       expendBotReserves(opsUsed)
     log()
-    log(s"Homeland Security: Disrupt in the United States")
+    log(tr"Homeland Security: Disrupt in the United States")
     performDisrupt(UnitedStates)
     opsUsed
   }
@@ -1533,7 +1533,7 @@ object USBot extends BotHelpers {
     if (opsUsed > cardOps)
       expendBotReserves(opsUsed - cardOps)
     log()
-    log(s"Homeland Security: War of Ideas in ${target.name}")
+    log(tr"Homeland Security: War of Ideas in ${target.name}")
     performWarOfIdeas(target.name, opsUsed)
     opsUsed
   }
@@ -1552,7 +1552,7 @@ object USBot extends BotHelpers {
     if (opsUsed > cardOps)
       expendBotReserves(opsUsed - cardOps)
     log()
-    log(s"Homeland Security: Disrupt in ${target.name}")
+    log(tr"Homeland Security: Disrupt in ${target.name}")
     performDisrupt(target.name)
     opsUsed
   }
@@ -1562,7 +1562,7 @@ object USBot extends BotHelpers {
   // Returns the number of ops added
   def hsAddtoReserves(cardOps: Int): Int = {
     log()
-    log(s"Homeland Security: Add to reserves")
+    log(tr"Homeland Security: Add to reserves")
     val opsAdded = cardOps min (2 - game.reserves.us)
     addToReserves(US, opsAdded)
     opsAdded
@@ -1580,7 +1580,7 @@ object USBot extends BotHelpers {
     val target  = topPriority(candidates, priorities).get
     val opsUsed = target.governance
     log()
-    log(s"Homeland Security: Disrupt to remove Cadre in ${target.name}")
+    log(tr"Homeland Security: Disrupt to remove Cadre in ${target.name}")
     performDisrupt(target.name)
     opsUsed
   }
@@ -1593,7 +1593,7 @@ object USBot extends BotHelpers {
     val target  = topPriority(candidates, priorities).get
     val opsUsed = target.governance
     log()
-    log(s"Homeland Security: War of Ideas in ${target.name}")
+    log(tr"Homeland Security: War of Ideas in ${target.name}")
     performWarOfIdeas(target.name, opsUsed)
     opsUsed
   }
@@ -1606,7 +1606,7 @@ object USBot extends BotHelpers {
     val target  = topPriority(candidates, priorities).get
     val opsUsed = target.governance
     log()
-    log(s"Homeland Security: War of Ideas in ${target.name}")
+    log(tr"Homeland Security: War of Ideas in ${target.name}")
     performWarOfIdeas(target.name, opsUsed)
     opsUsed
   }  

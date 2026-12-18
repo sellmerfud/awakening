@@ -80,7 +80,7 @@ object Card_045 extends Card(45, "Safer Now", US, 3, NoRemove, NoLapsing, NoAuto
       game.nonMuslims.filter(n => n.name != UnitedStates && n.canChangePosture)
     )
     val (name, posture) = if (isHuman(role)) {
-      val target = askCountry("Select posture of which country: ", candidates)
+      val target = askCountry(tr"Select posture of which country: ", candidates)
       (target, askPosture(target))
     }
     else

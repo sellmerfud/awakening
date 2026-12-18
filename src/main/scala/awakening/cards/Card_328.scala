@@ -129,7 +129,7 @@ object Card_328 extends Card(328, "Hafiz Saeed Khan", Unassociated, 1, USRemove,
   def executeEvent(role: Role): Unit = {
     if (role == US) {
       val target = if (isHuman(role))
-        askCountry("Which country: ", getCandidates)
+        askCountry(tr"Which country: ", getCandidates)
       else if (getUSBotMuslimCandidates.nonEmpty)
         USBot.markerAlignGovTarget(getUSBotMuslimCandidates).get
       else
@@ -146,12 +146,12 @@ object Card_328 extends Card(328, "Hafiz Saeed Khan", Unassociated, 1, USRemove,
       case object Plot extends Choice
       case object Cell extends Choice
       val (target, action) = if (isHuman(role)) {
-        val name = askCountry("Which country: ", getCandidates)
+        val name = askCountry(tr"Which country: ", getCandidates)
         val choices = List(
-          choice(game.availablePlots contains Plot1, Plot, "Place a level 1 Plot"),
-          choice(game.cellsAvailable > 0,            Cell, "Place a Cell")
+          choice(game.availablePlots contains Plot1, Plot, tr"Place a level 1 Plot"),
+          choice(game.cellsAvailable > 0,            Cell, tr"Place a Cell")
         ).flatten
-        (name, askMenu("Choose one:", choices).head)
+        (name, askMenu(tr"Choose one:", choices).head)
       }
       else if (game.botEnhancements) {
         (enhJihadBotTarget.get, Plot)
@@ -168,6 +168,6 @@ object Card_328 extends Card(328, "Hafiz Saeed Khan", Unassociated, 1, USRemove,
         addSleeperCellsToCountry(target, 1)
     }
     else
-      log("\nThere are no available cells or level 1 plots. The event has no effect.", Color.Event)
+      log(tr"\nThere are no available cells or level 1 plots. The event has no effect.", Color.Event)
   }
 }

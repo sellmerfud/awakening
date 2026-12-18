@@ -80,14 +80,14 @@ object Card_173 extends Card(173, "Arab Winter", Jihadist, 2, NoRemove, Lapsing,
   def executeEvent(role: Role): Unit = {
     getCandidates match {
       case Nil =>
-        log(s"\nThere are no awakening markers on the map.", Color.Event)
+        log(tr"\nThere are no awakening markers on the map.", Color.Event)
 
       case candidates =>
         val targets = if (candidates.size == 1)
           candidates
         else if (isHuman(role)) {
-          val target1 = askCountry("Select first country: ", candidates)
-          val target2 = askCountry("Select second country: ", candidates.filterNot(_ == target1))
+          val target1 = askCountry(tr"Select first country: ", candidates)
+          val target2 = askCountry(tr"Select second country: ", candidates.filterNot(_ == target1))
           List(target1, target2)
         }
         else
@@ -95,7 +95,7 @@ object Card_173 extends Card(173, "Arab Winter", Jihadist, 2, NoRemove, Lapsing,
 
         addEventTarget(targets:_*)
         targets foreach (removeAwakeningMarker(_))
-        log("\nNo more Awakening/Reaction markers may be placed this turn.", Color.Event)
+        log(tr"\nNo more Awakening/Reaction markers may be placed this turn.", Color.Event)
     }
   }
 }

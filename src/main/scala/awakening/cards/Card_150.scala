@@ -84,7 +84,7 @@ object Card_150 extends Card(150, "UNSCR 1973", US, 2, NoRemove, NoLapsing, NoAu
   override
   def executeEvent(role: Role): Unit = {
     val name = if (isHuman(role))
-      askCountry("Place UNSCR 1973 in which country: ", getCandidates)
+      askCountry(tr"Place UNSCR 1973 in which country: ", getCandidates)
     else if (eventRemovesLastCell())
       getCandidates.find(name => game.getMuslim(name).totalCells > 0).get
     else

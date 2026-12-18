@@ -101,14 +101,14 @@ object Card_162 extends Card(162, "SCAF", US, 3, NoRemove, NoLapsing, NoAutoTrig
     }
 
     val target = if (isHuman(role))
-      askCountry("Select country: ", getCandidates)
+      askCountry(tr"Select country: ", getCandidates)
     else
       botLastCellTarget.getOrElse(USBot.scafTarget(botCandidates).get)
 
     addEventTarget(target)
     val m = game.getMuslim(target)
     if (m.alignment == Ally && m.isFair && m.totalCells == 0)
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
     else {
       setAlignment(target, Ally)
       if (m.isGood)

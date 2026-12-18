@@ -85,7 +85,7 @@ object Card_225 extends Card(225, "Jihadi John", Unassociated, 2, USRemove, NoLa
 
       case Jihadist =>
         val (name, posture) = if (isHuman(role)) {
-          val name = askCountry("\nSelect Schengen country: ", Schengen)
+          val name = askCountry(tr"\nSelect Schengen country: ", Schengen)
           (name, askPosture(name))
         }
         else

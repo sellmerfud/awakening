@@ -97,13 +97,13 @@ object Card_343 extends Card(343, "JCPOA", Unassociated, 2, JihadistRemove, NoLa
       if (game.getCountry(Iran).wmdCache > 0)
         removeCachedWMD(Iran, 1)
       else
-        log("\nThere is no unavailable WMD in Iran.", Color.Event)
+        log(tr"\nThere is no unavailable WMD in Iran.", Color.Event)
     }
     else { // Jihadist
       addEventTarget(Iran)
-      val die = getDieRoll(s"Enter event die roll: ")
+      val die = getDieRoll(tr"Enter event die roll: ")
       if (die < 4) {
-        log(s"\nDie roll: $die - Remove cell and play WMD in available plots", Color.Event)
+        log(tr"\nDie roll: $die - Remove cell and play WMD in available plots", Color.Event)
         val (cell, sadr) = if (isHuman(role))
           askCells(Iran, 1, false)
         else
@@ -120,7 +120,7 @@ object Card_343 extends Card(343, "JCPOA", Unassociated, 2, JihadistRemove, NoLa
         }
       }
       else
-        log(s"\nDie roll: $die - No Effect", Color.Event)
+        log(tr"\nDie roll: $die - No Effect", Color.Event)
     }
   }
 }

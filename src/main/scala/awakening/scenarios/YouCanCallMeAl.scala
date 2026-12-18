@@ -41,7 +41,7 @@ package awakening.scenarios
 import awakening.LabyrinthAwakening._
 
 object YouCanCallMeAl extends Scenario {
-  val name           = "You Can Call Me Al"
+  val name           = tr"You Can Call Me Al"
   val startingMode   = LabyrinthMode
   val allowsCampaign = true
   val prestige       = 7

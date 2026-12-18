@@ -107,13 +107,13 @@ object Card_349 extends Card(349, "Turkish Coup", Unassociated, 2, JihadistRemov
     val turkey = game.getMuslim(Turkey)
     val choices = if (role == US)
       List(
-        choice(!turkey.isGood, Some(Improve),   "Improve governance 1 level"),
-        choice(!turkey.isAlly, Some(ShiftLeft), "Shift alignment towards Ally")
+        choice(!turkey.isGood, Some(Improve),   tr"Improve governance 1 level"),
+        choice(!turkey.isAlly, Some(ShiftLeft), tr"Shift alignment towards Ally")
       ).flatten
     else
       List(
-        choice(!turkey.isIslamistRule, Some(Worsen),     "Worsen governance 1 level"),
-        choice(!turkey.isAdversary,    Some(ShiftRight), "Shift alignment towards Adversary")
+        choice(!turkey.isIslamistRule, Some(Worsen),     tr"Worsen governance 1 level"),
+        choice(!turkey.isAdversary,    Some(ShiftRight), tr"Shift alignment towards Adversary")
       ).flatten
 
     val action = role match {
@@ -121,7 +121,7 @@ object Card_349 extends Card(349, "Turkish Coup", Unassociated, 2, JihadistRemov
         if (choices.isEmpty)
           None
         else
-          askMenu("Choose one:", choices).head
+          askMenu(tr"Choose one:", choices).head
 
       case US  =>
         if (!turkey.isGood)
@@ -149,7 +149,7 @@ object Card_349 extends Card(349, "Turkish Coup", Unassociated, 2, JihadistRemov
       case Some(Worsen)     => worsenGovernance(Turkey, 1, canShiftToIR = true)
       case Some(ShiftLeft)  => shiftAlignmentLeft(Turkey)
       case Some(ShiftRight) => shiftAlignmentRight(Turkey)
-      case None             => log("\nThe event has no effect.", Color.Event)
+      case None             => log(tr"\nThe event has no effect.", Color.Event)
     }
   }
 }

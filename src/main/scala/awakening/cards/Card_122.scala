@@ -81,7 +81,7 @@ object Card_122 extends Card(122, "Backlash", US, 1, NoRemove, NoLapsing, NoAuto
   override
   def executeEvent(role: Role): Unit = {
     if (isHuman(role)) {
-      val target = askCountry(s"Backlash in which country: ", getCandidates)
+      val target = askCountry(tr"Backlash in which country: ", getCandidates)
       // Pick a random plot in the country
       addEventTarget(target)
       val m = game.getMuslim(target)
@@ -89,7 +89,7 @@ object Card_122 extends Card(122, "Backlash", US, 1, NoRemove, NoLapsing, NoAuto
       val plot :: remaining = shuffle(clean)
       val newPlots = plot.copy(backlashed = true) :: remaining ::: backlashed
       game = game.updateCountry(m.copy(plots = newPlots))
-      log(s"\nBacklash applied to a plot in $target", Color.Event)
+      log(tr"\nBacklash applied to a plot in $target", Color.Event)
     }
     else {
       val plots = for {
@@ -106,7 +106,7 @@ object Card_122 extends Card(122, "Backlash", US, 1, NoRemove, NoLapsing, NoAuto
       addEventTarget(country.name)
       val m = country.asInstanceOf[MuslimCountry]
       game = game.updateCountry(m.copy(plots = newPlots))
-      log(s"\nBacklash applied to a $plotOnMap in ${country.name}", Color.Event)
+      log(tr"\nBacklash applied to a $plotOnMap in ${country.name}", Color.Event)
     }
   }
 }

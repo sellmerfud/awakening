@@ -109,30 +109,30 @@ object Card_287 extends Card(287, "Sayyed Hassan Nasrallah", Jihadist, 1, NoRemo
       case object Besieged extends Choice
       case object Cell extends Choice
       val choices = List(
-        choice(canPlaceReaction, Reaction, "Place a reaction marker"),
-        choice(canPlaceBesieged, Besieged, "Place a besieged regime marker"),
-        choice(canPlaceCell,     Cell,     "Place a cell")
+        choice(canPlaceReaction, Reaction, tr"Place a reaction marker"),
+        choice(canPlaceBesieged, Besieged, tr"Place a besieged regime marker"),
+        choice(canPlaceCell,     Cell,     tr"Place a cell")
       ).flatten
 
-      askMenu("Choose one:", choices).headOption match {
+      askMenu(tr"Choose one:", choices).headOption match {
         case Some(Reaction) =>
-          val target = askCountry("Place reaction marker in which country: ", getReactionCandidates)
+          val target = askCountry(tr"Place reaction marker in which country: ", getReactionCandidates)
           addEventTarget(target)
           addReactionMarker(target)
 
         case Some(Besieged) =>
-          val target = askCountry("Place besieged regime marker in which country: ", getBesiegedRegimeCandidates)
+          val target = askCountry(tr"Place besieged regime marker in which country: ", getBesiegedRegimeCandidates)
           addEventTarget(target)
           addBesiegedRegimeMarker(target)
 
         case Some(Cell) =>
-          val target = askCountry("Place cell in which country: ", getCellCandidates)
+          val target = askCountry(tr"Place cell in which country: ", getCellCandidates)
           addEventTarget(target)
           addSleeperCellsToCountry(target, 1)
 
         case None =>
           // Very unlikely!
-          log("The are no candidate countries that can take reaction marker, besigned regime, or cell.", Color.Event)
+          log(tr"The are no candidate countries that can take reaction marker, besigned regime, or cell.", Color.Event)
       }
     }
     else {

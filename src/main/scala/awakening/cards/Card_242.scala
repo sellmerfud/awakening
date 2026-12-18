@@ -87,27 +87,27 @@ object Card_242 extends Card(242, "Avenger", US, 1, NoRemove, NoLapsing, NoAutoT
   override
   def executeEvent(role: Role): Unit = {
     if (!eventEffective) {
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
     }
     else if (isHuman(role)) {
       sealed trait Choice
       case object Remove extends Choice
       case object Discard extends Choice
       val choices = List(
-        choice(getCandidates.nonEmpty ,  Remove, "Remove up to 2 cells in any one Muslim country"),
-        choice( hasCardInHand(Jihadist), Discard, s"Discard top card of the $Jihadist hand"),
+        choice(getCandidates.nonEmpty ,  Remove, tr"Remove up to 2 cells in any one Muslim country"),
+        choice( hasCardInHand(Jihadist), Discard, tr"Discard top card of the $Jihadist hand"),
       ).flatten
-      askMenu("Choose one:", choices).head match {
+      askMenu(tr"Choose one:", choices).head match {
         case Discard =>
           println()
-          log(s"Discard top card of the $Jihadist hand")
+          log(tr"Discard top card of the $Jihadist hand")
           askCardsDiscarded(Jihadist, 1)
 
         case Remove if getCandidates.isEmpty =>
-          log("\nThere are no Muslim countries with cells.  The event has no effect.", Color.Event)
+          log(tr"\nThere are no Muslim countries with cells.  The event has no effect.", Color.Event)
 
         case Remove =>
-          val target = askCountry("Remove cells from which country: ", getCandidates)
+          val target = askCountry(tr"Remove cells from which country: ", getCandidates)
           val num = game.getMuslim(target).totalCells min 2
           val (cells, sadr) = askCells(target, num, true)
           addEventTarget(target)
@@ -126,12 +126,12 @@ object Card_242 extends Card(242, "Avenger", US, 1, NoRemove, NoLapsing, NoAutoT
 
       target match {
         case None if hasCardInHand(Jihadist) =>
-          log(s"\nYou ($Jihadist) must discard one card randomly.", Color.Event)
+          log(tr"\nYou ($Jihadist) must discard one card randomly.", Color.Event)
           askCardsDiscarded(Jihadist, 1)
 
         case None =>
           // Event was triggered during Jihadist turn and there are no cells in muslim countries.
-          log("\nThere are no Muslim countries with cells.  The event has no effect.", Color.Event)
+          log(tr"\nThere are no Muslim countries with cells.  The event has no effect.", Color.Event)
 
         case Some(name) =>
           val (cells, sadr) = USBot.chooseCellsToRemove(name, 2)

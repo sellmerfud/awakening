@@ -70,9 +70,9 @@ object Card_290 extends Card(290, "Uyghur Nationalism", Jihadist, 1, Remove, NoL
   def botWillPlayEvent(role: Role): Boolean = !game.botEnhancements
 
   val resultMsgs = Vector(
-    "Place a Reaction marker in Central Asia",
-    "Place a Cell in China",
-    "Place a level 1 Plot in China",
+    tr"Place a Reaction marker in Central Asia",
+    tr"Place a Cell in China",
+    tr"Place a level 1 Plot in China",
   )
 
   // Carry out the event for the given role.
@@ -80,12 +80,12 @@ object Card_290 extends Card(290, "Uyghur Nationalism", Jihadist, 1, Remove, NoL
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    val die = getDieRoll(s"Enter event die roll: ")
-    log(s"\nDie roll: $die - ${resultMsgs((die - 1) / 2)}", Color.Event)
+    val die = getDieRoll(tr"Enter event die roll: ")
+    log(tr"\nDie roll: $die - ${resultMsgs((die - 1) / 2)}", Color.Event)
     die match {
       case 1 | 2 =>
         if (game.getMuslim(CentralAsia).truce) {
-          log(s"\nCannot place reaction marker in $CentralAsia because it is under TRUCE.", Color.Event)
+          log(tr"\nCannot place reaction marker in $CentralAsia because it is under TRUCE.", Color.Event)
         }
         else {
           addEventTarget(CentralAsia)
@@ -98,7 +98,7 @@ object Card_290 extends Card(290, "Uyghur Nationalism", Jihadist, 1, Remove, NoL
           addSleeperCellsToCountry(China, 1)
         }
         else
-          log("\nThere are no available cells to place in China.", Color.Event)
+          log(tr"\nThere are no available cells to place in China.", Color.Event)
 
       case _ => // 5 | 6
         if (game.availablePlots.contains(Plot1)) {
@@ -106,7 +106,7 @@ object Card_290 extends Card(290, "Uyghur Nationalism", Jihadist, 1, Remove, NoL
           addAvailablePlotToCountry(China, Plot1, visible = true)
         }
         else
-          log("\nThere are no available level 1 plots to place in China.", Color.Event)
+          log(tr"\nThere are no available level 1 plots to place in China.", Color.Event)
     }
   }
 }

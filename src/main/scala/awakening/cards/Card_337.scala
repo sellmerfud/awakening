@@ -93,14 +93,14 @@ object Card_337 extends Card(337, "US Border Crisis", Unassociated, 1, NoRemove,
       addEventTarget(source)
     putTroopsInOffMapBox(source, 1)
 
-    log(s"\nThe $role player draws a card.", Color.Event)
+    log(tr"\nThe $role player draws a card.", Color.Event)
     askCardDrawnFromDrawPile(role)
       .map(deck(_))
       .foreach { cardDisplay =>
         if (isHuman(role))
-          log(s"\nAdd $cardDisplay to your hand.", Color.Event)
+          log(tr"\nAdd $cardDisplay to your hand.", Color.Event)
         else
-          log(s"\nPlace $cardDisplay on top of the $role Bot's hand.", Color.Event)
+          log(tr"\nPlace $cardDisplay on top of the $role Bot's hand.", Color.Event)
       }
   }
   else { // Jihadist
@@ -108,12 +108,12 @@ object Card_337 extends Card(337, "US Border Crisis", Unassociated, 1, NoRemove,
 
     if (hasCardInHand(US)) {
       if (isHuman(US))
-        log(s"\nYou ($US) must discard one random card.", Color.Event)
+        log(tr"\nYou ($US) must discard one random card.", Color.Event)
       else
-        log(s"\nDiscard top card of the $US Bot's hand", Color.Event)
+        log(tr"\nDiscard top card of the $US Bot's hand", Color.Event)
       askCardsDiscarded(US, 1)
     }
     else
-      log(s"\nThe $US does not have a card to discard.", Color.Event)
+      log(tr"\nThe $US does not have a card to discard.", Color.Event)
   }
 }

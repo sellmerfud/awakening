@@ -78,9 +78,9 @@ object Card_053 extends Card(53, "Madrassas", Jihadist, 1, NoRemove, NoLapsing, 
   def executeEvent(role: Role): Unit = {
     val totalOps = if (hasCardInHand(Jihadist)) {
       val  prompt = if (isHuman(role))
-        "\nEnter card # of card you wish to use for recruiting: "
+        tr"\nEnter card # of card you wish to use for recruiting: "
       else
-        s"\nEnter card # of the next card in the $Jihadist Bot's hand: "
+        tr"\nEnter card # of the next card in the $Jihadist Bot's hand: "
       
       val card = deck(askCardNumber(FromRole(role)::Nil, prompt, allowNone = false).get)
       decreaseCardsInHand(Jihadist, 1)
@@ -89,7 +89,7 @@ object Card_053 extends Card(53, "Madrassas", Jihadist, 1, NoRemove, NoLapsing, 
       card.ops + this.ops  // Ops on the Madrassas card and 2nd card
     }
     else {
-      log(s"\nThe $Jihadist does not have another card in hand.", Color.Event)
+      log(tr"\nThe $Jihadist does not have another card in hand.", Color.Event)
       this.ops  // Ops on the Madrassas card only
     }
     
@@ -98,7 +98,7 @@ object Card_053 extends Card(53, "Madrassas", Jihadist, 1, NoRemove, NoLapsing, 
       humanRecruit(totalOps, ignoreFunding = true, madrassas = true)
     else {
       log()
-      log(s"\n$Jihadist performs a Recruit operation ${opsString(totalOps)}")
+      log(tr"\n$Jihadist performs a Recruit operation ${opsString(totalOps)}")
       log(separator())
       JihadistBot.performRecruit(totalOps, None, ignoreFunding = true, madrassas = true)
     }

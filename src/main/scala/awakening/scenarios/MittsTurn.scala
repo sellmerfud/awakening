@@ -41,7 +41,7 @@ package awakening.scenarios
 import awakening.LabyrinthAwakening._
 
 object MittsTurn extends Scenario {
-  val name           = "Mitt's Turn"
+  val name           = tr"Mitt's Turn"
   val startingMode   = AwakeningMode
   val allowsCampaign = true
   val prestige       = 7

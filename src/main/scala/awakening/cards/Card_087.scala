@@ -83,7 +83,7 @@ object Card_087 extends Card(87, "Martyrdom Operation", Jihadist, 3, NoRemove, N
     val candidates = getCandidates
     if (candidates.nonEmpty) {
       val (target, cell, sadr, plots) = if (isHuman(role)) {
-        val targetName = askCountry("Select country: ", candidates)
+        val targetName = askCountry(tr"Select country: ", candidates)
         val (cell, sadr) = askCells(targetName, 1, sleeperFocus = false)
         (targetName, cell, sadr, askAvailablePlots(2, ops = 3))
       }
@@ -118,6 +118,6 @@ object Card_087 extends Card(87, "Martyrdom Operation", Jihadist, 3, NoRemove, N
         addAvailablePlotToCountry(target, plot)
     }
     else
-        log("\nThere are no available plots.  The event has no effect.", Color.Event)
+        log(tr"\nThere are no available plots.  The event has no effect.", Color.Event)
   }
 }

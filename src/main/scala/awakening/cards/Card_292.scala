@@ -110,11 +110,11 @@ object Card_292 extends Card(292, "Amaq News Agency", Jihadist, 2, NoRemove, NoL
   override
   def executeEvent(role: Role): Unit = {
     if (isHuman(role)) {
-      val numCadres = askInt("Place how many cadres", 0, 3, Some(3))
+      val numCadres = askInt(tr"Place how many cadres", 0, 3, Some(3))
 
       def nextCadre(num: Int, candidates: List[String]): Unit =
         if (num <= numCadres && candidates.nonEmpty) {
-          val target = askCountry(s"Place ${ordinal(num)} cadre is which country: ", candidates)
+          val target = askCountry(tr"Place ${ordinal(num)} cadre is which country: ", candidates)
   
           addEventTarget(target)
           addCadreToCountry(target)
@@ -124,7 +124,7 @@ object Card_292 extends Card(292, "Amaq News Agency", Jihadist, 2, NoRemove, NoL
       if (numCadres > 0)
         nextCadre(1, getCandidates)
       else
-        log(s"\nThe Jihadist does not place any cadres.", Color.Event)
+        log(tr"\nThe Jihadist does not place any cadres.", Color.Event)
     }
     else if (game.botEnhancements) {
       // Enhanced Bot
@@ -146,7 +146,7 @@ object Card_292 extends Card(292, "Amaq News Agency", Jihadist, 2, NoRemove, NoL
       nextMuslimTarget(3 - targets.size, countryNames(getEnhBotMuslimCandidates))
 
       if (targets.isEmpty)
-        log(s"\nThe Jihadist Bot does not place any cadres.", Color.Event)
+        log(tr"\nThe Jihadist Bot does not place any cadres.", Color.Event)
       else
         for (target <- targets.toList) {
           addEventTarget(target)
@@ -166,7 +166,7 @@ object Card_292 extends Card(292, "Amaq News Agency", Jihadist, 2, NoRemove, NoL
       if (getStandardBotCandidates.nonEmpty)
         nextCadre(1, getStandardBotCandidates)
       else
-        log(s"\nThe Jihadist Bot does not place any cadres.", Color.Event)
+        log(tr"\nThe Jihadist Bot does not place any cadres.", Color.Event)
     }
   }
 }

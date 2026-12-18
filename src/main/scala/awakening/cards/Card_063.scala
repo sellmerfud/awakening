@@ -72,12 +72,12 @@ object Card_063 extends Card(63, "Gaza War", Jihadist, 2, NoRemove, NoLapsing, N
     increaseFunding(1)
     decreasePrestige(1)
     if (isHuman(role))
-      log(s"\nDiscard the top card of the $US Bot's hand", Color.Event)
+      log(tr"\nDiscard the top card of the $US Bot's hand", Color.Event)
     else
-      log(s"\nYou ($US) must randomly discard one card", Color.Event)
+      log(tr"\nYou ($US) must randomly discard one card", Color.Event)
     if (hasCardInHand(US))
       askCardsDiscarded(US, 1)
     else
-      log(s"\nThe $US does not have a card to discard.", Color.Event)
+      log(tr"\nThe $US does not have a card to discard.", Color.Event)
   }
 }

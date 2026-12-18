@@ -113,7 +113,7 @@ object Card_339 extends Card(339, "Erdogan Dance", Unassociated, 2, NoRemove, No
   def executeEvent(role: Role): Unit = {
     val target = role match {
       case _ if isHuman(role) =>
-        askCountry("Which country: ", getCandidates)
+        askCountry(tr"Which country: ", getCandidates)
       case US if botMuslimCandidates(US).nonEmpty =>
         USBot.markerAlignGovTarget(botMuslimCandidates(US)).get
       case US =>

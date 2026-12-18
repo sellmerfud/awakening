@@ -73,7 +73,7 @@ object Card_257 extends Card(257, "Women's Rights Activism", US, 1, NoRemove, No
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Remove reaction marker from which country: ", getCandidates)
+      askCountry(tr"Remove reaction marker from which country: ", getCandidates)
     else
       USBot.markerAlignGovTarget(getCandidates).get
 

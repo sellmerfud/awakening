@@ -85,7 +85,7 @@ object Card_008 extends Card(8, "Special Forces", US, 1, NoRemove, NoLapsing) {
   override
   def executeEvent(role: Role): Unit = {
     val (target, (cells, sadr)) = if (isHuman(role)) {
-      val target = askCountry("Remove cell in which country: ", specialForcesCandidates)
+      val target = askCountry(tr"Remove cell in which country: ", specialForcesCandidates)
       (target, askCells(target, 1, sleeperFocus = true))
     }
     else {

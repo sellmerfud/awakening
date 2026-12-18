@@ -73,6 +73,6 @@ object Card_049 extends Card(49, "Al-Ittihad al-Islami", Jihadist, 1, Remove, No
     if (game.cellsAvailable > 0)
       addSleeperCellsToCountry(Somalia, 1)
     else
-      log(s"\nThere are no cells available to place in $Somalia.", Color.Event)
+      log(tr"\nThere are no cells available to place in $Somalia.", Color.Event)
   }
 }

@@ -82,7 +82,7 @@ object Card_248 extends Card(248, "Patriotic Arab Democracies Movement", US, 1, 
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry(s"Place an awakening marker in which country: ", getCandidates)
+      askCountry(tr"Place an awakening marker in which country: ", getCandidates)
     else
       USBot.markerAlignGovTarget(getCandidates).get
     println()

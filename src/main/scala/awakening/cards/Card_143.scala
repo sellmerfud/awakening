@@ -122,27 +122,27 @@ object Card_143 extends Card(143, "Obama Doctrine", US, 2, NoRemove, NoLapsing, 
 
       def nextAction(actionNum: Int, used: Set[Choice]): Unit = if (actionNum <= numActions) {
         val choices = List(
-          choice(canPlaceAwakening && !used(Awakening), Awakening, "Place 1 Awakening marker"),
-          choice(!used(Aid),                            Aid,       "Place 1 Aid marker"),
-          choice(game.prestige < MaxPrestige && !used(Prestige), Prestige,  "+1 Prestige"),
-          choice(game.funding > 1 && !used(Funding),    Funding,   "-1 Funding"),
-          choice(!used(Posture),                        Posture,   "Select posture of 1 Schengen country"),
-          choice(canDraw && !used(Draw),                Draw,      "Select Reaper, Operation New Dawn, or Advisors from discard pile.")
+          choice(canPlaceAwakening && !used(Awakening), Awakening, tr"Place 1 Awakening marker"),
+          choice(!used(Aid),                            Aid,       tr"Place 1 Aid marker"),
+          choice(game.prestige < MaxPrestige && !used(Prestige), Prestige,  tr"+1 Prestige"),
+          choice(game.funding > 1 && !used(Funding),    Funding,   tr"-1 Funding"),
+          choice(!used(Posture),                        Posture,   tr"Select posture of 1 Schengen country"),
+          choice(canDraw && !used(Draw),                Draw,      tr"Select Reaper, Operation New Dawn, or Advisors from discard pile.")
         ).flatten
 
         if (cardDrawCandidates.isEmpty)
-          displayLine("None of Reaper, Operation New Dawn, or Advisors is in the discard pile.", Color.Info)
+          displayLine(tr"None of Reaper, Operation New Dawn, or Advisors is in the discard pile.", Color.Info)
 
-        val action = askMenu(s"Choose ${ordinal(actionNum)} of $numActions actions:", choices).head
+        val action = askMenu(tr"Choose ${ordinal(actionNum)} of $numActions actions:", choices).head
 
         action match {
           case Awakening =>
-            val target = askCountry("\nPlace awakening marker in which country: ", awakeingCandidates)
+            val target = askCountry(tr"\nPlace awakening marker in which country: ", awakeingCandidates)
             addEventTarget(target)
             addAwakeningMarker(target)
 
           case Aid =>
-            val target = askCountry("\nPlace aid marker in which country: ", aidCandidates)
+            val target = askCountry(tr"\nPlace aid marker in which country: ", aidCandidates)
             addEventTarget(target)
             addAidMarker(target)
 
@@ -155,17 +155,17 @@ object Card_143 extends Card(143, "Obama Doctrine", US, 2, NoRemove, NoLapsing, 
             decreaseFunding(1)
 
           case Posture =>
-            val target  = askCountry("\nSelect posture of which Schengen country: ", Schengen)
+            val target  = askCountry(tr"\nSelect posture of which Schengen country: ", Schengen)
             val posture = askPosture(target)
             addEventTarget(target)
             setCountryPosture(target, posture)
 
           case Draw =>
-            log(s"\nThe $role player draws a card from the discard pile.", Color.Event)
+            log(tr"\nThe $role player draws a card from the discard pile.", Color.Event)
               askCardDrawnFromDiscardPile(role, only = cardDrawCandidates.toSet)
                 .map(deck(_).numAndName)
                 .foreach { cardDisplay =>
-                  log(s"\nAdd $cardDisplay to your hand.", Color.Event)
+                  log(tr"\nAdd $cardDisplay to your hand.", Color.Event)
                 }
         }
         nextAction(actionNum + 1, used + action)

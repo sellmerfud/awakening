@@ -96,19 +96,19 @@ object Card_232 extends Card(232, "Trade Embargo", Unassociated, 2, USRemove, No
       addEventTarget(Iran)
       if (iran.hasMarker(TradeEmbargoJihadist)) {
         removeEventMarkersFromCountry(Iran, TradeEmbargoJihadist)
-        log("\nIran may resume oil exports.", Color.Event)
+        log(tr"\nIran may resume oil exports.", Color.Event)
       }
       addEventMarkersToCountry(Iran, TradeEmbargoUS)
     }
     else { // Jihadist
       decreasePrestige(1)
       if (lapsingEventInPlay(ArabWinter))
-        log("\nCannot place a reaction marker. [Arab Winter]", Color.Event)
+        log(tr"\nCannot place a reaction marker. [Arab Winter]", Color.Event)
       else if (getReactionCandidates.isEmpty)
-        log("\nThere are no Shia-Mix countries that can take a reaction marker.", Color.Event)
+        log(tr"\nThere are no Shia-Mix countries that can take a reaction marker.", Color.Event)
       else {
         val target = if (isHuman(role))
-          askCountry("Select Shia-Mix country to place reaction marker: ", getReactionCandidates)
+          askCountry(tr"Select Shia-Mix country to place reaction marker: ", getReactionCandidates)
         else
           JihadistBot.markerTarget(getReactionCandidates).get
         addEventTarget(target)
@@ -119,7 +119,7 @@ object Card_232 extends Card(232, "Trade Embargo", Unassociated, 2, USRemove, No
       if (!game.getCountry(Iran).hasMarker(TradeEmbargoJihadist)) {
         // If Iran becomes Neutral or Ally, remove any Trade Embargo marker. [11.3.3.1]
         addEventMarkersToCountry(Iran, TradeEmbargoJihadist)
-        log("\nIran is no longer an oil exporter.", Color.Event)
+        log(tr"\nIran is no longer an oil exporter.", Color.Event)
       }
     }
   }

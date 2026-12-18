@@ -78,7 +78,7 @@ object Card_170 extends Card(170, "Theft of State", Jihadist, 1, NoRemove, NoLap
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Select country: ", getCandidates)
+      askCountry(tr"Select country: ", getCandidates)
     else
       JihadistBot.markerTarget(getCandidates).get
 

@@ -86,9 +86,9 @@ object Card_359 extends Card(359, "Quick Win/Bad Intel", Unassociated, 3, NoRemo
   override
   def executeEvent(role: Role): Unit = {
     val target = role match {
-      case US if isHuman(US) => askCountry("Which country: ", getUSCandidates)
+      case US if isHuman(US) => askCountry(tr"Which country: ", getUSCandidates)
       case US => USBot.markerAlignGovTarget(getUSCandidates).get
-      case Jihadist  if isHuman(Jihadist) => askCountry("Which country: ", getJihadistCandidates)
+      case Jihadist  if isHuman(Jihadist) => askCountry(tr"Which country: ", getJihadistCandidates)
       case Jihadist => JihadistBot.markerTarget(getJihadistCandidates).get
     }
 

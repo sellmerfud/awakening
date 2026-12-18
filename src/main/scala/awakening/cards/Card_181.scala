@@ -78,15 +78,15 @@ object Card_181 extends Card(181, "NPT Safeguards Ignored", Jihadist, 2, NoRemov
   override
   def executeEvent(role: Role): Unit = {
     addEventTarget(Iran)
-    val die = getDieRoll("Enter event die roll: ", Some(role))
+    val die = getDieRoll(tr"Enter event die roll: ", Some(role))
     val success = die < 4
     if (success) {
-      log(s"\nDie roll: $die - Success", Color.Event)
+      log(tr"\nDie roll: $die - Success", Color.Event)
       moveWMDCacheToAvailable(Iran, game.getCountry(Iran).wmdCache)
       removeCardFromGame(this.number) // Card only removed if die roll was successful
     }
     else {
-      log(s"\nDie roll: $die - Failure", Color.Event)
+      log(tr"\nDie roll: $die - Failure", Color.Event)
       if (game.getCountry(Iran).pieces.has(ActiveCells))
         removeCellsFromCountry(Iran, Pieces(activeCells = 1), sadr = false, addCadre = true)
       else

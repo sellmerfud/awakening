@@ -82,7 +82,7 @@ object Card_125 extends Card(125, "Peshmerga", US, 1, NoRemove, NoLapsing, NoAut
   def executeEvent(role: Role): Unit = {
     if (game.militiaAvailable > 0) {
       val target = if (isHuman(role))
-        askCountry(s"Select country for militia: ", getCandidates)
+        askCountry(tr"Select country for militia: ", getCandidates)
       else
         USBot.deployToPriority(getCandidates).get
 
@@ -91,6 +91,6 @@ object Card_125 extends Card(125, "Peshmerga", US, 1, NoRemove, NoLapsing, NoAut
       addMilitiaToCountry(target, 2 min game.militiaAvailable)
     }
     else
-      log("\nThere are no available militia.  The event has no effect.", Color.Event)
+      log(tr"\nThere are no available militia.  The event has no effect.", Color.Event)
   }
 }

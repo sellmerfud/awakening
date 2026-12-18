@@ -122,7 +122,7 @@ object Card_115 extends Card(115, "Hambali", Unassociated, 3, USRemove, NoLapsin
     role match {
       case US =>
         val (name, (cell, sadr)) = if (isHuman(role)) {
-          val name = askCountry("Select country: ", getCandidates)
+          val name = askCountry(tr"Select country: ", getCandidates)
           (name, askCells(name, 1, sleeperFocus = true))
         }
         else {
@@ -132,22 +132,22 @@ object Card_115 extends Card(115, "Hambali", Unassociated, 3, USRemove, NoLapsin
 
         addEventTarget(name)
         removeCellsFromCountry(name, cell, sadr, addCadre = true)
-        log(s"\nThe $US player draws two cards", Color.Event)
+        log(tr"\nThe $US player draws two cards", Color.Event)
         askMultipleCardsDrawnFromDrawPile(role, 2) match {
           case Nil =>
           case cards =>
             val cardDisplay = andList(cards.map(deck(_).numAndName))
             if (isHuman(role))
-              log(s"\nAdd $cardDisplay to your hand.", Color.Event)
+              log(tr"\nAdd $cardDisplay to your hand.", Color.Event)
             else if (role == Jihadist && game.botEnhancements)
-              log(s"\nShuffle $cardDisplay into the $role Bot's hand.", Color.Event)
+              log(tr"\nShuffle $cardDisplay into the $role Bot's hand.", Color.Event)
             else 
-              log(s"\nPlace $cardDisplay on top of the $role Bot's hand.", Color.Event)
+              log(tr"\nPlace $cardDisplay on top of the $role Bot's hand.", Color.Event)
         }
 
       case Jihadist if game.availablePlots.nonEmpty =>
         val (name, plot) = if (isHuman(role)) {
-          val name = askCountry("Select country: ", getCandidates)
+          val name = askCountry(tr"Select country: ", getCandidates)
           (name, askAvailablePlots(1, ops = 3).head)
         }
         else {
@@ -162,6 +162,6 @@ object Card_115 extends Card(115, "Hambali", Unassociated, 3, USRemove, NoLapsin
         addAvailablePlotToCountry(name, plot)
 
       case Jihadist =>
-        log("\nNo available plots. The event has no effect", Color.Event)
+        log(tr"\nNo available plots. The event has no effect", Color.Event)
     }
 }

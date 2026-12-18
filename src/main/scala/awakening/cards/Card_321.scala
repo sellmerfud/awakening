@@ -107,8 +107,8 @@ object Card_321 extends Card(321, "Ungoverned Spaces", Jihadist, 3, NoRemove, No
   def executeEvent(role: Role): Unit = {
     if (game.cellsAvailable > 0) {
       val (target, num) = if (isHuman(role)) {
-        val target = askCountry("Which country: ", getCandidates)
-        val num = askInt("Place how many cells", 1, game.cellsAvailable min 3)
+        val target = askCountry(tr"Which country: ", getCandidates)
+        val num = askInt(tr"Place how many cells", 1, game.cellsAvailable min 3)
         (target, num)
       }
       else if (game.botEnhancements && game.cellsAvailable >= 3 && (newCaliphateCandidates.nonEmpty || mjpCandidate.nonEmpty)) {
@@ -133,6 +133,6 @@ object Card_321 extends Card(321, "Ungoverned Spaces", Jihadist, 3, NoRemove, No
         declareCaliphate(target)
     }
     else
-      log("\nThere are no available cells. The event has no effect.", Color.Event)
+      log(tr"\nThere are no available cells. The event has no effect.", Color.Event)
   }
 }

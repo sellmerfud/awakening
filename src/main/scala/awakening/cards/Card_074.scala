@@ -91,13 +91,13 @@ object Card_074 extends Card(74, "Schengen Visas", Jihadist, 2, NoRemove, NoLaps
         yield CellsItem(c.name, c.pieces.only(Cells))
     }
     else {
-      println(s"Select 2 cells to travel to Schengen countries: ")
+      println(tr"Select 2 cells to travel to Schengen countries: ")
       askCellsFromAnywhere(num, trackOK = false, countryNames(game.countries), sleeperFocus = false)
     }
     var i = 1
     for (CellsItem(from, cells) <- travellers) {
       for (a <- 1 to cells.activeCells) {
-        val to = askCountry(s"Select destination country for active cell in $from: ", Schengen)
+        val to = askCountry(tr"Select destination country for active cell in $from: ", Schengen)
         addEventTarget(to)
         if (from == to)
           hideActiveCells(to, 1)
@@ -107,7 +107,7 @@ object Card_074 extends Card(74, "Schengen Visas", Jihadist, 2, NoRemove, NoLaps
       }
 
       for (a <- 1 to cells.sleeperCells) {
-        val to = askCountry(s"Select destination country for sleeper cell in $from: ", Schengen.filterNot(_ == from))
+        val to = askCountry(tr"Select destination country for sleeper cell in $from: ", Schengen.filterNot(_ == from))
         addEventTarget(to)
         moveCellsBetweenCountries(from, to, 1, false, forTravel = true)
         i += 1
@@ -203,7 +203,7 @@ object Card_074 extends Card(74, "Schengen Visas", Jihadist, 2, NoRemove, NoLaps
       .count(travelCell)
 
     if (numTraveled == 0)
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
   }
   else {
     // Bot
@@ -241,6 +241,6 @@ object Card_074 extends Card(74, "Schengen Visas", Jihadist, 2, NoRemove, NoLaps
     }
 
     if (nextTravel(0, Set.empty) == 0)
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
   }
 }

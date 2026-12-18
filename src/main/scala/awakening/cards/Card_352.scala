@@ -109,7 +109,7 @@ object Card_352 extends Card(352, "al-Baghdadi", Unassociated, 3, USRemove, NoLa
       playExtraCellsEvent(AlBaghdadi)
       if (game.cellsAvailable > 0 && placeCellsCandidates.nonEmpty) {
         val target = if (isHuman(role))
-          askCountry("Place cells in which country: ", placeCellsCandidates)
+          askCountry(tr"Place cells in which country: ", placeCellsCandidates)
         else if (game.cellsAvailable >= 3 &&  JihadistBot.possibleToDeclareCaliphate(placeCellsCandidates))
           JihadistBot.cellPlacementPriority(true)(placeCellsCandidates).get
         else if (game.botEnhancements && placeCellsCandidates.exists(name => Some(name) == JihadistBot.majorJihadPriorityCountry))

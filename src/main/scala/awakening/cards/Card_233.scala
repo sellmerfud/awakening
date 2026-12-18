@@ -108,7 +108,7 @@ object Card_233 extends Card(233, "UN Ceasefire", Unassociated, 2, NoRemove, NoL
   def executeEvent(role: Role): Unit = {
     // See Event Instructions table
     val name = role match {
-      case _ if isHuman(role) => askCountry("\nSelect a Civil War country: ", getCandidates)
+      case _ if isHuman(role) => askCountry(tr"\nSelect a Civil War country: ", getCandidates)
       case US => USBot.unCeasefireTarget(getUSBotCandidates).get
       case Jihadist => JihadistBot.unCeasefireTarget(getJihadistBotCandidates).get
     }
@@ -123,9 +123,9 @@ object Card_233 extends Card(233, "UN Ceasefire", Unassociated, 2, NoRemove, NoL
     // Note: any milita will have been removed when the Civil War ended above
     if (lapsingEventInPlay(ArabWinter)) {
       if (m.pieces.militia > 0)
-        log("\nMilitia are not replaced by awakening markers. [Arab Winter]", Color.Event)
+        log(tr"\nMilitia are not replaced by awakening markers. [Arab Winter]", Color.Event)
       if (m.totalCells > 0)
-        log("\nCells are not replaced with reaction markers. [Arab Winter]", Color.Event)
+        log(tr"\nCells are not replaced with reaction markers. [Arab Winter]", Color.Event)
     }
     else {
       addAwakeningMarker(name, m.pieces.militia)

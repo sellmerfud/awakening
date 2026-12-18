@@ -201,25 +201,25 @@ object JihadistBot extends BotHelpers {
     if (PriorityCountries.autoRecruitPrioritySet == false) {
       val priorities = List(
         new HighestScoreNode(
-          "Poor Regime change w/ highest printed resource*",
+          tr"Poor Regime change w/ highest printed resource*",
           muslimTest(m => m.isPoor && m.inRegimeChange),
           muslimScore(enhBotResourceValue)),
         new CriteriaFilter("Poor Caliphate Capital",
           muslimTest(m => m.isPoor && game.isCaliphateCapital(m.name))),
         new HighestScoreNode(
-          "Poor Caliphate country w/ highest printed resource*",
+          tr"Poor Caliphate country w/ highest printed resource*",
           muslimTest(m => m.isPoor && game.isCaliphateMember(m.name)),
           muslimScore(enhBotResourceValue)),
         new CriteriaFilter("Poor country w/ Training Camps",
           muslimTest(m => m.isPoor && m.hasMarker(TrainingCamps))),
         new HighestScoreNode(
-          "Poor Civil War country w/ highest printed resource*",
+          tr"Poor Civil War country w/ highest printed resource*",
           muslimTest(m => m.isPoor && m.civilWar),
           muslimScore(enhBotResourceValue)),
         new CriteriaFilter("Islamist Rule Caliphate Capital",
           muslimTest(m => m.isIslamistRule && game.isCaliphateCapital(m.name))),
         new HighestScoreNode(
-          "Islamist Rule country w/ highest printed resource*",
+          tr"Islamist Rule country w/ highest printed resource*",
           muslimTest(m => m.isIslamistRule),
           muslimScore(enhBotResourceValue)),
         BestJihadDRMPriority(false),
@@ -429,7 +429,7 @@ object JihadistBot extends BotHelpers {
       // we treat Pakistan and Central Asia has having 3 resources for the
       // sake of determining priority.
       val HighestPrintedResourcePrioritySpecial = new HighestScorePriority(
-        "Highest printed resource*, Pakistan/Central Asia = 3",
+        tr"Highest printed resource*, Pakistan/Central Asia = 3",
         muslimScore(specialResVal)
       )
 
@@ -479,7 +479,7 @@ object JihadistBot extends BotHelpers {
   // Pick all candidates that are not the same as the target unless there
   // is only the target to choose from.
   class NotDestinationPriority(target: String) extends CountryFilter {
-    val desc = s"Not destination"
+    val desc = tr"Not destination"
     def filter(countries: List[Country]) = (countries partition (_.name == target)) match {
       case (Nil, Nil)  => logResult(Nil);  Nil
       case (same, Nil) => logResult(same); same
@@ -496,7 +496,7 @@ object JihadistBot extends BotHelpers {
 
   // 1. Best Jihad DRM
   case class BestJihadDRMPriority(major: Boolean) extends CountryFilter {
-    val desc = s"Best ${if (major) "Major" else "Minor"} Jihad DRM"
+    val desc = tr"Best ${if (major) "Major" else "Minor"} Jihad DRM"
     val lowest = new LowestScorePriority(desc,
                      muslimScore(m => jihadDRM(m, major), nonMuslimScore = 100)
     )
@@ -639,56 +639,56 @@ object JihadistBot extends BotHelpers {
   // Used by the Enh Bot.  Uses unmodified printed resource value
   // exception: Iran with Tehran-Beirut Land Corridor marker counts a Res=3
   val HighestPrintedResourcePriority = new HighestScorePriority(
-    "Highest printed resource*",
+    tr"Highest printed resource*",
     muslimScore(enhBotResourceValue)
   )
 
   // Used by the Enh Bot.
   // Poor or Unmarked Muslim with 2+
   val PoorOrUntested2PlusResources = new CriteriaFilter(
-    "Poor/Untested Muslim with 2+ resources*",
+    tr"Poor/Untested Muslim with 2+ resources*",
     muslimTest(m => (m.isPoor || m.isUntested) && enhBotResourceValue(m) >= 2)
   )
 
   val MostMilitiaPriority = new HighestScorePriority(
-    "Most Militia",
+    tr"Most Militia",
     muslimScore(m => m.pieces.militia)
   )
 
   val IsMajorJihadPriority = new CriteriaFilter(
-    "Is Major Jihad Priority",
+    tr"Is Major Jihad Priority",
     c => Some(c.name) == JihadistBot.majorJihadPriorityCountry
   )
 
   val AdjacentToMajorJihadPriority = new CriteriaFilter(
-    "Adjacent to Major Jihad Priority",
+    tr"Adjacent to Major Jihad Priority",
     c => JihadistBot.majorJihadPriorityCountry
       .map(mjp => areAdjacent(mjp, c.name))
       .getOrElse(false)
   )
 
   val AdjacentToMoveableCell = new CriteriaFilter(
-    "Adjacent to moveable cell",
+    tr"Adjacent to moveable cell",
     c => game.adjacentCountries(c.name).exists(adj => hasCellForTravel(adj, c.name))
   )
 
   val HighestCellsMinusTandM = new HighestScorePriority(
-    "Highest cells - TandM",
+    tr"Highest cells - TandM",
     muslimScore(m => m.totalCells - m.totalTroopsAndMilitia)
   )
 
   val LowestTandM = new LowestScorePriority(
-    "Lowest TandM",
+    tr"Lowest TandM",
     muslimScore(_.totalTroopsAndMilitia)
   )
 
   val NoTandMGreatestCellsPlusAdjacent = new HighestScoreNode(
-        "No TandM present, Most cells present + adjacent moveable cells",
+        tr"No TandM present, Most cells present + adjacent moveable cells",
         muslimTest(m => m.totalTroopsAndMilitia == 0),
         muslimScore(m => m.totalCells + numAdjacentTravelCells(m)))
 
   val MostMoveableAdjacentCells = new HighestScorePriority(
-        "Most moveable adjacent cells",
+        tr"Most moveable adjacent cells",
         c => numAdjacentTravelCells(c))
 
   val AdversaryPriority = new CriteriaFilter("Muslim Adversary", muslimTest(_.isAdversary))
@@ -718,57 +718,57 @@ object JihadistBot extends BotHelpers {
   // without a die roll
   val GoodMuslimWithAdjacentCellsFilter =
     new CriteriaFilter(
-      "Good Muslim w/ adjacent cells",
+      tr"Good Muslim w/ adjacent cells",
       muslimTest(m => m.isGood && m.hasAdjacent(c => hasCellForTravel(c, m.name)) && m.reactionDelta > 1))
   val AutoRecruitFilter = new CriteriaFilter(
-    "Auto recruit",
+    tr"Auto recruit",
     muslimTest(_.autoRecruit)
   )
 
   val NoTandMFilter = new CriteriaFilter(
-    "No TandM",
+    tr"No TandM",
     muslimTest(m => m.totalTroopsAndMilitia == 0)
   )
 
   val NoTroopsFilter = new CriteriaFilter(
-    "No Troops",
+    tr"No Troops",
     muslimTest(m => m.totalTroops == 0)
   )
 
   val AutoRecruitNoTandMFilter = new CriteriaFilter(
-    "Auto recruit with no TandM",
+    tr"Auto recruit with no TandM",
     muslimTest(m => m.autoRecruit && m.totalTroopsAndMilitia == 0)
   )
 
   val WorstReactionMinusAwakening = new LowestScorePriority(
-    "Worst reaction - awakening delta",
+    tr"Worst reaction - awakening delta",
     muslimScore(m => m.reaction - m.awakening)
   )
 
   // Used with botEnhancements
   val PoorTroopsCellsFilter =
     new CriteriaFilter(
-      "Poor with troops and cells",
+      tr"Poor with troops and cells",
       c => c.isPoor && c.pieces.usTroops > 0 && unusedCells(c) > 0)
 
   val PoorTroopsActiveCellsFilter = new CriteriaFilter(
-    "Poor with troops and active cells",
+    tr"Poor with troops and active cells",
     muslimTest(m => m.isPoor && m.pieces.usTroops > 0 && activeCells(m) > 0)
   )
   val PoorNeedCellsforMajorJihad = new CriteriaFilter(
-    "Poor, 1-4 more cells than TandM and JSP",
+    tr"Poor, 1-4 more cells than TandM and JSP",
     muslimTest(m => poorMuslimNeedsCellsForMajorJihad(m))
   )
   val PoorCellsOutnumberTroopsMilitiaByAtLeast3 = new CriteriaFilter(
-    "Poor Muslim country w/ (cells - TandM) > 2",
+    tr"Poor Muslim country w/ (cells - TandM) > 2",
     muslimTest(m => m.isPoor && (m.totalCells - m.totalTroopsAndMilitia) > 2)
   )
   val PoorAutoRecruit = new CriteriaFilter(
-    "Poor, Auto-recruit Muslim country",
+    tr"Poor, Auto-recruit Muslim country",
     muslimTest(m => m.isPoor && m.autoRecruit)
   )
   val PoorAutoRecruitNoTandM = new CriteriaFilter(
-    "Poor, Auto-recruit Muslim country without TandM",
+    tr"Poor, Auto-recruit Muslim country without TandM",
     muslimTest(m => m.isPoor && m.autoRecruit && m.totalTroopsAndMilitia == 0)
   )
 
@@ -786,7 +786,7 @@ object JihadistBot extends BotHelpers {
   // )
 
   val UnmarkedOrPoorLessThan3TamdM = new CriteriaFilter(
-    "Unmarked OR Poor Muslim with < 3 TandM",
+    tr"Unmarked OR Poor Muslim with < 3 TandM",
     muslimTest( m =>
       m.isUntested ||
       (m.isPoor && m.totalTroopsAndMilitia < 3)
@@ -794,44 +794,44 @@ object JihadistBot extends BotHelpers {
   )
 
   val PoorLessThan3TamdM = new CriteriaFilter(
-    "Poor Muslim with < 3 TandM",
+    tr"Poor Muslim with < 3 TandM",
     muslimTest( m => m.isPoor && m.totalTroopsAndMilitia < 3)
   )
 
   val AutoRecruitPriorityCountry = new CriteriaFilter(
-    "Auto-recruit priority country",
+    tr"Auto-recruit priority country",
     // We must make sure the ARP has been set to avoid infinitely looping!
     c => PriorityCountries.autoRecruitPrioritySet && Some(c.name) == autoRecruitPriorityCountry
   )
 
   val EnhRecruitPoorCadreNoTandMMajorJihadPossible = new CriteriaFilter(
-    "Poor Muslim, w/ cadre and no TandM and (reaction - awakening > 2) and JSP",
+    tr"Poor Muslim, w/ cadre and no TandM and (reaction - awakening > 2) and JSP",
     muslimTest(m =>
       (poorMuslimWhereMajorJihadPossible(m) && poorMuslimWithCadreAnNoTroopsOrMilitia(m))
     )
   )
 
   val EnhTravelPoorNeedCellsforMajorJihad = new CriteriaFilter(
-    "Poor, 1-4 more cells than TandM and (reaction - awakening > 2) and JSP",
+    tr"Poor, 1-4 more cells than TandM and (reaction - awakening > 2) and JSP",
     muslimTest(m =>
       poorMuslimNeedsCellsForMajorJihad(m)
     )
   )
 
   val MostReactionMarkersPriority = new HighestScoreNode(
-    "Most reaction markers present",
+    tr"Most reaction markers present",
     _.isMuslim,
     muslimScore(m => m.reaction)
   )
 
   val HighestAwakeningMinusReactionPriority = new HighestScoreNode(
-    "Highest awakening - reaction",
+    tr"Highest awakening - reaction",
     _.isMuslim,
     muslimScore(m => m.awakening - m.reaction)
   )
 
   val HighestReactionMinusAwakeningPriority = new HighestScoreNode(
-    "Highest reaction - awakening",
+    tr"Highest reaction - awakening",
     _.isMuslim,
     muslimScore(m => m.reaction - m.awakening)
   )
@@ -840,32 +840,32 @@ object JihadistBot extends BotHelpers {
   // Best DRM but Islamist Rule last.
   // I'm assuming that if there are any Civil War or Regime change countries (even with negative DRMs)
   // then they would be selected over Islamist Rule countries.
-  val AutoRecruitBestJihadDRM = new LowestScoreNode("Auto recruit w/ best Jihad DRM",
+  val AutoRecruitBestJihadDRM = new LowestScoreNode(tr"Auto recruit w/ best Jihad DRM",
                   muslimTest(_.autoRecruit),
                   muslimScore(m => if (m.isIslamistRule) 50 else jihadDRM(m, false), nonMuslimScore = 100))
-  val FairMuslimBestJihadDRM = new LowestScoreNode("Fair Muslim w/ best Jihad DRM",
+  val FairMuslimBestJihadDRM = new LowestScoreNode(tr"Fair Muslim w/ best Jihad DRM",
                   muslimTest(_.isFair),
                   muslimScore(m => jihadDRM(m, false), nonMuslimScore = 100))
   // To try to make the Bot AI smarter, we don't prioritise Fair Muslim countries
   // where Jihad is possible unless there is a cell in an adjacent country so that
   // the travel will succeed  without a die roll
   val EnhTravelFairMuslimBestJihadDRMWithAdjacentCells = new LowestScoreNode(
-    "Fair Muslim and (reaction - awakening > 1) w/ best Jihad DRM w/ Adjacent cells",
+    tr"Fair Muslim and (reaction - awakening > 1) w/ best Jihad DRM w/ Adjacent cells",
     muslimTest(m => m.isFair && m.hasAdjacent(c => hasCellForTravel(c, m.name)) && m.reactionDelta > 1),
     muslimScore(m => jihadDRM(m, false), nonMuslimScore = 100))
   val EnhRecruitFairMuslimBestJihadDRMWithAdjacentCells = new LowestScoreNode(
-    "Fair Muslim and (reaction - awakening > 1) w/ best Jihad DRM",
+    tr"Fair Muslim and (reaction - awakening > 1) w/ best Jihad DRM",
     muslimTest(m => m.isFair && m.reactionDelta > 1),
     muslimScore(m => jihadDRM(m, false), nonMuslimScore = 100))
   val PoorMuslimWhereMajorJSPBestJihadDRM = new LowestScoreNode(
-    "Poor Muslim w/ best Jihad DRM",
+    tr"Poor Muslim w/ best Jihad DRM",
     muslimTest(m => m.isPoor && majorJihadSuccessPossible(m)),
     muslimScore(m => jihadDRM(m, true), nonMuslimScore = 100))
   val PoorMuslimBestJihadDRM = new LowestScoreNode(
-    "Poor Muslim w/ best Jihad DRM",
+    tr"Poor Muslim w/ best Jihad DRM",
     muslimTest(_.isPoor),
     muslimScore(m => jihadDRM(m, true), nonMuslimScore = 100))
-  val FewestCellsFilter = new LowestScoreNode("Fewest cells", _ => true, _.totalCells)
+  val FewestCellsFilter = new LowestScoreNode(tr"Fewest cells", _ => true, _.totalCells)
 
   def minorJihadPriorities(): List[CountryFilter] = {
     if (game.botEnhancements)
@@ -1267,9 +1267,9 @@ object JihadistBot extends BotHelpers {
     type FromTest = (Country => Boolean, String)
     type TravelFromCriteria = (FromTest, List[CountryFilter])
 
-    val adjacentAutoRecruit = ((c: Country) => c.autoRecruit && areAdjacent(c.name, toCountry), "Adjacent Auto-Recruit")
-    val adjacentMuslim      = ((c: Country) => c.isMuslim && areAdjacent(c.name, toCountry), "Adjacent Muslim")
-    val adjacentNonMuslim   = ((c: Country) => c.isNonMuslim && areAdjacent(c.name, toCountry), "Adjacent Non-Muslim")
+    val adjacentAutoRecruit = ((c: Country) => c.autoRecruit && areAdjacent(c.name, toCountry), tr"Adjacent Auto-Recruit")
+    val adjacentMuslim      = ((c: Country) => c.isMuslim && areAdjacent(c.name, toCountry), tr"Adjacent Muslim")
+    val adjacentNonMuslim   = ((c: Country) => c.isNonMuslim && areAdjacent(c.name, toCountry), tr"Adjacent Non-Muslim")
     val autoRecruit         = ((c: Country) => c.autoRecruit, "Auto-Recruit")
     val muslim              = ((c: Country) => c.isMuslim, "Muslim")
     val nonMuslim           = ((c: Country) => c.isNonMuslim, "Non-Muslim")
@@ -1421,7 +1421,7 @@ object JihadistBot extends BotHelpers {
   object StandardEvoTable {
     // This is the starting point of the Operations Flowchart
     object MajorJihadDecision extends OperationDecision {
-      def desc = "Major Jihad Success possible at Poor?"
+      def desc = tr"Major Jihad Success possible at Poor?"
       def yesPath = MajorJihadOp(None)
       def noPath  = FundingTightDecision
       def condition(ops: Int) = game.majorJihadTargets(ops)
@@ -1434,28 +1434,28 @@ object JihadistBot extends BotHelpers {
     }
 
     object FundingTightDecision extends OperationDecision {
-      def desc = "Funding Tight?"
+      def desc = tr"Funding Tight?"
       def yesPath = CellAvailableOrPlotDecision
       def noPath  = CellInGoodFairWhereJSP
       def condition(ops: Int) = game.fundingLevel == Tight
     }
 
     object CellAvailableOrPlotDecision extends OperationDecision {
-      def desc = "Cells Available and Recruit possible? (1)"
+      def desc = tr"Cells Available and Recruit possible? (1)"
       def yesPath = RecruitOp(None)
       def noPath  = PlotOpFunding
       def condition(ops: Int) = botRecruitPossible(muslimWithCadreOnly = false)
     }
 
     object CellAvailableOrTravelDecision extends OperationDecision {
-      def desc = "Cells Available and Recruit possible? (2)"
+      def desc = tr"Cells Available and Recruit possible? (2)"
       def yesPath = RecruitOp(None)
       def noPath  = TravelOp(source = None, target = None, maxAttempts = None, adjacentOnly = false)
       def condition(ops: Int) = botRecruitPossible(muslimWithCadreOnly = false)
     }
 
     object CellInGoodFairWhereJSP extends OperationDecision {
-      def desc = "Cells in Good or Fair Muslim where Jihad Success Possible?"
+      def desc = tr"Cells in Good or Fair Muslim where Jihad Success Possible?"
       def yesPath = MinorJihadOp
       def noPath  = PoorNeedCellsforMajorJihadDecision
       def condition(ops: Int) = {
@@ -1474,7 +1474,7 @@ object JihadistBot extends BotHelpers {
     // Finds the highest priority travel destination among them and checks
     // to see if there is a cell in an adjacent country.
     object PoorNeedCellsforMajorJihadDecision extends OperationDecision {
-      def desc = "Poor Muslim w/ 1-4 more cells than TandM & Jihad Success Possible?"
+      def desc = tr"Poor Muslim w/ 1-4 more cells than TandM & Jihad Success Possible?"
       def yesPath = TravelOp(source = None, target = None, maxAttempts = None, adjacentOnly = false)
       def noPath  = FundingModerateDecision
       def condition(ops: Int) = {
@@ -1485,14 +1485,14 @@ object JihadistBot extends BotHelpers {
     }
 
     object FundingModerateDecision extends OperationDecision {
-      def desc = "Funding Moderate?"
+      def desc = tr"Funding Moderate?"
       def yesPath = PrestigeOver1AndActiveCellWithTroopsDecision
       def noPath  = CellAvailableOrTravelDecision
       def condition(ops: Int) = game.fundingLevel == Moderate
     }
 
     object PrestigeOver1AndActiveCellWithTroopsDecision extends OperationDecision {
-      def desc = "Prestige > 1 and Active cell with Troops?"
+      def desc = tr"Prestige > 1 and Active cell with Troops?"
       def yesPath = PlotOpPrestige
       def noPath  = CellAvailableOrCellInNonMuslimDecision
       def condition(ops: Int) =
@@ -1501,14 +1501,14 @@ object JihadistBot extends BotHelpers {
     }
 
     object CellAvailableOrCellInNonMuslimDecision extends OperationDecision {
-      def desc = "Cells Available and Recruit possible? (3)"
+      def desc = tr"Cells Available and Recruit possible? (3)"
       def yesPath = RecruitOp(None)
       def noPath  = CellInNonMuslim
       def condition(ops: Int) = botRecruitPossible(muslimWithCadreOnly = false)
     }
 
     object CellInNonMuslim extends OperationDecision {
-      def desc = "Cell in Non-Muslim?"
+      def desc = tr"Cell in Non-Muslim?"
       def yesPath = PlotOpFunding
       def noPath  = TravelOp(source = None, target = None, maxAttempts = None, adjacentOnly = false)
       def condition(ops: Int) = game.hasNonMuslim(n => totalUnused(n, includeSadr = true) > 0)
@@ -1538,14 +1538,14 @@ object JihadistBot extends BotHelpers {
     // It will use the Random Muslim Table to determine the destinations and
     // will place one cell in each.
     object NoCellsOnMapDecision extends OperationDecision {
-      def desc = "No cells on the map?"
+      def desc = tr"No cells on the map?"
       def yesPath = PlaceRandomCells
       def noPath  = MajorJihadInPoorDecision
       def condition(ops: Int) = game.totalCellsOnMap == 0
     }
 
     object MajorJihadInPoorDecision extends OperationDecision {
-      def desc = "Major Jihad Success possible at Poor (regardless of Ops)?"
+      def desc = tr"Major Jihad Success possible at Poor (regardless of Ops)?"
       def yesPath = MajorJihadInPoorDesireableDecision
       def noPath  = TravelToAvoidEasyPrestigeGain
       def condition(ops: Int) = majorJihadPoorMuslimTargets(3).nonEmpty // regardless of Ops available
@@ -1556,7 +1556,7 @@ object JihadistBot extends BotHelpers {
       // we pass along the target that we used to determine that the
       // condition was met.
       var designatedTarget: Option[String] = None
-      def desc = "Major Jihad Success possible at Poor (besieged regime or sufficient Ops)?"
+      def desc = tr"Major Jihad Success possible at Poor (besieged regime or sufficient Ops)?"
       def yesPath = MajorJihadOp(designatedTarget)
       def noPath  = AddToReservesOp
       // Note: ops already accounts for any availabe reserves
@@ -1569,9 +1569,9 @@ object JihadistBot extends BotHelpers {
     object TravelToAvoidEasyPrestigeGain extends OperationDecision {
       import awakening.scenarios.{ FallOfISIL, TrumpTakesCommand, IslamicStateOfIraq }
       val targetScenarios = Set(FallOfISIL.name, TrumpTakesCommand.name, IslamicStateOfIraq.name)
-      def desc = "Travel single cell from Afghanistan to avoid easy Prestige Gain?"
+      def desc = tr"Travel single cell from Afghanistan to avoid easy Prestige Gain?"
       def yesPath = {
-        val die = getDieRoll(s"Enter travel destination die roll (1-2: Central Asia, 3-4: Iran, 5-6: Pakistan): ")
+        val die = getDieRoll(tr"Enter travel destination die roll (1-2: Central Asia, 3-4: Iran, 5-6: Pakistan): ")
         botLog(s"Travel destination die roll: $die")
         val dest = if (die < 3)
           CentralAsia
@@ -1595,7 +1595,7 @@ object JihadistBot extends BotHelpers {
     // Special case for Mission Acccomplished scenario when
     // Abu Sayyaf is in effect.
     object MissionAccomplishedAbuSayyaf extends OperationDecision {
-      def desc = "Abu Sayyaf, 1 cell, 2+ troops in Philippines?"
+      def desc = tr"Abu Sayyaf, 1 cell, 2+ troops in Philippines?"
       def yesPath = {
         val indonesia = game.getMuslim(IndonesiaMalaysia)
         val target = if (countryEventNotInPlay(UnitedStates, PatriotAct) && lapsingEventNotInPlay(Biometrics)) {
@@ -1621,7 +1621,7 @@ object JihadistBot extends BotHelpers {
     }
 
     object CellInGoodFairWhereJSP extends OperationDecision {
-      def desc = "Cells in Good or Fair* Muslim where Jihad Success Possible?"
+      def desc = tr"Cells in Good or Fair* Muslim where Jihad Success Possible?"
       def yesPath = MinorJihadOp
       def noPath  = LabScenarioAndIRResEqualsOne
       def condition(ops: Int) = {
@@ -1638,7 +1638,7 @@ object JihadistBot extends BotHelpers {
     // We have some special EvO nodes that are used only with the Let's Roll and
     // You Can Call Me Al scenarios:
     object LabScenarioAndIRResEqualsOne extends OperationDecision {
-      def desc = "Let's Roll/You can call me Al and IR resources = 1?"
+      def desc = tr"Let's Roll/You can call me Al and IR resources = 1?"
       def yesPath = CanAdjacentTravelToUnmarkedCentralAsia
       def noPath  = TravelToUnmarkedNonMuslim
       def condition(ops: Int) = {
@@ -1649,9 +1649,9 @@ object JihadistBot extends BotHelpers {
     }
 
     object CanAdjacentTravelToUnmarkedCentralAsia extends OperationDecision {
-      def desc = "Central Asia unmarked and moveable adjacent cells?"
+      def desc = tr"Central Asia unmarked and moveable adjacent cells?"
       def yesPath = {
-        val die = getDieRoll(s"Enter die roll (1-2: consider Pakistan, 3-4: Travel 1 cell to C. Asia, 5-6: GWOT travel): ")
+        val die = getDieRoll(tr"Enter die roll (1-2: consider Pakistan, 3-4: Travel 1 cell to C. Asia, 5-6: GWOT travel): ")
         botLog(s"Central Asia die roll: $die")
         if (die < 3)
           CanAdjacentTravelToFairPakistan
@@ -1661,7 +1661,7 @@ object JihadistBot extends BotHelpers {
           TravelToUnmarkedNonMuslim
       }
       def noPath  = {
-        val die = getDieRoll(s"Enter die roll (1-3 = GWOT travel): ")
+        val die = getDieRoll(tr"Enter die roll (1-3 = GWOT travel): ")
         botLog(s"Pakistan die roll: $die")
         if (die < 4)
           TravelToUnmarkedNonMuslim
@@ -1675,7 +1675,7 @@ object JihadistBot extends BotHelpers {
     }
 
     object CanAdjacentTravelToFairPakistan extends OperationDecision {
-      def desc = "Pakistan Fair, no troops/FATA/Bhutto and moveable adjacent cells?"
+      def desc = tr"Pakistan Fair, no troops/FATA/Bhutto and moveable adjacent cells?"
       def yesPath = TravelOp(source = None, target = Some(Pakistan), maxAttempts = None, adjacentOnly = true)
       def noPath  = TravelToUnmarkedNonMuslim
       def condition(ops: Int) = {
@@ -1692,7 +1692,7 @@ object JihadistBot extends BotHelpers {
     object TravelToUnmarkedNonMuslim extends OperationDecision {
       var designatedTarget: Option[String] = None
       var adjacentOnly: Boolean = false
-      def desc = "US Hard, prestige>low, GWOT penalty is 0, Hard - Soft countries <2, and can travel to Umarked Non-Muslim?"
+      def desc = tr"US Hard, prestige>low, GWOT penalty is 0, Hard - Soft countries <2, and can travel to Umarked Non-Muslim?"
       def yesPath = TravelOp(source = None, target = designatedTarget, maxAttempts = Some(1), adjacentOnly = adjacentOnly)
       def noPath  = HaveAutoRecruitPriorityDecision
       def condition(ops: Int) = {
@@ -1729,7 +1729,7 @@ object JihadistBot extends BotHelpers {
     }
 
     object HaveAutoRecruitPriorityDecision extends OperationDecision {
-      def desc = "Have Auto-Recruit Priority country with < 3 cells?"
+      def desc = tr"Have Auto-Recruit Priority country with < 3 cells?"
       def yesPath = RecruitInAutoRecruitPriorityDecision
       def noPath  = FundingBelow7Decision
       def condition(ops: Int) =
@@ -1738,7 +1738,7 @@ object JihadistBot extends BotHelpers {
     }
 
     object RecruitInAutoRecruitPriorityDecision extends OperationDecision {
-      def desc = s"Can recruit in Auto-Recruit priority (${autoRecruitPriorityCountry.getOrElse("ERROR")})?"
+      def desc = tr"Can recruit in Auto-Recruit priority (${autoRecruitPriorityCountry.getOrElse("ERROR")})?"
       def yesPath = RecruitOp(autoRecruitPriorityCountry)
       def noPath  = AdjacentTravelToAutoRecruitPriorityDecision
       def condition(ops: Int) = autoRecruitPriorityCountry match {
@@ -1750,7 +1750,7 @@ object JihadistBot extends BotHelpers {
     }
 
     object AdjacentTravelToAutoRecruitPriorityDecision extends OperationDecision {
-      def desc = s"Can travel to Auto-Recruit priority (${autoRecruitPriorityCountry.getOrElse("ERROR")} from ajacent?)"
+      def desc = tr"Can travel to Auto-Recruit priority (${autoRecruitPriorityCountry.getOrElse("ERROR")} from ajacent?)"
       def yesPath = TravelOp(source = None, target = autoRecruitPriorityCountry, maxAttempts = None, adjacentOnly = true)
       def noPath  = FundingBelow7Decision
       def condition(ops: Int) = autoRecruitPriorityCountry.exists(canAdjacentTravelTo)
@@ -1758,28 +1758,28 @@ object JihadistBot extends BotHelpers {
 
 
     object RecruitOrEnhancedTravelDecision extends OperationDecision {
-      def desc = "Cells Available and Recruit possible? (or Travel Poor/Unmarked)"
+      def desc = tr"Cells Available and Recruit possible? (or Travel Poor/Unmarked)"
       def yesPath = RecruitOp(None)
       def noPath  = EnhancedTravelDecision
       def condition(ops: Int) = botRecruitPossible(muslimWithCadreOnly = false)
     }
 
     object EnhancedTravelDecision extends OperationDecision {
-      def desc = "Can travel to Poor/Unmarked where Major JSP and no TandM?"
+      def desc = tr"Can travel to Poor/Unmarked where Major JSP and no TandM?"
       def yesPath = EnhancedTravelOp
       def noPath  = Radicalization
       def condition(ops: Int) = enhancedTravelCandidates.nonEmpty
     }
 
     object FundingBelow7Decision extends OperationDecision {
-      def desc = "Funding < 7?"
+      def desc = tr"Funding < 7?"
       def yesPath = PlotOpFunding
       def noPath  = Funding7AndNoCardsInHandDecision
       def condition(ops: Int) = game.funding < 7
     }
 
     object PrestigeAboveLowAndActiveCellWithTroopsDecision extends OperationDecision {
-      def desc = "Prestige > 3 and cell(s) with Troops in Poor country?"
+      def desc = tr"Prestige > 3 and cell(s) with Troops in Poor country?"
       def yesPath = PlotOpPrestige
       def noPath  = MJP_IsAutoRecruitDecsion
       def condition(ops: Int) =
@@ -1788,14 +1788,14 @@ object JihadistBot extends BotHelpers {
     }
 
     object CellsAvailableOrPlotDecision extends OperationDecision {
-      def desc = "Cells Available and Recruit possible? (or Plot)"
+      def desc = tr"Cells Available and Recruit possible? (or Plot)"
       def yesPath = RecruitOp(None)
       def noPath  = PlotOpFunding
       def condition(ops: Int) = botRecruitPossible(muslimWithCadreOnly = false)
     }
 
     object Funding7AndNoCardsInHandDecision extends OperationDecision {
-      def desc = "Funding = 7 and no more Jihadist cards in hand?"
+      def desc = tr"Funding = 7 and no more Jihadist cards in hand?"
       def yesPath = PlotOpFunding
       def noPath  = PrestigeAboveLowAndActiveCellWithTroopsDecision
       def condition(ops: Int) =
@@ -1816,7 +1816,7 @@ object JihadistBot extends BotHelpers {
     //   the auto-recruit priority country and if that is not possible
     //   as a last resort we will do Radicalization.
     object MJP_IsAutoRecruitDecsion extends OperationDecision {
-      def desc = s"Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")}) is auto-recruit?"
+      def desc = tr"Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")}) is auto-recruit?"
       def yesPath = MJP_Recruit_AdjacentTravel_Decision
       def noPath  = MJP_AdjacentTravel_Recruit_Decision
       def condition(ops: Int) = majorJihadPriorityCountry.map(game.getCountry).exists(m => !m.truce && m.autoRecruit)
@@ -1824,7 +1824,7 @@ object JihadistBot extends BotHelpers {
 
     // MJP Auto-recruit #1
     object MJP_Recruit_AdjacentTravel_Decision extends OperationDecision {
-      def desc = s"Can recruit in Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")})?"
+      def desc = tr"Can recruit in Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")})?"
       def yesPath = RecruitOp(majorJihadPriorityCountry)
       def noPath  = MJP_AdjacentTravel_OtherTravel_Decision
       def condition(ops: Int) = majorJihadPriorityCountry match {
@@ -1837,7 +1837,7 @@ object JihadistBot extends BotHelpers {
 
     // MJP Auto-recruit #2
     object MJP_AdjacentTravel_OtherTravel_Decision extends OperationDecision {
-      def desc = s"Adjacent travel to Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")}) possible?"
+      def desc = tr"Adjacent travel to Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")}) possible?"
       def yesPath = TravelOp(source = None, target = majorJihadPriorityCountry, maxAttempts = None, adjacentOnly = true)
       def noPath  = MJP_OtherTravel_AutoRecruitPriority_Decision
       def condition(ops: Int) = majorJihadPriorityCountry.exists(canAdjacentTravelTo)
@@ -1845,7 +1845,7 @@ object JihadistBot extends BotHelpers {
 
     // MJP Not Auto-recruit #1
     object MJP_AdjacentTravel_Recruit_Decision extends OperationDecision {
-      def desc = s"Adjacent travel to Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")}) possible?"
+      def desc = tr"Adjacent travel to Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")}) possible?"
       def yesPath = TravelOp(source = None, target = majorJihadPriorityCountry, maxAttempts = None, adjacentOnly = true)
       def noPath  = MJP_Recruit_OtherTravel_Decision
       def condition(ops: Int) = majorJihadPriorityCountry.exists(canAdjacentTravelTo)
@@ -1853,7 +1853,7 @@ object JihadistBot extends BotHelpers {
 
     // MJP Not Auto-recruit #2
     object MJP_Recruit_OtherTravel_Decision extends OperationDecision {
-      def desc = s"Can recruit in Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")})?"
+      def desc = tr"Can recruit in Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")})?"
       def yesPath = RecruitOp(majorJihadPriorityCountry)
       def noPath  = MJP_OtherTravel_AutoRecruitPriority_Decision
       def condition(ops: Int) = majorJihadPriorityCountry match {
@@ -1866,7 +1866,7 @@ object JihadistBot extends BotHelpers {
 
     // MJP (Auto-recruit AND Not Auto-recruit ) #3
     object MJP_OtherTravel_AutoRecruitPriority_Decision extends OperationDecision {
-      def desc = s"Any travel to Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")}) possible?"
+      def desc = tr"Any travel to Major Jihad priority (${majorJihadPriorityCountry.getOrElse("None")}) possible?"
       def yesPath = TravelOp(source = None, target = majorJihadPriorityCountry, maxAttempts = None, adjacentOnly = false)
       def noPath  = RecruitInAutoRecruitPriority_Decision
       def condition(ops: Int) = majorJihadPriorityCountry.exists(name => canTravelTo(name, autoTravel = false))
@@ -1874,7 +1874,7 @@ object JihadistBot extends BotHelpers {
 
     // MJP (Auto-recruit AND Not Auto-recruit ) #4
     object RecruitInAutoRecruitPriority_Decision extends OperationDecision {
-      def desc = s"Recruit in Auto-Recruit priority (${autoRecruitPriorityCountry.getOrElse("None")}) possible?"
+      def desc = tr"Recruit in Auto-Recruit priority (${autoRecruitPriorityCountry.getOrElse("None")}) possible?"
       def yesPath = RecruitOp(autoRecruitPriorityCountry)
       def noPath  = Radicalization
       def condition(ops: Int) = autoRecruitPriorityCountry match {
@@ -2018,15 +2018,15 @@ object JihadistBot extends BotHelpers {
   def caliphatePriorityTarget(names: List[String]): Option[String] = {
     val priorities = List(
       new HighestScoreNode(
-        "IR w/ highest printed resource*",
+        tr"IR w/ highest printed resource*",
         _.isIslamistRule,
         muslimScore(enhBotResourceValue)),
       new HighestScoreNode(
-        "Poor Civil War w/ highest resource value",
+        tr"Poor Civil War w/ highest resource value",
         muslimTest(m => m.isPoor && m.civilWar),
         muslimScore(enhBotResourceValue)),
       new HighestScoreNode(
-        "Poor Regime Change w/ highest printed resource*",
+        tr"Poor Regime Change w/ highest printed resource*",
         muslimTest(m => m.isPoor && m.inRegimeChange),
         muslimScore(enhBotResourceValue)),
     ) ::: recruitAndTravelToPriorities
@@ -2097,7 +2097,7 @@ object JihadistBot extends BotHelpers {
       game.countries.filter(c=> c.hasCadre && isCadreRemovalCandidate(c)) match {
         case Nil =>
         case candidates =>
-          log(s"\n$Jihadist voluntary cadre removal", Color.Info)
+          log(tr"\n$Jihadist voluntary cadre removal", Color.Info)
           log(separator(), Color.Info)
           val total = candidates.map(_.cadres).sum
           for (country <- candidates)
@@ -2119,7 +2119,7 @@ object JihadistBot extends BotHelpers {
           // countries current resource value.
           val resValue = game.getMuslim(name).resourceValue
           if (game.funding >= resValue) {
-            log(s"\nThe $Jihadist chooses to end the TRUCE in $name.")
+            log(tr"\nThe $Jihadist chooses to end the TRUCE in $name.")
             decreaseFunding(resValue)
             removeTruceMarker(name)
             pause()
@@ -2133,9 +2133,9 @@ object JihadistBot extends BotHelpers {
   def expendBotReserves(ops: Int): Unit = {
     if (ops > 0) {
       assert(game.reserves.jihadist >= ops,
-         s"expendBotReserves($ops): Only ${opsString(game.reserves.jihadist)} in reserve")
+         tr"expendBotReserves($ops): Only ${opsString(game.reserves.jihadist)} in reserve")
      game = game.copy(reserves = game.reserves.copy(jihadist = game.reserves.jihadist - ops))
-     log(s"\n$Jihadist expends ${opsString(ops)} from reserves.  Reserves now ${opsString(game.reserves.jihadist)}")
+     log(tr"\n$Jihadist expends ${opsString(ops)} from reserves.  Reserves now ${opsString(game.reserves.jihadist)}")
     }
   }
 
@@ -2180,7 +2180,7 @@ object JihadistBot extends BotHelpers {
     sourceName
       .map { source =>
         val attempt = TravelAttempt(source, destination, game.getCountry(source).pieces.activeCells > 0)
-        log(s"\n$Jihadist performs a Travel operation (from adjacent countries)")
+        log(tr"\n$Jihadist performs a Travel operation (from adjacent countries)")
         log(separator())
         val (_, success)::Nil = performTravels(attempt::Nil)
         if (success)
@@ -2425,11 +2425,11 @@ object JihadistBot extends BotHelpers {
           // no effect.  If difficulty is medium and we will subtract from reserves,
           // then alwasy evaluate the event after conduction operations.
           if (card.eventConditionsMet(US) || (enhBotEasier() && game.reserves.jihadist > 0)) {
-            log(s"\nThe $Jihadist Bot will evaluate the $US associated event after performing operations.", Color.Info)
+            log(tr"\nThe $Jihadist Bot will evaluate the $US associated event after performing operations.", Color.Info)
             EventTriggerAfter
           }
           else {
-            log(s"\nThe $Jihadist Bot will evaluate the $US associated event before performing operations.", Color.Info)
+            log(tr"\nThe $Jihadist Bot will evaluate the $US associated event before performing operations.", Color.Info)
             EventTriggerBefore
           }
         }
@@ -2445,7 +2445,7 @@ object JihadistBot extends BotHelpers {
         if (eventTriggerOption == EventTriggerBefore) {
           if (performCardEvent(card, US, triggered = true)) {
             pause()
-            log(s"\nOps on the \"${card.cardName}\" card are added to $Jihadist reserves.", Color.Info)
+            log(tr"\nOps on the \"${card.cardName}\" card are added to $Jihadist reserves.", Color.Info)
             addToReserves(Jihadist, card.printedOps)
             pause()
           }
@@ -2483,18 +2483,18 @@ object JihadistBot extends BotHelpers {
           if (enhBotEasier() && game.reserves.jihadist > 0) {
             // Its possible that the event conditions are no longer satisfied
             if (card.eventConditionsMet(US)) {
-              log(s"\n$Jihadist reserves are not empty so the \"${card.cardName}\" event does not trigger.", Color.Info)
-              log(s"Ops on the \"${card.cardName}\" card are removed from $Jihadist reserves.", Color.Info)
+              log(tr"\n$Jihadist reserves are not empty so the \"${card.cardName}\" event does not trigger.", Color.Info)
+              log(tr"Ops on the \"${card.cardName}\" card are removed from $Jihadist reserves.", Color.Info)
               subtractFromReserves(Jihadist, card.printedOps)
             }
             else
-              log("\n%s event \"%s\" does not trigger. The event conditions are not satisfied. ".format(card.association, card.cardName))
+              log(tr"\n%s event \"%s\" does not trigger. The event conditions are not satisfied. ".format(card.association, card.cardName))
           }
           else if (card.eventConditionsMet(US) && card.eventWouldResultInVictoryFor(US))
-            log(s"\nThe \"${card.cardName}\" event will not trigger because it could result in an immediate $US victory.", Color.Info)
+            log(tr"\nThe \"${card.cardName}\" event will not trigger because it could result in an immediate $US victory.", Color.Info)
           else if (performCardEvent(card, US, triggered = true)) {
             pause()
-            log(s"\nOps on the \"${card.cardName}\" card are added to $Jihadist reserves.", Color.Info)
+            log(tr"\nOps on the \"${card.cardName}\" card are added to $Jihadist reserves.", Color.Info)
             addToReserves(Jihadist, card.printedOps)
           }
         }
@@ -2522,8 +2522,8 @@ object JihadistBot extends BotHelpers {
         // for an event that places a cell.
         if (!(game.hasCountry(c => c.totalCells > 0 || c.hasCadre))) {
           val opsAdded = card.ops min (2 - game.reserves.jihadist)
-          log("There are no cells or cadres on the map.")
-          log(s"The $Jihadist Bot cannot execute an operation until an event places a cell.")
+          log(tr"There are no cells or cadres on the map.")
+          log(tr"The $Jihadist Bot cannot execute an operation until an event places a cell.")
           addToReserves(Jihadist, card.ops)
         }
         else
@@ -2534,7 +2534,7 @@ object JihadistBot extends BotHelpers {
 
   def addToReservesOperation(card: Card): Int = {
     log()
-    log(s"$Jihadist adds Ops to reserves")
+    log(tr"$Jihadist adds Ops to reserves")
     val opsAdded = card.ops min (2 - game.reserves.jihadist)
     addToReserves(Jihadist, opsAdded)
     opsAdded
@@ -2545,7 +2545,7 @@ object JihadistBot extends BotHelpers {
     // If 1 Op or 2 Ops and US has at least two more cards in hand, roll a die: 1-3 = block the event, 4-6 do not block the event.
     // If 1 Ops or  2 Ops and US has one or zero cards in hand, block the event.
     // card.association == US &&
-    lazy val die = getDieRoll(s"Enter die roll for Ferguson to cancel event (1-3) to block: ")
+    lazy val die = getDieRoll(tr"Enter die roll for Ferguson to cancel event (1-3) to block: ")
     card.ops == 3 || numCardsInHand(US) < 2 || die < 4
   }
   else
@@ -2559,7 +2559,7 @@ object JihadistBot extends BotHelpers {
   def recruitOperation(card: Card, optTarget: Option[String]): Int = {
     if (botRecruitPossible(muslimWithCadreOnly = false)) {
       val recruitOps = game.cellsToRecruit min maxOpsPlusReserves(card)
-      log(s"\n$Jihadist performs a Recruit operation")
+      log(tr"\n$Jihadist performs a Recruit operation")
       log(separator())
       if (recruitOps > card.ops)
         expendBotReserves(recruitOps - card.ops)
@@ -2581,14 +2581,14 @@ object JihadistBot extends BotHelpers {
     addOpsTarget(target)
     val results = for (i <- 1 to ops) yield {
       if (c.autoRecruit) {
-        log(s"${ordinal(i)} Recruit automatically succeeds in $target")
+        log(tr"${ordinal(i)} Recruit automatically succeeds in $target")
         true
       }
       else {
-        val die     = getDieRoll(s"Enter die roll for recruit in $target: ")
+        val die     = getDieRoll(tr"Enter die roll for recruit in $target: ")
         val success = c.recruitSucceeds(die)
         val result  = if (success) "succeeds" else "fails"
-        log(s"${ordinal(i)} Recruit $result in $target with a roll of $die")
+        log(tr"${ordinal(i)} Recruit $result in $target with a roll of $die")
         success
       }
     }
@@ -2597,7 +2597,7 @@ object JihadistBot extends BotHelpers {
     val numCells  = (if (game.jihadistIdeology(Potent)) (successes * 2) else successes) min available
 
     if (successes > 0 && game.jihadistIdeology(Potent))
-      log(s"$Jihadist Bot with Potent Ideology places two cells for each success")
+      log(tr"$Jihadist Bot with Potent Ideology places two cells for each success")
 
     addSleeperCellsToCountry(target, numCells)
     usedCells(target).addSleepers(numCells)
@@ -2874,9 +2874,9 @@ object JihadistBot extends BotHelpers {
     }
 
     if (adjacentOnly)
-      log(s"\n$Jihadist performs a Travel operation (from adjacent countries)")
+      log(tr"\n$Jihadist performs a Travel operation (from adjacent countries)")
     else
-      log(s"\n$Jihadist performs a Travel operation")
+      log(tr"\n$Jihadist performs a Travel operation")
     log(separator())
 
     // If Biometrics is in effect only adjacent travel is allowed.
@@ -2985,8 +2985,8 @@ object JihadistBot extends BotHelpers {
       opsUsed
     }
 
-    log(s"\n$Jihadist performs a Travel operation to Poor/Unmarked Muslim countries")
-    log("where Major Jihad success is possible and with no Troops or Militia")
+    log(tr"\n$Jihadist performs a Travel operation to Poor/Unmarked Muslim countries")
+    log(tr"where Major Jihad success is possible and with no Troops or Militia")
     log(separator())
 
     enhancedTravelToTarget(enhancedTravelCandidates) match {
@@ -3000,7 +3000,7 @@ object JihadistBot extends BotHelpers {
   def plotOperation(card: Card, prestigeFocus: Boolean): Int = {
     val maxCells = game.plotTargets.map(game.getCountry).map(unusedCells).sum
     val maxAttempts = maxOpsPlusReserves(card) min maxCells
-    log(s"\n$Jihadist performs a Plot operation")
+    log(tr"\n$Jihadist performs a Plot operation")
     log(separator())
 
     // Return the number of attempts made.
@@ -3059,7 +3059,7 @@ object JihadistBot extends BotHelpers {
   // If ops left over, repeat
   // Returns the number of Ops used.
   def minorJihadOperation(card: Card): Int = {
-    log(s"\n$Jihadist performs a Minor Jihad operation")
+    log(tr"\n$Jihadist performs a Minor Jihad operation")
     log(separator())
     val allowSadr = !game.botEnhancements // Enhanced Bot does not allow Sadr to participate
     val maxJihad = maxOpsPlusReserves(card)
@@ -3114,7 +3114,7 @@ object JihadistBot extends BotHelpers {
 
   // Returns the number of Ops used.
   def majorJihadOperation(card: Card, designatedTarget: Option[String]): Int = {
-    log(s"\n$Jihadist performs a Major Jihad operation")
+    log(tr"\n$Jihadist performs a Major Jihad operation")
     log(separator())
     val opsUsed = maxOpsPlusReserves(card)
     val isCandidate = (m: MuslimCountry) =>
@@ -3144,11 +3144,11 @@ object JihadistBot extends BotHelpers {
   // Cells are placed in random muslim countries.
   def placeRandomCellsOnMap(card: Card): Int = {
     log()
-    log(s"$Jihadist Places cells in random Muslim countries")
+    log(tr"$Jihadist Places cells in random Muslim countries")
     log(separator())
-    log("When there are no cells on the map, the Enhanced Bot places cells using", Color.Event)
-    log("available Ops randomly in Muslim countries using the following priorites:", Color.Event)
-    log("Islamist Rule, Poor, Unmarked.  (max 1 cell per country)", Color.Event)
+    log(tr"When there are no cells on the map, the Enhanced Bot places cells using", Color.Event)
+    log(tr"available Ops randomly in Muslim countries using the following priorites:", Color.Event)
+    log(tr"Islamist Rule, Poor, Unmarked.  (max 1 cell per country)", Color.Event)
 
     val maxPlacements = maxOpsPlusReserves(card)
 
@@ -3206,7 +3206,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Plot in the United States")
+          log(tr"Radicalization: Plot in the United States")
         }
         val maxOps = cardOps + reserveOps
         def nextAttempt(completed: Int): Int = {
@@ -3250,7 +3250,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Travel to Untested Non-Muslim countries")
+          log(tr"Radicalization: Travel to Untested Non-Muslim countries")
         }
 
         val maxOps = cardOps + reserveOps
@@ -3326,7 +3326,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Plot in Soft Non-Muslim countries")
+          log(tr"Radicalization: Plot in Soft Non-Muslim countries")
         }
         val maxOps = cardOps + reserveOps
         def nextPlotTarget(completed: Int, candidates: List[NonMuslimCountry]): Int = {
@@ -3398,7 +3398,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Recruit in a Muslim country with a cadre")
+          log(tr"Radicalization: Recruit in a Muslim country with a cadre")
         }
         val maxOps = cardOps + reserveOps
         val target = recruitTarget(muslimRecruitTargets).get
@@ -3411,20 +3411,20 @@ object JihadistBot extends BotHelpers {
             displayHeader()
             if (completed >= cardOps)
               expendBotReserves(1)
-            log(s"\n$Jihadist attempts to recruit a cell into $target")
+            log(tr"\n$Jihadist attempts to recruit a cell into $target")
             if (c.autoRecruit) {
-              log(s"Recruit is automatically successful in $target")
+              log(tr"Recruit is automatically successful in $target")
               addSleeperCellsToCountry(target, 1)
               usedCells(target).addSleepers(1)
             }
             else {
-              val die = getDieRoll(s"Enter die roll for recruit in $target: ")
+              val die = getDieRoll(tr"Enter die roll for recruit in $target: ")
               val success = c.recruitSucceeds(die)
               val result  = if (success) "succeeds" else "fails"
-              log(s"Recruit $result in $target with a roll of $die")
+              log(tr"Recruit $result in $target with a roll of $die")
               if (success) {
                 val numCells = if (game.jihadistIdeology(Potent)) {
-                  log(s"$Jihadist Bot with Potent Ideology places two cells for each success")
+                  log(tr"$Jihadist Bot with Potent Ideology places two cells for each success")
                   2 min game.cellsToRecruit
                 }
                 else
@@ -3457,7 +3457,7 @@ object JihadistBot extends BotHelpers {
       override
       def perform(cardOps: Int, reserveOps: Int): Int = {
         log()
-        log(s"Radicalization: Add to reserves")
+        log(tr"Radicalization: Add to reserves")
         val opsAdded = cardOps min (2 - game.reserves.jihadist)
         addToReserves(Jihadist, opsAdded)
         opsAdded
@@ -3482,7 +3482,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Recruit")
+          log(tr"Radicalization: Recruit")
         }
         val target = recruitTarget(botRecruitTargets(muslimWithCadreOnly = false)).get
         addOpsTarget(target)
@@ -3492,20 +3492,20 @@ object JihadistBot extends BotHelpers {
             completed
           else {
             displayHeader()
-            log(s"$Jihadist attempts to recruit a cell into $target")
+            log(tr"$Jihadist attempts to recruit a cell into $target")
             if (c.autoRecruit) {
-              log(s"Recruit is automatically successful in $target")
+              log(tr"Recruit is automatically successful in $target")
               addSleeperCellsToCountry(target, 1)
               usedCells(target).addSleepers(1)
             }
             else {
-              val die = getDieRoll(s"Enter die roll for recruit in $target: ")
+              val die = getDieRoll(tr"Enter die roll for recruit in $target: ")
               val success = c.recruitSucceeds(die)
               val result  = if (success) "succeeds" else "fails"
-              log(s"Recruit $result in $target with a roll of $die")
+              log(tr"Recruit $result in $target with a roll of $die")
               if (success) {
                 val numCells = if (game.jihadistIdeology(Potent)) {
-                  log(s"$Jihadist Bot with Potent Ideology places two cells for each success")
+                  log(tr"$Jihadist Bot with Potent Ideology places two cells for each success")
                   2 min game.cellsToRecruit
                 }
                 else
@@ -3539,7 +3539,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Travel to the United States")
+          log(tr"Radicalization: Travel to the United States")
         }
 
         def createTravelAttempt(from: String): TravelAttempt = {
@@ -3604,7 +3604,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Plot in the United States")
+          log(tr"Radicalization: Plot in the United States")
         }
         val maxOps = cardOps + reserveOps
         def nextAttempt(completed: Int): Int = {
@@ -3648,7 +3648,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Travel 1 adjacent cell to the United States")
+          log(tr"Radicalization: Travel 1 adjacent cell to the United States")
         }
         val maxOps = cardOps + reserveOps
         // Note: Under some circumstances adjacent travel may not
@@ -3735,7 +3735,7 @@ object JihadistBot extends BotHelpers {
             0
         }
 
-        log(s"\nRadicalization: Minor Jihad")
+        log(tr"\nRadicalization: Minor Jihad")
         log(separator())
         nextJihad(cardOps, reserveOps, Set.empty)
       }
@@ -3755,7 +3755,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Plot")
+          log(tr"Radicalization: Plot")
         }
         val maxOps = cardOps + reserveOps
         val plotCandidate = (c: Country) =>
@@ -3841,7 +3841,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Adjacent Travel to Good Muslim countries with no troops")
+          log(tr"Radicalization: Adjacent Travel to Good Muslim countries with no troops")
         }
         val maxOps = cardOps + reserveOps
 
@@ -3906,7 +3906,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headingDisplayed) {
           headingDisplayed = true
           log()
-          log(s"Radicalization: Travel to Untested Non-Muslim countries")
+          log(tr"Radicalization: Travel to Untested Non-Muslim countries")
         }
 
         val maxOps = cardOps + reserveOps
@@ -3981,7 +3981,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Recruit")
+          log(tr"Radicalization: Recruit")
         }
         val maxOps = cardOps + reserveOps
         val target = if (canRecruitInMjp)
@@ -3999,22 +3999,22 @@ object JihadistBot extends BotHelpers {
             completed
           else {
             displayHeader()
-            log(s"$Jihadist attempts to recruit a cell into $target")
+            log(tr"$Jihadist attempts to recruit a cell into $target")
             if (completed >= cardOps)
               expendBotReserves(1)
             if (c.autoRecruit) {
-              log(s"Recruit is automatically successful in $target")
+              log(tr"Recruit is automatically successful in $target")
               addSleeperCellsToCountry(target, 1)
               usedCells(target).addSleepers(1)
             }
             else {
-              val die = getDieRoll(s"Enter die roll for recruit in $target: ")
+              val die = getDieRoll(tr"Enter die roll for recruit in $target: ")
               val success = c.recruitSucceeds(die)
               val result  = if (success) "succeeds" else "fails"
-              log(s"Recruit $result in $target with a roll of $die")
+              log(tr"Recruit $result in $target with a roll of $die")
               if (success) {
                 val numCells = if (game.jihadistIdeology(Potent)) {
-                  log(s"$Jihadist Bot with Potent Ideology places two cells for each success")
+                  log(tr"$Jihadist Bot with Potent Ideology places two cells for each success")
                   2 min game.cellsToRecruit
                 }
                 else
@@ -4049,7 +4049,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Travel to Major Jihad Priority country ($mjpName)")
+          log(tr"Radicalization: Travel to Major Jihad Priority country ($mjpName)")
         }
         val maxOps = cardOps + reserveOps
 
@@ -4110,7 +4110,7 @@ object JihadistBot extends BotHelpers {
         def displayHeader(): Unit = if (!headerDisplayed) {
           headerDisplayed = true
           log()
-          log(s"Radicalization: Adjacent Travel to non-Good country when Biometrics/GTMO is active")
+          log(tr"Radicalization: Adjacent Travel to non-Good country when Biometrics/GTMO is active")
         }
         val maxOps = cardOps + reserveOps
         val destination = topPriority(candidates, priorities)
@@ -4156,7 +4156,7 @@ object JihadistBot extends BotHelpers {
       override
       def perform(cardOps: Int, reserveOps: Int): Int = {
         log()
-        log(s"Radicalization: Add to reserves")
+        log(tr"Radicalization: Add to reserves")
         val opsAdded = cardOps min (2 - game.reserves.jihadist)
         addToReserves(Jihadist, opsAdded)
         opsAdded
@@ -4225,11 +4225,11 @@ object JihadistBot extends BotHelpers {
     }
 
     log()
-    log(s"$Jihadist performs Radicalization with ${amountOf(unusedOps, "unused Op")}")
-    log(s"(Can add up to ${amountOf(maxReserves,"Op")} from reserve)")
+    log(tr"$Jihadist performs Radicalization with ${amountOf(unusedOps, "unused Op")}")
+    log(tr"(Can add up to ${amountOf(maxReserves,"Op")} from reserve)")
     log(separator())
     if (nextAction(actionsToConsider, 0) == 0)
-      log(s"\nThe $Jihadist does not perform any action.", Color.Event)
+      log(tr"\nThe $Jihadist does not perform any action.", Color.Event)
   }
 
   // Selects troops that are on the map to take off of the map.

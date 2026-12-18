@@ -108,13 +108,13 @@ object Card_319 extends Card(319, "Tehran-Beirut Land Corridor", Jihadist, 3, Re
   def executeEvent(role: Role): Unit = {
     increaseFunding(3)
     if (game.getCountry(Iran).truce)
-      log(s"\nCannot modify Iran because it is under TRUCE.", Color.Event)
+      log(tr"\nCannot modify Iran because it is under TRUCE.", Color.Event)
     else {
       addEventTarget(Iran)
       addEventMarkersToCountry(Iran, TehranBeirutLandCorridor)
-      log("\nIran is now a 3 Resource country and will remain so as long as", Color.Event)
-      log("none of Iran, Syria nor Lebanon become Ally or Civil War", Color.Event)
-      log("and at least one of Iraq and Turkey are not Ally or Civil War", Color.Event)
+      log(tr"\nIran is now a 3 Resource country and will remain so as long as", Color.Event)
+      log(tr"none of Iran, Syria nor Lebanon become Ally or Civil War", Color.Event)
+      log(tr"and at least one of Iraq and Turkey are not Ally or Civil War", Color.Event)
     }
   }
 }

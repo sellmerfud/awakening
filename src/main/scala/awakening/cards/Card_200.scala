@@ -119,29 +119,29 @@ object Card_200 extends Card(200, "Critical Middle", Unassociated, 1, NoRemove, 
     // See Event Instructions table
     val (target, action, from) = role match {
       case US if isHuman(role) =>
-        val target = askCountry("Select country: ", getCandidates(US))
+        val target = askCountry(tr"Select country: ", getCandidates(US))
         val m = game.getMuslim(target)
         val choices = List(
-          choice(m.canTakeAwakeningOrReactionMarker, Awakening, "Place an awakening marker"),
-          choice(!m.isAlly,                          ShiftLeft, "Shift alignment towards Ally")
+          choice(m.canTakeAwakeningOrReactionMarker, Awakening, tr"Place an awakening marker"),
+          choice(!m.isAlly,                          ShiftLeft, tr"Shift alignment towards Ally")
         ).flatten
         val action = if (choices.isEmpty)
           None
         else
-          askMenu("Choose one:", choices).headOption
+          askMenu(tr"Choose one:", choices).headOption
         (target, action, Nil)
 
       case Jihadist if isHuman(role) =>
-        val target = askCountry("Select country: ", getCandidates(Jihadist))
+        val target = askCountry(tr"Select country: ", getCandidates(Jihadist))
         val m = game.getMuslim(target)
         val choices = List(
-          choice(game.cellsAvailable > 0, Cells,      "Place cells"),
-          choice(!m.isAdversary,          ShiftRight, "Shift alignment towards Adversary")
+          choice(game.cellsAvailable > 0, Cells,      tr"Place cells"),
+          choice(!m.isAdversary,          ShiftRight, tr"Shift alignment towards Adversary")
         ).flatten
         val action = if (choices.isEmpty)
           None
         else
-          askMenu("Choose one:", choices).headOption
+          askMenu(tr"Choose one:", choices).headOption
         val from = action match {
           case Some(Cells) =>
             val sources = countryNames(game.countries.filter(c => c.name != target && c.pieces.totalCells > 0))
@@ -221,7 +221,7 @@ object Card_200 extends Card(200, "Critical Middle", Unassociated, 1, NoRemove, 
       case Some(Cells) =>
         moveCellsToTarget(target, from)
       case None =>
-        log(s"\nThe event has no effect in $target.", Color.Event)
+        log(tr"\nThe event has no effect in $target.", Color.Event)
     }
   }
 }

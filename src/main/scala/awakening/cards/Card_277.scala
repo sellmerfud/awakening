@@ -84,13 +84,13 @@ object Card_277 extends Card(277, "Regime Change Policy", US, 3, NoRemove, NoLap
   override
   def executeEvent(role: Role): Unit = {
     val (target, source, numTroops) = if (isHuman(role)) {
-      val t = askCountry("Regime Change in which country: ", getHumanCandidates)
-      val s = askCountry("Deploy troops from: ", game.regimeChangeSourcesFor(t))
+      val t = askCountry(tr"Regime Change in which country: ", getHumanCandidates)
+      val s = askCountry(tr"Deploy troops from: ", game.regimeChangeSourcesFor(t))
       val maxTroops = if (s == "track")
         game.troopsAvailable
       else
         game.getCountry(s).maxDeployFrom
-      val numTroops = askInt("Deploy how many troops: ", 6, maxTroops)
+      val numTroops = askInt(tr"Deploy how many troops: ", 6, maxTroops)
       (t, s, numTroops)
     }
     else

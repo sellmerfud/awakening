@@ -82,10 +82,10 @@ object Card_080 extends Card(80, "FATA", Jihadist, 3, NoRemove, NoLapsing, NoAut
     if (game.cellsAvailable > 0)
       addSleeperCellsToCountry(Pakistan, 1)
     else
-      log(s"\nThere are no cells available to place in $Pakistan", Color.Event)
+      log(tr"\nThere are no cells available to place in $Pakistan", Color.Event)
 
     if (countryEventInPlay(Pakistan, FATA))
-      log(s"\nThe $FATA marker is already in $Pakistan", Color.Event)
+      log(tr"\nThe $FATA marker is already in $Pakistan", Color.Event)
     else
       addEventMarkersToCountry(Pakistan, FATA)
 

@@ -92,10 +92,10 @@ object Card_268 extends Card(268, "Trump Trip", US, 2, NoRemove, NoLapsing, NoAu
     case object Posture extends Choice
     val action = if (isHuman(role)) {
       val choices = List(
-        choice(getAlignmentCandidates.nonEmpty, Alignment,   "Shift alignment of 1 country"),
-        choice(getPostureCandidates.nonEmpty,   Posture, "Set posture of 1 country")
+        choice(getAlignmentCandidates.nonEmpty, Alignment,   tr"Shift alignment of 1 country"),
+        choice(getPostureCandidates.nonEmpty,   Posture, tr"Set posture of 1 country")
       ).flatten
-      askMenu("Choose one:", choices).head
+      askMenu(tr"Choose one:", choices).head
     }
     else if (getBotAlignmentCandidates.nonEmpty || getPostureCandidates.isEmpty)  // Bot
       Alignment
@@ -105,7 +105,7 @@ object Card_268 extends Card(268, "Trump Trip", US, 2, NoRemove, NoLapsing, NoAu
     action match {
       case Alignment =>
         val target = if (isHuman(role))
-          askCountry("\nShift alignment of which country: ", getAlignmentCandidates)
+          askCountry(tr"\nShift alignment of which country: ", getAlignmentCandidates)
         else
           USBot.markerAlignGovTarget(getAlignmentCandidates).get
         addEventTarget(target)
@@ -117,17 +117,17 @@ object Card_268 extends Card(268, "Trump Trip", US, 2, NoRemove, NoLapsing, NoAu
             shiftAlignmentLeft _
           case _ =>
             val options = List(
-              (shiftAlignmentLeft _, "Shift alignment to Ally"),
-              (shiftAlignmentRight _, "Shift alignment to Adversary"),
+              (shiftAlignmentLeft _, tr"Shift alignment to Ally"),
+              (shiftAlignmentRight _, tr"Shift alignment to Adversary"),
             )
-            askMenu("\nChoose one:", options).head
+            askMenu(tr"\nChoose one:", options).head
         }
 
         shiftFunction(target)
 
       case Posture =>
         val target = if (isHuman(role))
-          askCountry("\nSet posture of which country to match US posture: ", getPostureCandidates)
+          askCountry(tr"\nSet posture of which country to match US posture: ", getPostureCandidates)
         else
           USBot.posturePriority(getPostureCandidates).get
         addEventTarget(target)

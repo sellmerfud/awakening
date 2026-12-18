@@ -107,10 +107,10 @@ object Card_297 extends Card(297, "Early Exit", Jihadist, 2, Remove, NoLapsing, 
   def executeEvent(role: Role): Unit = {
     val removeCandidates = getCandidates.filter(name => !game.getCountry(name).truce)
     if (removeCandidates.isEmpty)
-      log(s"\nCannot remove troops/advisors from ${getCandidates.head} because it is under TRUCE.", Color.Event)
+      log(tr"\nCannot remove troops/advisors from ${getCandidates.head} because it is under TRUCE.", Color.Event)
     else {
       val target = if (isHuman(role))
-        askCountry("Which country: ", removeCandidates)
+        askCountry(tr"Which country: ", removeCandidates)
       else if (game.botEnhancements && enhBotPreferred.nonEmpty)
         botTarget(enhBotPreferred)
       else

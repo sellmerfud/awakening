@@ -72,25 +72,25 @@ object Card_076 extends Card(76, "Abu Ghurayb", Jihadist, 3, Remove, NoLapsing, 
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    log(s"\nThe $role player draws two cards.", Color.Event)
+    log(tr"\nThe $role player draws two cards.", Color.Event)
     askMultipleCardsDrawnFromDrawPile(role, 2) match {
       case Nil =>
       case cards =>
         val cardDisplay = andList(cards.map(deck(_).numAndName))
         if (isHuman(role))
-          log(s"\nAdd $cardDisplay to your hand.", Color.Event)
+          log(tr"\nAdd $cardDisplay to your hand.", Color.Event)
         else if (game.botEnhancements)
-          log(s"\nShuffle $cardDisplay into the $Jihadist Bot's hand.", Color.Event)
+          log(tr"\nShuffle $cardDisplay into the $Jihadist Bot's hand.", Color.Event)
         else
-          log(s"\nPlace $cardDisplay on top of the $Jihadist Bot's hand", Color.Event)
+          log(tr"\nPlace $cardDisplay on top of the $Jihadist Bot's hand", Color.Event)
     }
 
     decreasePrestige(2)
     val candidates = countryNames(game.muslims.filter(m => !m.truce && m.isAlly))
     if (candidates.isEmpty)
-      log("\nThere are no Ally Muslim countries. No shift possible.", Color.Event)
+      log(tr"\nThere are no Ally Muslim countries. No shift possible.", Color.Event)
     val name = if (isHuman(role))
-      askCountry("Select Ally Muslim country: ", candidates)
+      askCountry(tr"Select Ally Muslim country: ", candidates)
     else
       JihadistBot.alignGovTarget(candidates).get
     addEventTarget(name)

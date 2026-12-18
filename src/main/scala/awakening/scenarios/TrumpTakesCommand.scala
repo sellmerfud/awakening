@@ -42,7 +42,7 @@ import scala.annotation.tailrec
 import awakening.LabyrinthAwakening._
 
 object TrumpTakesCommand extends Scenario {
-  val name           = "Trump Takes Command"
+  val name           = tr"Trump Takes Command"
   val startingMode   = ForeverWarMode
   val allowsCampaign = false
   val prestige       = 6
@@ -68,9 +68,9 @@ object TrumpTakesCommand extends Scenario {
   val offMapTroops = 0
   
   override val notes = Seq(
-    "For end game scoring the Jihadist player is awarded 1 bonus point",
-    "of Resources at Islamist Rule if no WMD was alerted or resolved",
-    "during the game."
+    tr"For end game scoring the Jihadist player is awarded 1 bonus point",
+    tr"of Resources at Islamist Rule if no WMD was alerted or resolved",
+    tr"during the game."
   )
   
   override val additionalSetup: () => Unit = () => {
@@ -84,7 +84,7 @@ object TrumpTakesCommand extends Scenario {
     val second = getAwakeningTarget(Some(first))
     
     
-    log("\nAs part of setup we place an Awakening marker in two different random Muslim countries")
+    log(tr"\nAs part of setup we place an Awakening marker in two different random Muslim countries")
     log(separator())
     for (name <- List(first, second)) {
       testCountry(name)

@@ -116,7 +116,7 @@ object Card_226 extends Card(226, "Operation Serval", Unassociated, 2, NoRemove,
     // See Event Instructions table
     if (role == US) {
       val name = if (isHuman(role))
-        askCountry("\nSelect country for Serval marker: ", getCandidates)
+        askCountry(tr"\nSelect country for Serval marker: ", getCandidates)
       else
         USBot.servalTarget(getCandidates).get
 
@@ -125,7 +125,7 @@ object Card_226 extends Card(226, "Operation Serval", Unassociated, 2, NoRemove,
 
       val sameCountry = game.getMuslim(name).hasMarker(OperationServal)
       if (sameCountry)
-        log(s"The Serval marker remains in $name.", Color.Event)
+        log(tr"The Serval marker remains in $name.", Color.Event)
       else
         game.muslims
           .find(_.hasMarker(OperationServal))
@@ -138,7 +138,7 @@ object Card_226 extends Card(226, "Operation Serval", Unassociated, 2, NoRemove,
     }
     else {  // Jihadist
       val name = if (isHuman(role))
-        askCountry("Select country: ", getCandidates)
+        askCountry(tr"Select country: ", getCandidates)
       else if (game.botEnhancements) {
         // Priority to worst reaction-awakening, then most cells.
         val priorities = List(JihadistBot.WorstReactionMinusAwakening, JihadistBot.MostCellsPriority)
@@ -157,9 +157,9 @@ object Card_226 extends Card(226, "Operation Serval", Unassociated, 2, NoRemove,
         addSleeperCellsToCountry(name, numCells )
       }
       else if (name == Mali)
-        log(s"There are no avalialbe cells to place in $name.", Color.Event)
+        log(tr"There are no avalialbe cells to place in $name.", Color.Event)
       else
-        log(s"There is no avalialbe cell to place in $name.", Color.Event)
+        log(tr"There is no avalialbe cell to place in $name.", Color.Event)
     }
   }
 }

@@ -117,14 +117,14 @@ object Card_156 extends Card(156, "Gulf Union", US, 3, NoRemove, NoLapsing, NoAu
       case object Place extends Choice
       case object Reposition extends Choice
       val choices = List(
-        choice(place, Place, "Place up to 4 militia in one Gulf Union (or adjacent) country"),
-        choice(repo,  Reposition,  "Reposition militia in Gulf Union countries"),
+        choice(place, Place, tr"Place up to 4 militia in one Gulf Union (or adjacent) country"),
+        choice(repo,  Reposition,  tr"Reposition militia in Gulf Union countries"),
       ).flatten
 
-      askMenu("Choose one:", choices).head match {
+      askMenu(tr"Choose one:", choices).head match {
         case Place =>
-          val target = askCountry("Place militia in which country: ", getPlaceCandidates)
-          val num    = askInt(s"Place how many militia in $target", 1, maxMilitia, Some(maxMilitia))
+          val target = askCountry(tr"Place militia in which country: ", getPlaceCandidates)
+          val num    = askInt(tr"Place how many militia in $target", 1, maxMilitia, Some(maxMilitia))
           addEventTarget(target)
           addMilitiaToCountry(target, num)
 
@@ -133,15 +133,15 @@ object Card_156 extends Card(156, "Gulf Union", US, 3, NoRemove, NoLapsing, NoAu
             sum + game.getMuslim(name).pieces.militia
           }
 
-          println("\nThe Gulf Union countries that can take militia are:")
+          println(tr"\nThe Gulf Union countries that can take militia are:")
           println(separator())
           for (name <- getReposCandidates; num = game.getMuslim(name).pieces.militia)
-            println(s"$name: $num militia")
+            println(tr"$name: $num militia")
           println()
-          println(s"There are a total of $totalMilitia militia in these countries.")
-          println("Assume that we start by taking all of those militia off of the map.")
-          println("You will be prompted with the name of each country one by one.")
-          println("Specify the number of militia that you would like in each country:")
+          println(tr"There are a total of $totalMilitia militia in these countries.")
+          println(tr"Assume that we start by taking all of those militia off of the map.")
+          println(tr"You will be prompted with the name of each country one by one.")
+          println(tr"Specify the number of militia that you would like in each country:")
 
           case class GulfUnion(name: String, newMilitia: Int) {
             val delta = newMilitia - game.getMuslim(name).pieces.militia
@@ -153,14 +153,14 @@ object Card_156 extends Card(156, "Gulf Union", US, 3, NoRemove, NoLapsing, NoAu
               case x::Nil                  => GulfUnion(x, remaining) :: Nil
               case x::xs if remaining == 0 => GulfUnion(x, 0) :: nextCountry(xs, 0)
               case x::xs                   =>
-                val num = askInt(s"How many militia in $x", 0, remaining)
+                val num = askInt(tr"How many militia in $x", 0, remaining)
                 GulfUnion(x, num) :: nextCountry(xs, remaining - num)
             }
           }
 
           val placements = nextCountry(getReposCandidates, totalMilitia)
           if (placements.forall(_.delta == 0))
-            log("\nNo change to the position of the existing militia in the Gulf Union", Color.Event)
+            log(tr"\nNo change to the position of the existing militia in the Gulf Union", Color.Event)
           else {
             for (p <- placements; if p.delta < 0) {
               addEventTarget(p.name)
@@ -186,7 +186,7 @@ object Card_156 extends Card(156, "Gulf Union", US, 3, NoRemove, NoLapsing, NoAu
           addMilitiaToCountry(target, maxMilitia)
       }
       else
-        log("\nThe US Bot does not reposition any militia.", Color.Event)
+        log(tr"\nThe US Bot does not reposition any militia.", Color.Event)
     }
   }
 }

@@ -361,7 +361,7 @@ trait BotHelpers {
   // Adjacency filter used with OpP flowcharts.
   // Returns the list of countries that are adjacent to the given target Country.
   class AdjacentCountriesNode(target: String) extends CountryFilter {
-    val desc = s"Adjacent to $target"
+    val desc = tr"Adjacent to $target"
     def filter(countries: List[Country]) = countries.filter(c => areAdjacent(c.name, target))
   }
 

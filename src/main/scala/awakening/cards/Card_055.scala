@@ -87,10 +87,10 @@ object Card_055 extends Card(55, "Uyghur Jihad", Jihadist, 1, Remove, NoLapsing,
           China
         else
           CentralAsia
-        log(s"There are no cells available to place in $target.", Color.Event)
+        log(tr"There are no cells available to place in $target.", Color.Event)
       }
     }
     else
-      log("\nThe event has no effect", Color.Event)
+      log(tr"\nThe event has no effect", Color.Event)
   }
 }

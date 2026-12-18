@@ -42,7 +42,7 @@ import awakening.LabyrinthAwakening._
 import awakening.JihadistBot
 
 object MissionAccomplished extends Scenario {
-  val name           = "Mission Accomplished"
+  val name           = tr"Mission Accomplished"
   val startingMode   = LabyrinthMode
   val allowsCampaign = true
   val prestige       = 3

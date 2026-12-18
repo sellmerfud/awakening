@@ -83,8 +83,8 @@ object Card_067 extends Card(67, "Islamic Jihad Union", Jihadist, 2, Remove, NoL
     else if (isBot(role))
       JihadistBot.cellPlacementPriority(false)(candidates).toList
     else {
-      println("\nThere is only one cell available to be placed")
-      askCountry("Select a country for the cell: ", candidates)::Nil
+      println(tr"\nThere is only one cell available to be placed")
+      askCountry(tr"Select a country for the cell: ", candidates)::Nil
     }
 
     if (targets.nonEmpty)
@@ -93,6 +93,6 @@ object Card_067 extends Card(67, "Islamic Jihad Union", Jihadist, 2, Remove, NoL
         addSleeperCellsToCountry(name, 1)
       }
     else
-      log(s"\nThere are no available cells. The event has no effect.", Color.Event)
+      log(tr"\nThere are no available cells. The event has no effect.", Color.Event)
   }
 }

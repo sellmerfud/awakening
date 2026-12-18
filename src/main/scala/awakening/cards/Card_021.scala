@@ -84,13 +84,13 @@ object Card_021 extends Card(21, "Let’s Roll!", US, 2, NoRemove, NoLapsing, No
     val plotCandidates    = getCandidates
     val postureCandidates = countryNames(game.nonMuslims.filter(_.canChangePosture))
     if (isHuman(role)) {
-      val name = askCountry("Select country with plots: ", plotCandidates)
+      val name = askCountry(tr"Select country with plots: ", plotCandidates)
       val plot = humanPickPlotToAlert(name)
       addEventTarget(name)
       performAlert(name, plot)
-      log(s"\n$US draws one card and adds it to their hand", Color.Event)
+      log(tr"\n$US draws one card and adds it to their hand", Color.Event)
       askCardDrawnFromDrawPile(role)
-      val postureName = askCountry("Select posture of which country: ", postureCandidates)
+      val postureName = askCountry(tr"Select posture of which country: ", postureCandidates)
       val newPosture = askPosture(postureName)
       addEventTarget(postureName)
       setCountryPosture(postureName, newPosture)
@@ -99,11 +99,11 @@ object Card_021 extends Card(21, "Let’s Roll!", US, 2, NoRemove, NoLapsing, No
       val USBot.PlotInCountry(plot, c) = USBot.selectPriorityPlot(plotCandidates)
       addEventTarget(c.name)
       performAlert(c.name, plot)
-      log(s"\n$US draws one card.", Color.Event)
+      log(tr"\n$US draws one card.", Color.Event)
       askCardDrawnFromDrawPile(role)
         .map(deck(_).numAndName)
         .foreach { cardDisplay =>
-          log(s"Place $cardDisplay on top of the $US Bot hand", Color.Event)
+          log(tr"Place $cardDisplay on top of the $US Bot hand", Color.Event)
         }
       val postureName = USBot.posturePriority(postureCandidates).get
       addEventTarget(postureName)
