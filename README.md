@@ -143,6 +143,37 @@ the software will instruct you to add the next deck for the appropriate expansio
 When moving from the *Labyrinth* deck to the *Awakening* deck, the software will begin to
 enforce the appropriate rule changes associated with the *Awakening* expansion.
 
+## Language
+
+The text displayed by the program is available in English (the default) and Italian.
+To choose the language, start the program with the `--language` option:
+```
+awakening --language=it
+```
+or add this line to your `awakening_config` file:
+```
+language = it
+```
+
+Commands that you type, as well as the names of cards, countries, markers and scenarios, stay in English
+so that they match the printed game components and the rules.
+
+### Adding or updating a translation
+
+Translations are stored in [gettext](https://www.gnu.org/software/gettext/) `.po` files in
+`src/main/resources/i18n/`, one per language (for example `it.po`).  The English text is the key,
+so a message without a translation is simply shown in English.
+
+In the code, text to be translated is written with the `tr"..."` interpolator (or `tr("...")`).
+After changing or adding messages run:
+```
+python3 scripts/i18n_extract.py
+```
+This updates every `.po` file with the new messages and drops the ones no longer used.
+`python3 scripts/i18n_extract.py --check` lists missing translations without changing anything.
+To add a new language, create an empty `src/main/resources/i18n/<code>.po`, run the script,
+and add the language to `I18n.scala`.
+
 ## Color on Windows
 
 The software uses different colors when displaying log messages so that it is easier to follow what it happening.  On older versions of Windows the command prompt did not support color.  If your log messages look garbled with ANSI color codes then your version of the Windows command prompt does not support color.  You can use the command: `adjust color` to turn off the use of color.
