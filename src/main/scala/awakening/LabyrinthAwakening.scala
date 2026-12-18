@@ -50,6 +50,13 @@ import FUtil.Pathname
 
 object LabyrinthAwakening {
 
+  // Translation of the text displayed to the user. (See I18n.scala)
+  // Use tr"..." in place of s"..." for any text that is displayed.
+  implicit class TrInterpolator(val sc: StringContext) extends AnyVal {
+    def tr(args: Any*): String = I18n.interpolate(sc, args)
+  }
+  def tr(text: String): String = I18n.tr(text)
+
   lazy val SOFTWARE_VERSION: String = {
     def classLoader: ClassLoader =
       Thread.currentThread.getContextClassLoader match {
@@ -8702,9 +8709,11 @@ object LabyrinthAwakening {
       gamesDir.mkpath()  // Make sure the /games directory exists
       displayVersion()
 
+      initialLanguage(args.toIndexedSeq) foreach I18n.setLanguage
       var cmdLineParams = parseCommandLine(args.toIndexedSeq)
       var configParams  = loadParamsFile(UserParams(), cmdLineParams.showConfigLoc)
       val finalParams   = configParams.overrideWith(cmdLineParams)
+      finalParams.language foreach I18n.setLanguage
       if (cmdLineParams.showConfigLoc)
         throw ExitProgram(0)
 
@@ -8835,6 +8844,11 @@ object LabyrinthAwakening {
         reqd[EnhBotDifficulty]("", "--enh-bot-difficulty", enhBotDiffValues, "Enhanced Bot difficulty level") {
           (v, c) => c.copy(enhBotDifficulty = Some(v))
         }
+        reqd[String]("", "--language=" + I18n.LanguageCodes.mkString("|"), I18n.LanguageCodes,
+                     (tr("Select the language used by the program") +:
+                      I18n.AllLanguages.map(l => s"${l.code} - ${l.name}")): _*) {
+          (v, c) => c.copy(language = Some(v))
+        }
         bool("", "--color", "Show colored log messages") {
           (v, c) => c.copy(showColor = Some(v))
         }
@@ -8877,6 +8891,7 @@ object LabyrinthAwakening {
     val showColor: Option[Boolean] = None,
     val enhancedBot: Option[Boolean] = None,
     val showConfigLoc: Boolean = false,
+    val language: Option[String] = None,
   ) {
 
     def jihadistBotDifficulties: Option[List[BotDifficulty]] = ideology match {
@@ -8907,8 +8922,46 @@ object LabyrinthAwakening {
         other.enhBotDifficulty.orElse(enhBotDifficulty),
         other.showColor.orElse(showColor),
         other.enhancedBot.orElse(enhancedBot),
+        language = other.language.orElse(language),
       )
     }
+  }
+
+  // Return the first config file that exists in the list of locations
+  // where we look for it.
+  def findConfigFile(): Option[Pathname] = {
+    import scala.util.Properties.userHome
+    val xdg_config = sys.env.get("XDG_CONFIG_HOME")
+      .map(s => Pathname(s))
+      .getOrElse(Pathname(userHome)  / ".config")
+    List(
+      Pathname(".") / "test_config",
+      Pathname(".") / "awakening_config",
+      Pathname(userHome) / "awakening_config",
+      Pathname(userHome) / ".awakening_config",
+      xdg_config / "awakening" / "awakening_config")
+      .find(path => path.exists && path.isReadable)
+  }
+
+  // Determine the language to use before the command line is parsed
+  // so that the help text and any error messages are translated.
+  // A --language option on the command line takes precedence over the
+  // language setting in the awakening_config file.
+  def initialLanguage(args: Seq[String]): Option[String] = {
+    import java.util.Properties
+    val fromArgs = args.zipWithIndex.collectFirst {
+      case (arg, _) if arg.startsWith("--language=") => arg.drop("--language=".length)
+      case ("--language", i) if i + 1 < args.size    => args(i + 1)
+    }
+    def fromConfig = findConfigFile().flatMap { path =>
+      try {
+        val props = new Properties()
+        path.reader { r => props.load(r) }
+        Option(props.getProperty("language")).map(_.trim)
+      }
+      catch { case _: Throwable => None }
+    }
+    fromArgs.orElse(fromConfig).map(_.toLowerCase).filter(I18n.isValidLanguage)
   }
 
   def loadParamsFile(initialParams: UserParams, showConfigLoc: Boolean): UserParams = {
@@ -8994,6 +9047,13 @@ object LabyrinthAwakening {
           }
         }
 
+        propValue("language") foreach { value =>
+          if (I18n.isValidLanguage(value))
+            params = params.copy(language = Some(value.toLowerCase))
+          else
+            println(tr"Ignoring invalid language value ($value) in awakening_config file")
+        }
+
         propValue("enhanced-bot-difficulty") foreach { value =>
           EnhBotDifficulty.fromStringOpt(value.toLowerCase) match {
             case Some(difficulty) => params = params.copy(enhBotDifficulty = Some(difficulty))
@@ -9012,16 +9072,7 @@ object LabyrinthAwakening {
 
     // Use the first config file that we find or return the
     // initial params there isn't any.
-    val xdg_config = sys.env.get("XDG_CONFIG_HOME")
-      .map(s => Pathname(s))
-      .getOrElse(Pathname(userHome)  / ".config")
-    List(
-      Pathname(".") / "test_config",
-      Pathname(".") / "awakening_config",
-      Pathname(userHome) / "awakening_config",
-      Pathname(userHome) / ".awakening_config",
-      xdg_config / "awakening" / "awakening_config")
-      .find(path => path.exists && path.isReadable)
+    findConfigFile()
       .map { path =>
         configPath = Some(path)
         if (showConfigLoc)

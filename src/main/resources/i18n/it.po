@@ -1,0 +1,15 @@
+# Italian translation of Labyrinth: The Awakening (AI Bots)
+# Traduzione italiana.
+#
+# Each msgid is the English text found in the source code.
+# Placeholders {0}, {1}, ... stand for values inserted by the program.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+msgid "Select the language used by the program"
+msgstr "Seleziona la lingua usata dal programma"
+
+msgid "Ignoring invalid language value ({0}) in awakening_config file"
+msgstr "Valore di lingua non valido ({0}) nel file awakening_config: ignorato"
