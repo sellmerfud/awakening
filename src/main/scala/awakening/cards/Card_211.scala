@@ -109,7 +109,7 @@ object Card_211 extends Card(211, "Smartphones", Unassociated, 1, NoRemove, NoLa
             addAwakeningMarker _ -> tr"Place awakening marker",
             addReactionMarker _ -> tr"Place reaction marker")
           val orderedChoices = if (role == US) choices else choices.reverse
-          (askMenu(tr"Choose one:tr", orderedChoices).head, askSimpleMenu(tr"Select country:", getPlacementCandidates))
+          (askMenu(tr"Choose one:", orderedChoices).head, askSimpleMenu(tr"Select country:", getPlacementCandidates))
         case US =>
           (addAwakeningMarker _, USBot.markerAlignGovTarget(getPlacementCandidates).get)
         case Jihadist =>

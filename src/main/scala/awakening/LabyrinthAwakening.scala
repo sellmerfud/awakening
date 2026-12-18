@@ -2931,7 +2931,7 @@ object LabyrinthAwakening {
         val (actives, sleepers) = if (maxCells == 1 && sadr)
           (0, 0)
         else if (maxCells == 1) // Not selecting Sadr
-          askMenu(tr"Which cell:tr", List((1, 0) -> "Active", (0, 1) -> "Sleeper")).head
+          askMenu(tr"Which cell:", List((1, 0) -> "Active", (0, 1) -> "Sleeper")).head
         else {
           val adjustedMax = if (sadr) maxCells - 1 else maxCells
           if (adjustedMax == cellsPresent.total)
@@ -8521,7 +8521,7 @@ object LabyrinthAwakening {
       EnhBotEasier -> ("Easier", mediumDesc),
       EnhBotEasiest   -> ("Easiest", easyDesc),
     )
-    askMenuWithWrap(tr"\nSelect enhanced $bot Bot difficulty level:tr", choices, delim = "  ", sameLine = false, allowAbort = false)
+    askMenuWithWrap(tr"\nSelect enhanced $bot Bot difficulty level:", choices, delim = "  ", sameLine = false, allowAbort = false)
   }
 
 
@@ -10801,7 +10801,7 @@ object LabyrinthAwakening {
       else {
         log(tr"${successes.size} successful recruits, but only $recruitCells available cells")
         println(tr"Specify where to put the cells:")
-        def ask(dest: String) = askOneOf(tr"1 cell in $dest (place or skip): tr", Seq("place", "skip")).get
+        def ask(dest: String) = askOneOf(tr"1 cell in $dest (place or skip): ", Seq("place", "skip")).get
         // Keep asking until all of the available cells have been placed or until
         // the remaining target destination are all the same.
         @tailrec def placeNext(dests: List[String], skipped: List[String], cellsLeft: Int): Unit =

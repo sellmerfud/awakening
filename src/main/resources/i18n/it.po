@@ -10,258 +10,258 @@ msgstr ""
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Enter travel destination die roll (1-2: Central Asia, 3-4: Iran, 5-6: Pakistan): "
-msgstr ""
+msgstr "Inserisci il tiro di dado per la destinazione del Travel (1-2: Central Asia, 3-4: Iran, 5-6: Pakistan): "
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Enter die roll (1-2: consider Pakistan, 3-4: Travel 1 cell to C. Asia, 5-6: GWOT travel): "
-msgstr ""
+msgstr "Inserisci il tiro di dado (1-2: valuta il Pakistan, 3-4: Travel di 1 cellula in C. Asia, 5-6: Travel GWOT): "
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Enter die roll (1-3 = GWOT travel): "
-msgstr ""
+msgstr "Inserisci il tiro di dado (1-3 = Travel GWOT): "
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\n{0} voluntary cadre removal"
-msgstr ""
+msgstr "\n{0}: rimozione volontaria di un cadre"
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nThe {0} chooses to end the TRUCE in {1}."
-msgstr ""
+msgstr "\nIl {0} decide di porre fine alla TRUCE in {1}."
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/USBot.scala
 msgid "\n{0} expends {1} from reserves.  Reserves now {2}"
-msgstr ""
+msgstr "\n{0} spende {1} dalle riserve.  Riserve ora: {2}"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\n{0} performs a Travel operation (from adjacent countries)"
-msgstr ""
+msgstr "\n{0} esegue un'operazione di Travel (dai paesi adiacenti)"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\nThe {0} Bot will evaluate the {1} associated event after performing operations."
-msgstr ""
+msgstr "\nIl Bot {0} valuterà l'evento associato {1} dopo aver eseguito le operazioni."
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\nThe {0} Bot will evaluate the {1} associated event before performing operations."
-msgstr ""
+msgstr "\nIl Bot {0} valuterà l'evento associato {1} prima di eseguire le operazioni."
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\nOps on the \"{0}\" card are added to {1} reserves."
-msgstr ""
+msgstr "\nLe Ops della carta \"{0}\" vengono aggiunte alle riserve {1}."
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\n{0} reserves are not empty so the \"{1}\" event does not trigger."
-msgstr ""
+msgstr "\nLe riserve {0} non sono vuote, quindi l'evento \"{1}\" non si attiva."
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Ops on the \"{0}\" card are removed from {1} reserves."
-msgstr ""
+msgstr "Le Ops della carta \"{0}\" vengono tolte dalle riserve {1}."
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\n%s event \"%s\" does not trigger. The event conditions are not satisfied. "
-msgstr ""
+msgstr "\nL'evento %s \"%s\" non si attiva. Le condizioni dell'evento non sono soddisfatte. "
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\nThe \"{0}\" event will not trigger because it could result in an immediate {1} victory."
-msgstr ""
+msgstr "\nL'evento \"{0}\" non si attiverà perché potrebbe causare una vittoria immediata del {1}."
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "There are no cells or cadres on the map."
-msgstr ""
+msgstr "Non ci sono cellule né cadre sulla mappa."
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "The {0} Bot cannot execute an operation until an event places a cell."
-msgstr ""
+msgstr "Il Bot {0} non può eseguire un'operazione finché un evento non piazza una cellula."
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "{0} adds Ops to reserves"
-msgstr ""
+msgstr "{0} aggiunge Ops alle riserve"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Enter die roll for Ferguson to cancel event (1-3) to block: "
-msgstr ""
+msgstr "Inserisci il tiro di dado di Ferguson per annullare l'evento (1-3 per bloccarlo): "
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\n{0} performs a Recruit operation"
-msgstr ""
+msgstr "\n{0} esegue un'operazione di Recruit"
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} Recruit automatically succeeds in {1}"
-msgstr ""
+msgstr "{0} Recruit riesce automaticamente in {1}"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Enter die roll for recruit in {0}: "
-msgstr ""
+msgstr "Inserisci il tiro di dado per il Recruit in {0}: "
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 #: src/main/scala/awakening/cards/Card_048.scala
 msgid "succeeds"
-msgstr ""
+msgstr "riesce"
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 #: src/main/scala/awakening/cards/Card_048.scala
 msgid "fails"
-msgstr ""
+msgstr "fallisce"
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "{0} Recruit {1} in {2} with a roll of {3}"
-msgstr ""
+msgstr "{0} Recruit in {2}: {1} con un tiro di {3}"
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/cards/Card_048.scala
 msgid "{0} Bot with Potent Ideology places two cells for each success"
-msgstr ""
+msgstr "Il Bot {0} con Ideologia Potent piazza due cellule per ogni successo"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\n{0} performs a Travel operation"
-msgstr ""
+msgstr "\n{0} esegue un'operazione di Travel"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\n{0} performs a Travel operation to Poor/Unmarked Muslim countries"
-msgstr ""
+msgstr "\n{0} esegue un'operazione di Travel verso paesi musulmani Poor/Unmarked"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "where Major Jihad success is possible and with no Troops or Militia"
-msgstr ""
+msgstr "dove è possibile un successo di Major Jihad e senza Troops né Militia"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\n{0} performs a Plot operation"
-msgstr ""
+msgstr "\n{0} esegue un'operazione di Plot"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\n{0} performs a Minor Jihad operation"
-msgstr ""
+msgstr "\n{0} esegue un'operazione di Minor Jihad"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\n{0} performs a Major Jihad operation"
-msgstr ""
+msgstr "\n{0} esegue un'operazione di Major Jihad"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "{0} Places cells in random Muslim countries"
-msgstr ""
+msgstr "{0} piazza cellule in paesi musulmani casuali"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "When there are no cells on the map, the Enhanced Bot places cells using"
-msgstr ""
+msgstr "Quando non ci sono cellule sulla mappa, il Bot Enhanced piazza cellule usando"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "available Ops randomly in Muslim countries using the following priorites:"
-msgstr ""
+msgstr "le Ops disponibili a caso nei paesi musulmani con le seguenti priorità:"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Islamist Rule, Poor, Unmarked.  (max 1 cell per country)"
-msgstr ""
+msgstr "Islamist Rule, Poor, Unmarked.  (massimo 1 cellula per paese)"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Plot in the United States"
-msgstr ""
+msgstr "Radicalization: Plot negli United States"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Travel to Untested Non-Muslim countries"
-msgstr ""
+msgstr "Radicalization: Travel verso paesi non musulmani Untested"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Plot in Soft Non-Muslim countries"
-msgstr ""
+msgstr "Radicalization: Plot in paesi non musulmani Soft"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Recruit in a Muslim country with a cadre"
-msgstr ""
+msgstr "Radicalization: Recruit in un paese musulmano con un cadre"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\n{0} attempts to recruit a cell into {1}"
-msgstr ""
+msgstr "\n{0} tenta di reclutare una cellula in {1}"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Recruit is automatically successful in {0}"
-msgstr ""
+msgstr "Il Recruit riesce automaticamente in {0}"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Recruit {0} in {1} with a roll of {2}"
-msgstr ""
+msgstr "Recruit in {1}: {0} con un tiro di {2}"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Add to reserves"
-msgstr ""
+msgstr "Radicalization: aggiunta alle riserve"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Recruit"
-msgstr ""
+msgstr "Radicalization: Recruit"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "{0} attempts to recruit a cell into {1}"
-msgstr ""
+msgstr "{0} tenta di reclutare una cellula in {1}"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Travel to the United States"
-msgstr ""
+msgstr "Radicalization: Travel verso gli United States"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Travel 1 adjacent cell to the United States"
-msgstr ""
+msgstr "Radicalization: Travel di 1 cellula adiacente verso gli United States"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\nRadicalization: Minor Jihad"
-msgstr ""
+msgstr "\nRadicalization: Minor Jihad"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Plot"
-msgstr ""
+msgstr "Radicalization: Plot"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Adjacent Travel to Good Muslim countries with no troops"
-msgstr ""
+msgstr "Radicalization: Travel adiacente verso paesi musulmani Good senza truppe"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Travel to Major Jihad Priority country ({0})"
-msgstr ""
+msgstr "Radicalization: Travel verso il paese prioritario per la Major Jihad ({0})"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "Radicalization: Adjacent Travel to non-Good country when Biometrics/GTMO is active"
-msgstr ""
+msgstr "Radicalization: Travel adiacente verso un paese non Good quando Biometrics/GTMO è attivo"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "{0} performs Radicalization with {1}"
-msgstr ""
+msgstr "{0} esegue la Radicalization con {1}"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "(Can add up to {0} from reserve)"
-msgstr ""
+msgstr "(Si possono aggiungere fino a {0} dalla riserva)"
 
 #: src/main/scala/awakening/JihadistBot.scala
 msgid "\nThe {0} does not perform any action."
-msgstr ""
+msgstr "\nIl {0} non esegue alcuna azione."
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/USBot.scala
 msgid "unused Op"
-msgstr ""
+msgstr "Op non usata"
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/USBot.scala
 msgid "unused Ops"
-msgstr ""
+msgstr "Ops non usate"
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Op"
-msgstr ""
+msgstr "Op"
 
 #: src/main/scala/awakening/JihadistBot.scala
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Ops"
-msgstr ""
+msgstr "Ops"
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Enter die roll: "
-msgstr ""
+msgstr "Inserisci il tiro di dado: "
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "Standard rules"
@@ -778,7 +778,7 @@ msgstr ""
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 #: src/main/scala/awakening/cards/Card_048.scala
 #: src/main/scala/awakening/cards/Card_062.scala
-#: ... (38 more)
+#: ... (39 more)
 msgid "Choose one:"
 msgstr ""
 
@@ -834,14 +834,6 @@ msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
 msgid "\nDo you want to select Sadr? (y/n) "
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "Which cell:tr"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid ", List((1, 0) -> "
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
@@ -2958,11 +2950,7 @@ msgid "{0} associated events are never triggered during the {1} turn."
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "\nSelect enhanced {0} Bot difficulty level:tr"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid ", choices, delim = "
+msgid "\nSelect enhanced {0} Bot difficulty level:"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
@@ -3803,11 +3791,7 @@ msgid "Specify where to put the cells:"
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid "1 cell in {0} (place or skip): tr"
-msgstr ""
-
-#: src/main/scala/awakening/LabyrinthAwakening.scala
-msgid ", Seq("
+msgid "1 cell in {0} (place or skip): "
 msgstr ""
 
 #: src/main/scala/awakening/LabyrinthAwakening.scala
@@ -6728,14 +6712,6 @@ msgstr ""
 
 #: src/main/scala/awakening/cards/Card_211.scala
 msgid "\nNone of the candidate countries can take awakening/reactions markers."
-msgstr ""
-
-#: src/main/scala/awakening/cards/Card_211.scala
-msgid "Choose one:tr"
-msgstr ""
-
-#: src/main/scala/awakening/cards/Card_211.scala
-msgid ", orderedChoices).head, askSimpleMenu(tr"
 msgstr ""
 
 #: src/main/scala/awakening/cards/Card_211.scala
