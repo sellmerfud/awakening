@@ -710,7 +710,7 @@ object LabyrinthAwakening {
 
   def plotsToStrings(plots: List[Plot], visible: Boolean = true): List[String] =
     (plots.size, visible) match {
-      case (0, _)     => List("none")
+      case (0, _)     => List(tr"none")
       case (n, false) => List(amountOf(n, "hidden plot"))
       case (_, true)  => plots.sorted.map(_.name)
     }
@@ -2319,7 +2319,7 @@ object LabyrinthAwakening {
         yield (tr"${m.name} (${c.name})")
       summary.addSeq(wrap(tr"Event markers   : ", markers.map(_.name) ::: countryMarkerNames))
       summary.addSeq(wrap(tr"Lapsing         : ", eventsLapsing.sorted))
-      summary.add(tr"1st plot        : ${firstPlotEntry.map(_.toString).getOrElse("none")}")
+      summary.add(tr"1st plot        : ${firstPlotEntry.map(_.toString).getOrElse(tr"none")}")
       summary
     }
 
@@ -4595,7 +4595,7 @@ object LabyrinthAwakening {
     var first = true
     if (stringValues.isEmpty) {
       if (showNone)
-        s.append("none")
+        s.append(tr"none")
     }
     else {
       val margin = " " * prefix.length
@@ -4646,7 +4646,7 @@ object LabyrinthAwakening {
 
     if (values.isEmpty) {
       if (showNone)
-        Seq("none")
+        Seq(tr"none")
       else
         Seq.empty
     }
@@ -6202,7 +6202,7 @@ object LabyrinthAwakening {
     moveTroops(source, dest, numTroops)
     val m = game.getMuslim(source)
     if (m.aidMarkers > 0)
-      log(tr"Remove aid marker${if (m.aidMarkers > 1) "s" else ""} from ${m.name}", Color.MapPieces)
+      log(if (m.aidMarkers > 1) tr"Remove aid markers from ${m.name}" else tr"Remove aid marker from ${m.name}", Color.MapPieces)
     if (!m.besiegedRegime)
       log(tr"Add besieged regime marker to ${m.name}", Color.MapPieces)
     game = game.updateCountry(m.copy(aidMarkers = 0,besiegedRegime = true))
@@ -7367,15 +7367,12 @@ object LabyrinthAwakening {
         Pieces(activeCells = num)
       else
         Pieces(sleeperCells = num)
-      val (travel, become) = if (num == 1)
-        ("travels", "becomes")
-      else
-         ("travel", "become")
 
       assert(from.pieces.contains(movers), s"moveCellsBetweenCountries(): $fromName does not contain: $movers")
 
       if (fromName == toName)
-        log(tr"$movers in $fromName $travel in place and $become $arrivers", Color.MapPieces)
+        log(if (num == 1) tr"$movers in $fromName travels in place and becomes $arrivers"
+            else tr"$movers in $fromName travel in place and become $arrivers", Color.MapPieces)
       else
         log(tr"Move $movers from $fromName to $toName as $arrivers", Color.MapPieces)
 
@@ -7732,7 +7729,7 @@ object LabyrinthAwakening {
   def increaseFunding(amount: Int): Unit = {
     if (amount > 0) {
       val newValue = (game.funding + amount) min MaxFunding
-      val prefix = if (newValue == game.funding) s"remains" else s"now"
+      val prefix = if (newValue == game.funding) tr"remains" else tr"now"
       game = game.copy(funding = newValue)
       log(tr"+$amount to funding ($prefix $newValue)", Color.MapMarker)
     }
@@ -7741,7 +7738,7 @@ object LabyrinthAwakening {
   def decreaseFunding(amount: Int): Unit = {
     if (amount > 0) {
       val newValue = (game.funding - amount) max 1
-      val prefix = if (newValue == game.funding) s"remains" else s"now"
+      val prefix = if (newValue == game.funding) tr"remains" else tr"now"
       game = game.copy(funding = newValue)
       log(tr"-$amount to funding ($prefix $newValue)", Color.MapMarker)
     }
@@ -7750,7 +7747,7 @@ object LabyrinthAwakening {
   def increasePrestige(amount: Int): Unit = {
     if (amount > 0) {
       val newValue = (game.prestige + amount) min MaxPrestige
-      val prefix = if (newValue == game.prestige) s"remains" else s"now"
+      val prefix = if (newValue == game.prestige) tr"remains" else tr"now"
       game = game.copy(prestige = newValue)
       log(tr"+$amount to prestige ($prefix $newValue)", Color.MapMarker)
     }
@@ -7759,7 +7756,7 @@ object LabyrinthAwakening {
   def decreasePrestige(amount: Int): Unit = {
     if (amount > 0) {
       val newValue = (game.prestige - amount) max 1
-      val prefix = if (newValue == game.prestige) s"remains" else s"now"
+      val prefix = if (newValue == game.prestige) tr"remains" else tr"now"
       game = game.copy(prestige = newValue)
       log(tr"-$amount to prestige ($prefix $newValue)", Color.MapMarker)
     }
