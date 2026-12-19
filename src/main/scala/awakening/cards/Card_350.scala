@@ -112,7 +112,7 @@ override
   def executeEvent(role: Role): Unit = {
     val target = role match {
       case _ if isHuman(role) =>
-        askCountry("Which country: ", getCandidates)
+        askCountry(tr"Which country: ", getCandidates)
 
       case US if getLastCellCandidate.nonEmpty =>
         getLastCellCandidate.get
@@ -129,7 +129,7 @@ override
       if (m.totalCells > 0 && m.totalTroopsAndMilitia > 0) {
         val ((cell, sadr), usUnit) = role match {
           case _ if isHuman(role) =>
-            (askCells(target, 1, role == US), askTroopOrMilitia("Remove which US piece:", target))
+            (askCells(target, 1, role == US), askTroopOrMilitia(tr"Remove which US piece:", target))
           case US =>
           (USBot.chooseCellsToRemove(target, 1), USBot.chooseTroopOrMilitiaToRemove(target))
           case Jihadist =>

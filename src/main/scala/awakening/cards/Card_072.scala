@@ -99,6 +99,6 @@ object Card_072 extends Card(72, "Opium", Jihadist, 2, NoRemove, NoLapsing, NoAu
         declareCaliphate(Afghanistan)
     }
     else
-      log("There are no cells available, the event has no effect.", Color.Event)
+      log(tr"There are no cells available, the event has no effect.", Color.Event)
   }
 }

@@ -73,20 +73,20 @@ object Card_288 extends Card(288, "Soldiers of the Caliphate", Jihadist, 1, NoRe
   def botWillPlayEvent(role: Role): Boolean = true
 
   val resultMsgs = Vector(
-    "Place a Cell in the US",
-    "Place a level 1 Plot in a random Schengen country",
-    "Place a random Reaction marker",
-    "Set the posture of a Fair non-Muslim country",
-    "Remove an Aid marker",
-    "Place a Besieged Regime marker",
+    tr"Place a Cell in the US",
+    tr"Place a level 1 Plot in a random Schengen country",
+    tr"Place a random Reaction marker",
+    tr"Set the posture of a Fair non-Muslim country",
+    tr"Remove an Aid marker",
+    tr"Place a Besieged Regime marker",
   )
   // Carry out the event for the given role.
   // forTrigger will be true if the event was triggered during the human player's turn
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    val die = getDieRoll(s"Enter event die roll: ")
-    log(s"\nDie roll: $die - ${resultMsgs(die - 1)}", Color.Event)
+    val die = getDieRoll(tr"Enter event die roll: ")
+    log(tr"\nDie roll: $die - ${resultMsgs(die - 1)}", Color.Event)
 
     die match {
       case 1 =>
@@ -95,7 +95,7 @@ object Card_288 extends Card(288, "Soldiers of the Caliphate", Jihadist, 1, NoRe
           addSleeperCellsToCountry(UnitedStates, 1)
         }
         else
-          log("\nThere are no cells on the funding track.", Color.Event)
+          log(tr"\nThere are no cells on the funding track.", Color.Event)
 
       case 2 =>
         if (game.availablePlots.contains(Plot1)) {
@@ -104,7 +104,7 @@ object Card_288 extends Card(288, "Soldiers of the Caliphate", Jihadist, 1, NoRe
           addAvailablePlotToCountry(target, Plot1, visible = true)
         }
         else
-          log("\nThere are no available level 1 plots.", Color.Event)
+          log(tr"\nThere are no available level 1 plots.", Color.Event)
 
       case 3 =>
           def convergenceTarget: String = 
@@ -120,7 +120,7 @@ object Card_288 extends Card(288, "Soldiers of the Caliphate", Jihadist, 1, NoRe
         val candidates = countryNames(game.nonMuslims.filter(_.isFair))
         if (candidates.nonEmpty) {
           val (target, posture) = if (isHuman(role)) {
-            val name = askCountry("Set the posture of which Fair country: ", candidates)
+            val name = askCountry(tr"Set the posture of which Fair country: ", candidates)
             (name, askPosture(name))
           }
           else
@@ -130,13 +130,13 @@ object Card_288 extends Card(288, "Soldiers of the Caliphate", Jihadist, 1, NoRe
           setCountryPosture(target, posture)
         }
         else
-          log("\nThere are no Fair Non-Muslim countries.", Color.Event)
+          log(tr"\nThere are no Fair Non-Muslim countries.", Color.Event)
 
       case 5 =>
         val candidates = countryNames(game.muslims.filter(m => !m.truce && m.aidMarkers > 0))
         if (candidates.nonEmpty) {
           val target = if (isHuman(role))
-            askCountry("Remove Aid marker from which country: ", candidates)
+            askCountry(tr"Remove Aid marker from which country: ", candidates)
           else
             JihadistBot.markerTarget(candidates).get
 
@@ -144,13 +144,13 @@ object Card_288 extends Card(288, "Soldiers of the Caliphate", Jihadist, 1, NoRe
           removeAidMarker(target)
         }
         else
-          log("\nThere are no Aid markers that can be removed.", Color.Event)
+          log(tr"\nThere are no Aid markers that can be removed.", Color.Event)
 
       case _ => // 6
         val candidates = countryNames(game.muslims.filter(m => !m.truce && m.canTakeBesiegedRegimeMarker))
         if (candidates.nonEmpty) {
           val target = if (isHuman(role))
-            askCountry("Place a Besieged Regime marker in which country: ", candidates)
+            askCountry(tr"Place a Besieged Regime marker in which country: ", candidates)
           else
             JihadistBot.markerTarget(candidates).get
 
@@ -158,7 +158,7 @@ object Card_288 extends Card(288, "Soldiers of the Caliphate", Jihadist, 1, NoRe
           addBesiegedRegimeMarker(target)
         }
         else
-          log("\nThere are no countries that can take a Besieged Regime marker.", Color.Event) // Not likely
+          log(tr"\nThere are no countries that can take a Besieged Regime marker.", Color.Event) // Not likely
     }
   }
 }

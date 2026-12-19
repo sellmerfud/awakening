@@ -72,7 +72,7 @@ object Card_059 extends Card(59, "Amerithrax", Jihadist, 2, NoRemove, NoLapsing,
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    displayLine(s"\nYou ($US) must discard your highest-value US associated card (if any)", Color.Info)
+    displayLine(tr"\nYou ($US) must discard your highest-value US associated card (if any)", Color.Info)
     askCardBeingDiscarded(US, assocRequired = Set(US), allowNone = true)
   }
 }

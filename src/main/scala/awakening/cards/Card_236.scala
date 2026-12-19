@@ -117,7 +117,7 @@ object Card_236 extends Card(236, "Oil Price Spike", Unassociated, 3, NoRemove, 
         type CardFilter = JihadistBot.Filter[Card]
         val assocPriorities = List(
           new JihadistBot.Filter[Card] {
-            val desc = "Jihadist Associated"
+            val desc = tr"Jihadist Associated"
             def filter(cards: List[Card]): List[Card] = cards.filter(_.association == Jihadist)
           },
           new JihadistBot.Filter[Card] {
@@ -125,13 +125,13 @@ object Card_236 extends Card(236, "Oil Price Spike", Unassociated, 3, NoRemove, 
             def filter(cards: List[Card]): List[Card] = cards.filter(_.association == Unassociated)
           },
           new JihadistBot.Filter[Card] {
-            val desc = "US Associated"
+            val desc = tr"US Associated"
             def filter(cards: List[Card]): List[Card] = cards.filter(_.association == US)
           },
         )
         val opsPriorities = List(
           new JihadistBot.Filter[Card] {
-            val desc = "Highest Ops"
+            val desc = tr"Highest Ops"
             def filter(cards: List[Card]): List[Card] = {
               val high = cards.map(_.printedOps).max
               cards.filter(card => card.printedOps == high)
@@ -153,12 +153,12 @@ object Card_236 extends Card(236, "Oil Price Spike", Unassociated, 3, NoRemove, 
 
     cardNum.foreach { cardNum =>
       val cardDisplay = deck(cardNum).numAndName
-      log(s"\n$role Bot selects $cardDisplay", Color.Event)
+      log(tr"\n$role Bot selects $cardDisplay", Color.Event)
       if (processCardDrawn(role, cardNum, cardLocation(cardNum).get)) {
         if (role == Jihadist && game.botEnhancements)
-          log(s"\nShuffle $cardDisplay into the $role Bot's hand", Color.Info)
+          log(tr"\nShuffle $cardDisplay into the $role Bot's hand", Color.Info)
           else
-          log(s"\nPlace $cardDisplay on top of the $role Bot's hand", Color.Info)
+          log(tr"\nPlace $cardDisplay on top of the $role Bot's hand", Color.Info)
       }
     }
   }
@@ -220,13 +220,13 @@ object Card_236 extends Card(236, "Oil Price Spike", Unassociated, 3, NoRemove, 
         askCardDrawnFromDiscardOrBox(role, prohibited = Set(117, 118, 236))
           .foreach { cardNum =>
             val cardDisplay = deck(cardNum).numAndName
-            log(s"\n$role selects $cardDisplay", Color.Event)
-            displayLine(s"\nAdd $cardDisplay to your ($role) hand", Color.Info)
+            log(tr"\n$role selects $cardDisplay", Color.Event)
+            displayLine(tr"\nAdd $cardDisplay to your ($role) hand", Color.Info)
           }
     }
     else
       botCardDraw(role)
 
-    log("\nThe Resource value of each Oil Exporter is increased by 1 for the rest of the turn.", Color.Event)
+    log(tr"\nThe Resource value of each Oil Exporter is increased by 1 for the rest of the turn.", Color.Event)
   }
 }

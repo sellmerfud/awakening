@@ -77,8 +77,8 @@ object Card_355 extends Card(355, "Fake News", Unassociated, 3, NoRemove, Lapsin
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    log("\nThe next non-Automatic event card played by either player will be cancelled.", Color.Event)
-    log("These cards may be played for OPs.", Color.Event)
+    log(tr"\nThe next non-Automatic event card played by either player will be cancelled.", Color.Event)
+    log(tr"These cards may be played for OPs.", Color.Event)
     log()
     setTrumpTweetsOFF()
   }

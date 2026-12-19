@@ -79,17 +79,17 @@ object Card_039 extends Card(39, "Libyan WMD", US, 3, Remove, NoLapsing, NoAutoT
     addEventMarkersToCountry(Libya, LibyanWMD)
     val sources = game.regimeChangeSourcesFor(Libya)
     if (sources.isEmpty) {
-      log("You cannot perform a Regime Change in Libya now, because")
-      log("there are not 6 troops available for the operation")
+      log(tr"You cannot perform a Regime Change in Libya now, because")
+      log(tr"there are not 6 troops available for the operation")
     }
-    else if (askYorN("Do you wish to perform a Regime Change in Libya now? (y/n) ")) {
+    else if (askYorN(tr"Do you wish to perform a Regime Change in Libya now? (y/n) ")) {
       log()
-      log(s"$US performs a Regime Change operation")
+      log(tr"$US performs a Regime Change operation")
       log(separator())
-      val source    = askCountry("Deploy troops from: ", sources)
+      val source    = askCountry(tr"Deploy troops from: ", sources)
       val maxTroops = if (source == "track") game.troopsAvailable
                       else game.getCountry(source).maxDeployFrom
-      val numTroops = askInt("How many troops: ", 6, maxTroops)
+      val numTroops = askInt(tr"How many troops: ", 6, maxTroops)
       performRegimeChange(source, Libya, numTroops)
     }
   }

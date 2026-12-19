@@ -79,23 +79,23 @@ object Card_044 extends Card(44, "Renditions", US, 3, NoRemove, NoLapsing, NoAut
         humanDisrupt(3)
       addGlobalEventMarker(Renditions)
       if (hasCardInHand(Jihadist)) {      
-        log(s"Discard the top card of the $Jihadist Bot's hand.", Color.Event)
+        log(tr"Discard the top card of the $Jihadist Bot's hand.", Color.Event)
         askCardsDiscarded(Jihadist, 1)
       }
       else
-        log(s"The $Jihadist has no card to discard.", Color.Event)
+        log(tr"The $Jihadist has no card to discard.", Color.Event)
     }
     else {
       val target  = USBot.disruptTarget(game.disruptTargets(3)) foreach { target =>
-        log(s"$US performs a Disrupt operation in $target")
+        log(tr"$US performs a Disrupt operation in $target")
         performDisrupt(target)
       }
       addGlobalEventMarker(Renditions)
       if (hasCardInHand(Jihadist)) {      
-        log(s"$US (you) must discard a random card from your hand")
+        log(tr"$US (you) must discard a random card from your hand")
         askCardsDiscarded(Jihadist, 1)
       }
       else
-        log(s"The $Jihadist has no card to discard.", Color.Event)
+        log(tr"The $Jihadist has no card to discard.", Color.Event)
     }
 }

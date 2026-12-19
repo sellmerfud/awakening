@@ -83,7 +83,7 @@ object Card_109 extends Card(109, "Tora Bora", Unassociated, 2, Remove, NoLapsin
   override
   def executeEvent(role: Role): Unit = {
     val (name, (cells, sadr)) = if (isHuman(role)) {
-      val name = askCountry("Select a Regime Change country with 2+ cells: ", getCandidates)
+      val name = askCountry(tr"Select a Regime Change country with 2+ cells: ", getCandidates)
       (name, askCells(name, 2, sleeperFocus = role == US))
     }
     else if (role == US) {
@@ -100,16 +100,16 @@ object Card_109 extends Card(109, "Tora Bora", Unassociated, 2, Remove, NoLapsin
     addEventTarget(name)
     removeCellsFromCountry(name, cells, sadr, addCadre = true)
     rollPrestige()
-    log(s"\nThe $role player draws a card.", Color.Event)
+    log(tr"\nThe $role player draws a card.", Color.Event)
     askCardDrawnFromDrawPile(role)
       .map(deck(_))
       .foreach { cardDisplay =>
         if (isHuman(role))
-          log(s"\nAdd $cardDisplay to your hand.", Color.Event)
+          log(tr"\nAdd $cardDisplay to your hand.", Color.Event)
         else if (role == Jihadist && game.botEnhancements)
-          log(s"\nShuffle $cardDisplay into the $role Bot's hand.", Color.Event)
+          log(tr"\nShuffle $cardDisplay into the $role Bot's hand.", Color.Event)
         else
-          log(s"\nPlace $cardDisplay on top of the $role Bot's hand.", Color.Event)
+          log(tr"\nPlace $cardDisplay on top of the $role Bot's hand.", Color.Event)
       }
   }
 }

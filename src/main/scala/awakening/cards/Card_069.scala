@@ -77,22 +77,22 @@ object Card_069 extends Card(69, "Kazakh Strain", Jihadist, 2, Remove, NoLapsing
   override
   def executeEvent(role: Role): Unit = {
     addEventTarget(CentralAsia)
-    val die = getDieRoll("Enter event die roll: ", Some(role))
+    val die = getDieRoll(tr"Enter event die roll: ", Some(role))
     val success = if (game.getMuslim(CentralAsia).isIslamistRule)
       true
     else {
       val ok = die <= game.getCountry(CentralAsia).governance
-      log(s"Die roll: $die - ${if (ok) "Success" else "Failure"}", Color.Event)
+      log(tr"Die roll: $die - ${if (ok) tr"Success" else tr"Failure"}", Color.Event)
       ok
     }
 
     if (success) {
-      log(s"\nThe Kazakh Strain WMD plot is now available", Color.Event)
+      log(tr"\nThe Kazakh Strain WMD plot is now available", Color.Event)
       addRemovedWMDToAvailable(1)
     }
     else {
       val (cell, sadr) = if (isHuman(role)) {
-        displayLine("\nYou must remove a cell", Color.Event)
+        displayLine(tr"\nYou must remove a cell", Color.Event)
         askCells(CentralAsia, 1, sleeperFocus = false)
       }
       else

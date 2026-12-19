@@ -101,10 +101,10 @@ object Card_315 extends Card(315, "Khashoggi Crisis", Jihadist, 3, Remove, NoLap
       case object Shift extends Choice
       case object Prestige extends Choice
       val choices = List(
-        choice(!saudiTruce, Shift, "Shift alignment of Saudi Arabia toward Adversary"),
-        choice(true, Prestige, "Decrease prestige by 2"),
+        choice(!saudiTruce, Shift, tr"Shift alignment of Saudi Arabia toward Adversary"),
+        choice(true, Prestige, tr"Decrease prestige by 2"),
       ).flatten
-      askMenu("Choose one:", choices).head match {
+      askMenu(tr"Choose one:", choices).head match {
         case Shift    => shiftAlignmentRight(SaudiArabia)
         case Prestige => decreasePrestige(2)
       }

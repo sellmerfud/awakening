@@ -79,7 +79,7 @@ object Card_084 extends Card(84, "Leak", Jihadist, 3, NoRemove, NoLapsing, NoAut
     val marker = if (markers.size == 1)
       markers.head
     else if (isHuman(role))
-      askSimpleMenu(s"Block which marker:", markers)
+      askSimpleMenu(tr"Block which marker:", markers)
     else if (game.botEnhancements) {
       val markerPriorities = List(EnhancedMeasures, Wiretapping, Renditions)
       markerPriorities
@@ -104,10 +104,10 @@ object Card_084 extends Card(84, "Leak", Jihadist, 3, NoRemove, NoLapsing, NoAut
     log()
     val candidates = countryNames(game.muslims.filter(m => !m.truce && m.isAlly))
     if (candidates.isEmpty)
-      log("There are no Ally Muslim countries.  Shift not possible.", Color.Event)
+      log(tr"There are no Ally Muslim countries.  Shift not possible.", Color.Event)
     else {
       val name = if (isHuman(role))
-        askCountry("Select Ally Muslim country: ", candidates)
+        askCountry(tr"Select Ally Muslim country: ", candidates)
       else
         JihadistBot.alignGovTarget(candidates).get
       addEventTarget(name)

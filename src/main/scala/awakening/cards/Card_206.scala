@@ -90,14 +90,14 @@ object Card_206 extends Card(206, "Friday of Anger", Unassociated, 1, NoRemove, 
     val action = role match {
       case _ if isHuman(role) =>
         val choices = List(
-          choice(getAwakeCandidates.nonEmpty, Awakening, "Place awakening marker"),
-          choice(getReactCandidates.nonEmpty, Reaction, "Place reaction marker"),
+          choice(getAwakeCandidates.nonEmpty, Awakening, tr"Place awakening marker"),
+          choice(getReactCandidates.nonEmpty, Reaction, tr"Place reaction marker"),
         ).flatten
         val orderedChoices = if (role == US)
           choices
         else
           choices.reverse
-        askMenu("Choose one:", orderedChoices).head
+        askMenu(tr"Choose one:", orderedChoices).head
 
       case US => Awakening
       case Jihadist => Reaction
@@ -106,9 +106,9 @@ object Card_206 extends Card(206, "Friday of Anger", Unassociated, 1, NoRemove, 
 
     val (target, placmentAction) = action match {
       case Awakening if isHuman(role) =>
-        (askCountry("Place awakening marker in which country? ", getAwakeCandidates), addAwakeningMarker _)
+        (askCountry(tr"Place awakening marker in which country? ", getAwakeCandidates), addAwakeningMarker _)
       case Reaction if isHuman(role) =>
-        (askCountry("Place reaction marker in which country? ", getReactCandidates), addReactionMarker _)
+        (askCountry(tr"Place reaction marker in which country? ", getReactCandidates), addReactionMarker _)
       case Awakening =>
         (USBot.markerAlignGovTarget(getAwakeCandidates).get, addAwakeningMarker _)
       case Reaction =>

@@ -82,14 +82,14 @@ object Card_223 extends Card(223, "Iranian Elections", Unassociated, 2, Remove, 
   override
   def executeEvent(role: Role): Unit = {
     val choices = List(
-      (addReactionMarker _, addAwakeningMarker _) -> "Place 2 reaction markers and 1 awakening marker",
-      (addAwakeningMarker _, addReactionMarker _) -> "Place 2 awakening markers and 1 reaction marker")
+      (addReactionMarker _, addAwakeningMarker _) -> tr"Place 2 reaction markers and 1 awakening marker",
+      (addAwakeningMarker _, addReactionMarker _) -> tr"Place 2 awakening markers and 1 reaction marker")
     val orderedChoices = if (role == Jihadist) choices else choices.reverse
 
     addEventTarget(Iran)
     flipIranToShiaMixMuslim()
     val (primaryPlacement, otherPlacement) = role match {
-      case _ if isHuman(role) => askMenu("Choose one:", orderedChoices).head
+      case _ if isHuman(role) => askMenu(tr"Choose one:", orderedChoices).head
       case US => (addAwakeningMarker _, addReactionMarker _)
       case Jihadist => (addReactionMarker _, addAwakeningMarker _)
     }

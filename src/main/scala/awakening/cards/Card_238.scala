@@ -97,7 +97,7 @@ object Card_238 extends Card(238, "Revolution", Unassociated, 3, NoRemove, NoLap
     // See Event Instructions table
     val name = role match {
       case _ if isHuman(role) =>
-        askCountry("Select country: ", getCandidates)
+        askCountry(tr"Select country: ", getCandidates)
 
       case US =>
         USBot.revolutionTarget(getCandidates).get

@@ -82,6 +82,6 @@ object Card_177 extends Card(177, "Gaza Rockets", Jihadist, 2, NoRemove, NoLapsi
       decreaseFunding(1)
     }
     else
-      log("\nNo level 1 Plots available are funding at 1. The event has no effect.", Color.Event)
+      log(tr"\nNo level 1 Plots available are funding at 1. The event has no effect.", Color.Event)
   }
 }

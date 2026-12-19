@@ -80,22 +80,22 @@ object Card_034 extends Card(34, "Enhanced Measures", US, 3, NoRemove, NoLapsing
       humanDisrupt(3)
       addGlobalEventMarker(EnhancedMeasures)
       if (hasCardInHand(Jihadist)) {
-        log(s"Take the top card of the $Jihadist Bot's hand", Color.Event)
+        log(tr"Take the top card of the $Jihadist Bot's hand", Color.Event)
         askCardDrawnFromOpponent(role)
       }
       else
-        log(s"The $Jihadist Bot's hand is empty so no card is drawn.", Color.Event)
+        log(tr"The $Jihadist Bot's hand is empty so no card is drawn.", Color.Event)
     }
     else {
       val target  = USBot.disruptTarget(game disruptTargets 3).get
-      log(s"$US performs a Disrupt operation in $target")
+      log(tr"$US performs a Disrupt operation in $target")
       performDisrupt(target)
       addGlobalEventMarker(EnhancedMeasures)
       if (hasCardInHand(Jihadist)) {
-        log(s"$Jihadist (you) must put a random card from your hand on top card of the $US Bot's hand")
-        askCardDrawnFromOpponent(role, optPrompt = Some(s"What is the card # of the card given: "))
+        log(tr"$Jihadist (you) must put a random card from your hand on top card of the $US Bot's hand")
+        askCardDrawnFromOpponent(role, optPrompt = Some(tr"What is the card # of the card given: "))
       }
       else
-        log(s"The $Jihadist Players's hand is empty so no card is drawn.", Color.Event)
+        log(tr"The $Jihadist Players's hand is empty so no card is drawn.", Color.Event)
     }    
 }

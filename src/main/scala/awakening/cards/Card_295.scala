@@ -75,10 +75,10 @@ object Card_295 extends Card(295, "Black Gold", Jihadist, 2, NoRemove, NoLapsing
   override
   def executeEvent(role: Role): Unit = {
     if (game.funding == MaxFunding)
-      log(s"\nJihadist funding is at $MaxFunding.  The event has no effect.", Color.Event)
+      log(tr"\nJihadist funding is at $MaxFunding.  The event has no effect.", Color.Event)
     else {
-      val die = getDieRoll(s"Enter event die roll: ")
-      log(s"\nDie roll for funding increase: $die", Color.Event)
+      val die = getDieRoll(tr"Enter event die roll: ")
+      log(tr"\nDie roll for funding increase: $die", Color.Event)
       increaseFunding((die + 1) / 2)
     }
   }

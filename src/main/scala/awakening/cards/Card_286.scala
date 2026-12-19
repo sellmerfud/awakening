@@ -77,7 +77,7 @@ object Card_286 extends Card(286, "Palestinian Peace", Jihadist, 1, NoRemove, No
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Place reaction marker in which country: ", getCandidates)
+      askCountry(tr"Place reaction marker in which country: ", getCandidates)
     else
       JihadistBot.markerTarget(getCandidates).get
 

@@ -78,7 +78,7 @@ object Card_144 extends Card(144, "Operation New Dawn", US, 2, NoRemove, NoLapsi
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Replace troops in which country: ", getCandidates)
+      askCountry(tr"Replace troops in which country: ", getCandidates)
     else {
       // The Bot picks Regime Change countries first,
       // then countries with Plots,

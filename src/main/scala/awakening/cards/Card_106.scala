@@ -90,7 +90,7 @@ object Card_106 extends Card(106, "Jaysh al-Mahdi", Unassociated, 2, NoRemove, N
   def executeEvent(role: Role): Unit = {
     if (role == US) {
       val (name, (cells, sadr)) = if (isHuman(role)) {
-        val name = askCountry("Select a Shia-Mix country with troops and cells: ", getCandidates)
+        val name = askCountry(tr"Select a Shia-Mix country with troops and cells: ", getCandidates)
         val num = 2 min game.getMuslim(name).totalCells
         (name, askCells(name, num, sleeperFocus = true))
       }
@@ -105,7 +105,7 @@ object Card_106 extends Card(106, "Jaysh al-Mahdi", Unassociated, 2, NoRemove, N
     else {  // Jihadist
       val enhPriorities = List(JihadistBot.HighestPrintedResourcePriority)
       val name = if (isHuman(role))
-        askCountry("Select a Shia-Mix country with troops and cells: ", getCandidates)
+        askCountry(tr"Select a Shia-Mix country with troops and cells: ", getCandidates)
       else if (game.botEnhancements)
         JihadistBot.topPriority(game.getCountries(getJihadistBotCandidates), enhPriorities)
           .map(_.name)
@@ -118,7 +118,7 @@ object Card_106 extends Card(106, "Jaysh al-Mahdi", Unassociated, 2, NoRemove, N
       if (target.isGood || target.isFair)
         worsenGovernance(name, 1, canShiftToIR = false)
       else
-        log("\nThe event has no effect.", Color.Event)
+        log(tr"\nThe event has no effect.", Color.Event)
     }
   }
 }

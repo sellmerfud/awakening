@@ -98,6 +98,6 @@ object Card_051 extends Card(51, "FREs", Jihadist, 1, NoRemove, NoLapsing, NoAut
         declareCaliphate(Iraq)
     }
     else
-      log("\nThere are no cells available to place in Iraq.", Color.Event)
+      log(tr"\nThere are no cells available to place in Iraq.", Color.Event)
   }
 }

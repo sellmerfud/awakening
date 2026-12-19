@@ -103,14 +103,14 @@ object Card_335 extends Card(335, "Rohingya Genocide", Unassociated, 1, NoRemove
     case object Posture extends Choice
     case object Cell extends Choice
     val choices = List(
-      choice(true,                    Posture, "Set posture of India or Thailand"),
-      choice(game.cellsAvailable > 0, Cell,    "Place a Cell in India or Thailand")
+      choice(true,                    Posture, tr"Set posture of India or Thailand"),
+      choice(game.cellsAvailable > 0, Cell,    tr"Place a Cell in India or Thailand")
     ).flatten
 
     val (action, target, posture) = role match {
       case _ if isHuman(role) =>
-        val action = askMenu("Choose one:", choices).head
-        val name = askCountry("Which country: ", Countries)
+        val action = askMenu(tr"Choose one:", choices).head
+        val name = askCountry(tr"Which country: ", Countries)
         val posture = if (action == Posture)
           askPosture(name)
         else

@@ -87,7 +87,7 @@ object Card_094 extends Card(94, "The door of Itjihad was closed", Jihadist, 3, 
   override
   def executeEvent(role: Role): Unit = {
         val name = if (isHuman(role))
-          askCountry("Select country to worsen governance: ", getCandidates)
+          askCountry(tr"Select country to worsen governance: ", getCandidates)
         else
           JihadistBot.alignGovTarget(getCandidates).get
 

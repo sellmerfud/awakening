@@ -88,7 +88,7 @@ object Card_341 extends Card(341, "Gulen Movement", Unassociated, 2, NoRemove, N
   def executeEvent(role: Role): Unit = {
     addGlobalEventMarker(GulenMovement)
     if (underTruce(Turkey))
-      log(s"\nCannot modify $Turkey because it is under TRUCE.", Color.Event)
+      log(tr"\nCannot modify $Turkey because it is under TRUCE.", Color.Event)
     else {
       addEventTarget(Turkey)
   
@@ -98,13 +98,13 @@ object Card_341 extends Card(341, "Gulen Movement", Unassociated, 2, NoRemove, N
         // Jihadist
         val maxNum = 2 min game.cellsAvailable
         val num = if (isHuman(role))
-          askInt("Place how many cells", 0, maxNum, Some(maxNum))
+          askInt(tr"Place how many cells", 0, maxNum, Some(maxNum))
         else
           maxNum
         addSleeperCellsToCountry(Turkey, num)
       }
       else
-        log("\nThere are no available cells to place in Turkey.", Color.Event)
+        log(tr"\nThere are no available cells to place in Turkey.", Color.Event)
     }
   }
 }

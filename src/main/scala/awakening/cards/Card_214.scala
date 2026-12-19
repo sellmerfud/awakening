@@ -85,7 +85,7 @@ object Card_214 extends Card(214, "3 Cups of Tea", Unassociated, 2, NoRemove, No
     if (isEffective(role)) {
       if (getCandidates.nonEmpty) {
         val name = role match {
-          case _ if isHuman(role) => askCountry("Select unmarked Muslim country: ", getCandidates)
+          case _ if isHuman(role) => askCountry(tr"Select unmarked Muslim country: ", getCandidates)
           case US => USBot.markerAlignGovTarget(getCandidates).get
           case Jihadist => JihadistBot.markerTarget(getCandidates).get
         }
@@ -100,6 +100,6 @@ object Card_214 extends Card(214, "3 Cups of Tea", Unassociated, 2, NoRemove, No
         addGlobalEventMarker(ThreeCupsOfTea)
     }
     else
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
   }
 }

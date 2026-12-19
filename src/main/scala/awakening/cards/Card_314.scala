@@ -212,18 +212,18 @@ object Card_314 extends Card(314, "Jihadist African Safari", Jihadist, 3, Remove
             case object CellChoice extends Choice
             case object PlotChoice extends Choice
             val choices = List(
-              choice(cellsRemaining > 0, CellChoice, "Place a Cell"),
-              choice(plots.nonEmpty,     PlotChoice, "Place a Plot")
+              choice(cellsRemaining > 0, CellChoice, tr"Place a Cell"),
+              choice(plots.nonEmpty,     PlotChoice, tr"Place a Plot")
             ).flatten
             println()
 
-            askMenu(s"${ordinal(actionNum)} action:", choices).head match {
+            askMenu(tr"${ordinal(actionNum)} action:", choices).head match {
               case CellChoice =>
-                val target = askCountry("Place a cell in which country: ", candidates)
+                val target = askCountry(tr"Place a cell in which country: ", candidates)
                 EventAction(target, Left(Cell)) :: nextAction(actionNum + 1, cellsRemaining - 1, plots, candidates.filterNot(_ == target))
 
               case PlotChoice =>
-                val target = askCountry("Place a plot in which country: ", candidates)
+                val target = askCountry(tr"Place a plot in which country: ", candidates)
                 val plot   = askPlots(plots, 1).head
                 val index  = plots.indexOf(plot)
                 val others = plots.take(index) ::: plots.drop(index + 1)
@@ -250,6 +250,6 @@ object Card_314 extends Card(314, "Jihadist African Safari", Jihadist, 3, Remove
       }
     }
     else
-      log("\nThere are no available cells or plots. The event has no effect.", Color.Event)
+      log(tr"\nThere are no available cells or plots. The event has no effect.", Color.Event)
   }
 }

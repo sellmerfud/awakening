@@ -87,7 +87,7 @@ object Card_171 extends Card(171, "Abu Ghraib Jail Break", Jihadist, 2, Remove, 
       addActiveCellsToCountry(Iraq, 1)
     }
     else
-      log("\nThere are no cells available to place in Iraq.", Color.Event)
+      log(tr"\nThere are no cells available to place in Iraq.", Color.Event)
     addReactionMarker(Iraq)
     decreasePrestige(1)
   }

@@ -75,6 +75,6 @@ object Card_114 extends Card(114, "GTMO", Unassociated, 3, NoRemove, Lapsing, No
   override
   def executeEvent(role: Role): Unit = {
     rollPrestige()
-    log("\nNo recruit operations or Detainee Release for the rest of this turn.", Color.Event)
+    log(tr"\nNo recruit operations or Detainee Release for the rest of this turn.", Color.Event)
   }
 }

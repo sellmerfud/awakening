@@ -85,7 +85,7 @@ object Card_191 extends Card(191, "Muslim Brotherhood", Jihadist, 3, Remove, NoL
       addReactionMarker(Egypt)
     }
     else
-      log("Egypt cannot currently take a reaction marker.", Color.Event)
+      log(tr"Egypt cannot currently take a reaction marker.", Color.Event)
 
     val other2 = getCandidates match {
       case c::Nil =>

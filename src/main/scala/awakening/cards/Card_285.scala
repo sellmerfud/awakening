@@ -83,12 +83,12 @@ object Card_285 extends Card(285, "Mohamed Morsi Supporters", Jihadist, 1, Remov
   override
   def executeEvent(role: Role): Unit = {
     if (lapsingEventInPlay(ArabWinter))
-      log(s"\nReaction markers cannot be place due to [Arab Winter]", Color.Event)
+      log(tr"\nReaction markers cannot be place due to [Arab Winter]", Color.Event)
     else if (getCandidates.isEmpty)
-      log(s"\nThere are no valid target countries.  The event has no effect.", Color.Event)
+      log(tr"\nThere are no valid target countries.  The event has no effect.", Color.Event)
     else {
       val target = if (isHuman(role))
-        askCountry("Place reaction marker in which country: ", getCandidates)
+        askCountry(tr"Place reaction marker in which country: ", getCandidates)
       else
         JihadistBot.markerTarget(getCandidates).get
   

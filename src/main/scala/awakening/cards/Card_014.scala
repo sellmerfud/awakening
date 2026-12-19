@@ -76,17 +76,17 @@ object Card_014 extends Card(14, "Covert Action", US, 2, NoRemove, NoLapsing, No
   override
   def executeEvent(role: Role): Unit = {
     val name = if (isHuman(role))
-      askCountry("Select country: ", getCandidates)
+      askCountry(tr"Select country: ", getCandidates)
     else
       USBot.markerAlignGovTarget(getCandidates).get
     addEventTarget(name)
-    val die = getDieRoll("Enter event die roll: ", Some(role))
+    val die = getDieRoll(tr"Enter event die roll: ", Some(role))
     val success = die > 3
     if (success) {
-      log(s"Die roll: $die - Success!", Color.Event)
+      log(tr"Die roll: $die - Success!", Color.Event)
       shiftAlignmentLeft(name)
     }
     else
-      log(s"Die roll: $die - Failure!", Color.Event)
+      log(tr"Die roll: $die - Failure!", Color.Event)
   }
 }

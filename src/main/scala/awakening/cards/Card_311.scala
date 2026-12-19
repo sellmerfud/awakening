@@ -87,13 +87,13 @@ object Card_311 extends Card(311, "Gaza Border Protests", Jihadist, 3, NoRemove,
     flipAllSleepersCells(Israel)
 
     if (maxPlots == 1 && numCells > 2)
-      displayLine("\nPlace any available plot in Israel", Color.Event)
+      displayLine(tr"\nPlace any available plot in Israel", Color.Event)
     else if (maxPlots == 1)
-      displayLine(s"\nPlace an available plot with level <= ${numCells} in Israel", Color.Event)
+      displayLine(tr"\nPlace an available plot with level <= ${numCells} in Israel", Color.Event)
     else if (numCells == 1)
-      displayLine(s"\nPlace and available level 1 plot in Israel", Color.Event)
+      displayLine(tr"\nPlace and available level 1 plot in Israel", Color.Event)
     else
-      displayLine(s"\nPlace up to 2 plots with combined levels <= ${numCells} in Israel", Color.Event)
+      displayLine(tr"\nPlace up to 2 plots with combined levels <= ${numCells} in Israel", Color.Event)
 
     val plots = if (isHuman(role)) {
       def nextPlot(numLeft: Int, plotSum: Int, remainingPlots: List[Plot]): List[Plot] = {

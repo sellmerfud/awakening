@@ -73,7 +73,7 @@ object Card_120 extends Card(120, "US Election", Unassociated, 3, NoRemove, NoLa
   override
   def executeEvent(role: Role): Unit = {
     if (lapsingEventInPlay(USConsulateAttacked)) {
-      log("\nUS Consulate Attacked event is lapsing", Color.Event)
+      log(tr"\nUS Consulate Attacked event is lapsing", Color.Event)
       setUSPosture(oppositePosture(game.usPosture))
     }
     else

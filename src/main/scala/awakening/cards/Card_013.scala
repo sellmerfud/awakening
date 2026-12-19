@@ -87,7 +87,7 @@ object Card_013 extends Card(13, "Anbar Awakening", US, 2, NoRemove, NoLapsing, 
   def executeEvent(role: Role): Unit = {
     if (getAidCandidates.nonEmpty) {
       val name = if (isHuman(role))
-        askCountry("Select country: ", getCandidates)
+        askCountry(tr"Select country: ", getCandidates)
       else
         USBot.markerAlignGovTarget(getCandidates).get
       

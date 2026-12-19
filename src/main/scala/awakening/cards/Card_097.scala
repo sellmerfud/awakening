@@ -73,22 +73,22 @@ object Card_097 extends Card(97, "Fatwa", Unassociated, 1, NoRemove, NoLapsing, 
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    val prompt = ("\nWhat is the card# of the card that was drawn: (blank if none) ")
+    val prompt = (tr"\nWhat is the card# of the card that was drawn: (blank if none) ")
 
     // When played by the Enh Bot there may be a second
     // card cached...
     returnAnyEnhJihadistBotSecondCardToHand()
         
-    log(s"\nTake the top card of the ${game.botRole} Bot's hand.", Color.Event)
+    log(tr"\nTake the top card of the ${game.botRole} Bot's hand.", Color.Event)
     val cannotGive = askCardDrawnFromOpponent(game.humanRole).toSet
     
     if (role == Jihadist && game.botEnhancements) {
-      log("\nTake a random card from your hand (not including the one you just took)", Color.Event)
-      log(s"and shuffle it into the $role Bot's hand.", Color.Event)
+      log(tr"\nTake a random card from your hand (not including the one you just took)", Color.Event)
+      log(tr"and shuffle it into the $role Bot's hand.", Color.Event)
     }
     else {
-      log("\nTake a random card from your hand (not including the one you just took)", Color.Event)
-      log(s"and place it on top card of the $role Bot's hand.", Color.Event)
+      log(tr"\nTake a random card from your hand (not including the one you just took)", Color.Event)
+      log(tr"and place it on top card of the $role Bot's hand.", Color.Event)
     }
     
     askCardDrawnFromOpponent(game.botRole, except = cannotGive)

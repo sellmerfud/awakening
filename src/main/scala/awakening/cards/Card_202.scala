@@ -113,33 +113,33 @@ object Card_202 extends Card(202, "Cyber Warfare", Unassociated, 1, NoRemove, No
       game.reserves.us
     val cadres = game.hasCountry(_.hasCadre)
     val choices = List(
-      choice(resValue > 0,                   Reserves,   s"Steal opponent's ${amountOf(resValue,"reserve Op")}"),
-      choice(true,                           Posture,     "Set the posture of China, Russia, or India"),
-      choice(true,                           PlaceCadre,  "Place a cadre"),
-      choice(removeCadreCandidates.nonEmpty, RemoveCadre, "Remove a cadre")
+      choice(resValue > 0,                   Reserves,   tr"Steal opponent's ${amountOf(resValue,"reserve Op")}"),
+      choice(true,                           Posture,     tr"Set the posture of China, Russia, or India"),
+      choice(true,                           PlaceCadre,  tr"Place a cadre"),
+      choice(removeCadreCandidates.nonEmpty, RemoveCadre, tr"Remove a cadre")
     ).flatten
 
     if (isHuman(role)) {
-      askMenu("Choose one:", choices).head match {
+      askMenu(tr"Choose one:", choices).head match {
         case Reserves =>
           clearReserves(role.opponent)
           addToReserves(role, resValue)
 
         case Posture =>
-          val name = askCountry("Set the posture of which country? ", PostureCountries)
+          val name = askCountry(tr"Set the posture of which country? ", PostureCountries)
           val posture = askPosture(name)
           addEventTarget(name)
           setCountryPosture(name, posture)
 
         case PlaceCadre =>
           val candidates = countryNames(game.countries.filter(!_.truce))
-          val name = askCountry("Place a cadre in which country? ", candidates)
+          val name = askCountry(tr"Place a cadre in which country? ", candidates)
           addEventTarget(name)
           addCadreToCountry(name)
 
         case RemoveCadre =>
           val candidates = countryNames(removeCadreCandidates)
-          val name = askCountry("Remove cadre from which country? ", candidates)
+          val name = askCountry(tr"Remove cadre from which country? ", candidates)
           addEventTarget(name)
           removeCadresFromCountry(name, 1)
       }

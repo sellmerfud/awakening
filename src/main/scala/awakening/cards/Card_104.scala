@@ -124,7 +124,7 @@ object Card_104 extends Card(104, "Iran", Unassociated, 2, NoRemove, NoLapsing, 
   def executeEvent(role: Role): Unit = role match {
     case US if isHuman(role) =>
       val iranHasCell = game.getCountry(Iran).totalCells > 0
-      val target = askCountry("Select a Shia-Mix country: ", shixMixCandidates)
+      val target = askCountry(tr"Select a Shia-Mix country: ", shixMixCandidates)
       val targetHasCell = game.getCountry(target).totalCells > 0
       addEventTarget(target)
       testCountry(target)  // Event specifically says to test
@@ -134,7 +134,7 @@ object Card_104 extends Card(104, "Iran", Unassociated, 2, NoRemove, NoLapsing, 
         case (false, false) => ""
         case _ =>
           val choices = List(target -> target, Iran -> Iran)
-          askMenu("Remove cell from:", choices).head
+          askMenu(tr"Remove cell from:", choices).head
       }
 
       if (removeCellFrom != "") {
@@ -142,7 +142,7 @@ object Card_104 extends Card(104, "Iran", Unassociated, 2, NoRemove, NoLapsing, 
         removeCellsFromCountry(removeCellFrom, cell, sadr, addCadre = true)
       }
       else
-        log(s"\nThere is no cell to remove in either $target or $Iran.", Color.Event)
+        log(tr"\nThere is no cell to remove in either $target or $Iran.", Color.Event)
 
     case US if getBotCellCandidates.nonEmpty => // Bot
         val name = USBot.disruptPriority(getBotCellCandidates).get
@@ -152,11 +152,11 @@ object Card_104 extends Card(104, "Iran", Unassociated, 2, NoRemove, NoLapsing, 
         removeCellsFromCountry(name, cell, sadr, addCadre = true)
 
     case US => // Should never get here!
-      log("\nThere are cells in Shia-Mix countries or in Iran.  The event has no effect.", Color.Event)
+      log(tr"\nThere are cells in Shia-Mix countries or in Iran.  The event has no effect.", Color.Event)
 
     case Jihadist =>
       val name = if (isHuman(role))
-        askCountry("Select a Shia-Mix country: ", shixMixCandidates)
+        askCountry(tr"Select a Shia-Mix country: ", shixMixCandidates)
       else if (game.botEnhancements)
         jihadEnhBotTarget(getBotJihadCandidates).get
       else

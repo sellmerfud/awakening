@@ -20,6 +20,13 @@
 # newer version.
 
 
+# Language used for the text displayed by the program.
+# Must be one of:
+#  en (English, the default), it (Italian)
+# Commands that you type, as well as card, country and scenario names,
+# are always in English.
+language =
+
 # Name of the scenario to play
 # Must be one of:
 #  LetsRoll, YouCanCallMeAl, Anaconda, MissionAccomplished

@@ -87,24 +87,24 @@ object Card_227 extends Card(227, "Popular Support", Unassociated, 2, NoRemove, 
     case object Awakening extends Choice
     case object Reaction extends Choice
     val choices = List(
-      choice(getAwakeningCandidates.nonEmpty, Awakening, "Add awakening markers"),
-      choice(getReactionCandidates.nonEmpty, Reaction, "Add reaction markers"),
+      choice(getAwakeningCandidates.nonEmpty, Awakening, tr"Add awakening markers"),
+      choice(getReactionCandidates.nonEmpty, Reaction, tr"Add reaction markers"),
     ).flatten
     val orderedChoices = if (role == US) choices else choices.reverse
     val (target, adjacent, placmentAction) = role match {
       case _ if isHuman(role) =>
-        val markerType = askMenu("Choose one:", orderedChoices).head
+        val markerType = askMenu(tr"Choose one:", orderedChoices).head
         val (candidates, function) = markerType match {
           case Awakening => (getAwakeningCandidates, addAwakeningMarker _)
           case Reaction  => (getReactionCandidates, addReactionMarker _)
         }
-        val name = askCountry(s"Select country with $markerType marker: ", candidates)
+        val name = askCountry(tr"Select country with $markerType marker: ", candidates)
         val adjacent = getAdjCandidates(name) match {
           case Nil =>
-            displayLine(s"\nNo countries adjacent to $name can take $markerType markers.", Color.Event)
+            displayLine(tr"\nNo countries adjacent to $name can take $markerType markers.", Color.Event)
             None
           case candidates =>
-            Some(askCountry("Select an adjacent Muslim country: ", candidates))
+            Some(askCountry(tr"Select an adjacent Muslim country: ", candidates))
         }
         (name, adjacent, function)
 

@@ -86,6 +86,6 @@ object Card_083 extends Card(83, "Kashmir", Jihadist, 3, NoRemove, NoLapsing, No
     if (game.cellsAvailable > 0)
       addSleeperCellsToCountry(Pakistan, 1)
     else
-      log(s"There are no cells available to place in $Pakistan", Color.Event)
+      log(tr"There are no cells available to place in $Pakistan", Color.Event)
   }
 }

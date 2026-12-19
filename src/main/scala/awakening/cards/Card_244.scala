@@ -82,12 +82,12 @@ object Card_244 extends Card(244, "Foreign Internal Defense", US, 1, NoRemove, N
   override
   def executeEvent(role: Role): Unit = {
     if (game.militiaAvailable == 0)
-      log("\nThere are no available militia to place on the map. The event has no effect.", Color.Event)
+      log(tr"\nThere are no available militia to place on the map. The event has no effect.", Color.Event)
     else if (getCandidates.isEmpty)
-      log("\nThere are canidate countries that can take a militia. The event has no effect.", Color.Event)
+      log(tr"\nThere are canidate countries that can take a militia. The event has no effect.", Color.Event)
     else {
       val target = if (isHuman(role))
-        askCountry(s"Select country to place militia: ", getCandidates)
+        askCountry(tr"Select country to place militia: ", getCandidates)
       else
         USBot.deployToPriority(getCandidates).get
 

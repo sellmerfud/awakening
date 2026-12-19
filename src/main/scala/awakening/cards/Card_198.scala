@@ -111,15 +111,15 @@ object Card_198 extends Card(198, "US Atrocities", Jihadist, 3, NoRemove, NoLaps
     )
 
     if (getAlignCandidates.isEmpty && getPostureCandidates.isEmpty && game.prestige == 1)
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
     else {
       val alignTarget = getAlignCandidates match {
         case Nil =>
-          log("\nThere are no qualifiying countries that can be shifted to adversary.", Color.Event)
+          log(tr"\nThere are no qualifiying countries that can be shifted to adversary.", Color.Event)
           None
 
         case candidates if isHuman(role) =>
-          Some(askCountry(s"Select country for alignment shift: ", candidates))
+          Some(askCountry(tr"Select country for alignment shift: ", candidates))
 
         case candidates if game.botEnhancements =>
           JihadistBot.topPriority(game.getMuslims(candidates), enhBotMuslimPriorities)
@@ -131,11 +131,11 @@ object Card_198 extends Card(198, "US Atrocities", Jihadist, 3, NoRemove, NoLaps
 
       val postureTarget = getPostureCandidates match {
         case Nil =>
-          log("\nThere are no unmarked non-Schengen countries.", Color.Event)
+          log(tr"\nThere are no unmarked non-Schengen countries.", Color.Event)
           None
 
         case candidates if isHuman(role) =>
-          val name = askCountry(s"Select posture of which country: ", candidates)
+          val name = askCountry(tr"Select posture of which country: ", candidates)
           val posture = askPosture(name)
           Some((name, posture))
 

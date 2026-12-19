@@ -86,8 +86,8 @@ object Card_131 extends Card(131, "Arab Spring Fallout", US, 2, NoRemove, NoLaps
     val targets = if (candidates.size <= 2)
       candidates
     else if (isHuman(role)) {
-      val first  = askCountry("Select first country: ", candidates)
-      val second = askCountry("Select second country: ", candidates.filterNot(_ == first))
+      val first  = askCountry(tr"Select first country: ", candidates)
+      val second = askCountry(tr"Select second country: ", candidates.filterNot(_ == first))
       first::second::Nil
     }
     else

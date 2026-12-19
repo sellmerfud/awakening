@@ -77,6 +77,6 @@ object Card_068 extends Card(68, "Jemaah Islamiya", Jihadist, 2, NoRemove, NoLap
       addSleeperCellsToCountry(IndonesiaMalaysia, 2 min game.cellsAvailable)
     }
     else
-      log(s"\nThere are no available cells. The event has no effect.", Color.Event)
+      log(tr"\nThere are no available cells. The event has no effect.", Color.Event)
   }
 }

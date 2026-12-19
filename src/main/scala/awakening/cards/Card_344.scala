@@ -86,16 +86,16 @@ object Card_344 extends Card(344, "Media Manipulation", Unassociated, 2, NoRemov
     def choices(target: String) = {
       val m = game.getMuslim(target)
       val list = List(
-        choice(!m.isAlly, shiftAlignmentLeft _, "Shift aligment toward Ally."),
-        choice(!m.isAdversary, shiftAlignmentRight _, "Shift aligment toward Adversary."),
+        choice(!m.isAlly, shiftAlignmentLeft _, tr"Shift aligment toward Ally."),
+        choice(!m.isAdversary, shiftAlignmentRight _, tr"Shift aligment toward Adversary."),
         ).flatten
       if (role == US) list else list.reverse
     }
 
     val (target, shiftAction) = role match {
       case _ if isHuman(role) =>
-        val name = askCountry("Which country: ", getCandidates)
-        val action = askMenu("Choose one:", choices(name)).head
+        val name = askCountry(tr"Which country: ", getCandidates)
+        val action = askMenu(tr"Choose one:", choices(name)).head
         (name, action)
         
       case US =>

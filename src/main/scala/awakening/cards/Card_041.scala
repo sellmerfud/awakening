@@ -81,7 +81,7 @@ object Card_041 extends Card(41, "NATO", US, 3, NoRemove, NoLapsing, NoAutoTrigg
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Select country for NATO: ", getCandidates)
+      askCountry(tr"Select country for NATO: ", getCandidates)
     else
       USBot.deployToPriority(getCandidates).get
     val currentNatoLocation = game.muslims
@@ -92,7 +92,7 @@ object Card_041 extends Card(41, "NATO", US, 3, NoRemove, NoLapsing, NoAutoTrigg
     addAidMarker(target)
     currentNatoLocation match {
       case Some(`target`) =>
-        log(s"NATO marker remains in $target")
+        log(tr"NATO marker remains in $target")
       case Some(current) =>
         removeEventMarkersFromCountry(current, NATO)
         addEventMarkersToCountry(target, NATO)

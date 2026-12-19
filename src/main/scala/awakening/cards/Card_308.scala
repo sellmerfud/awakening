@@ -88,13 +88,13 @@ object Card_308 extends Card(308, "Battle of Marawi City", Jihadist, 3, Remove, 
     if (game.cellsAvailable > 0)
       addActiveCellsToCountry(Philippines, 1)
     else
-      log(s"\nThere are no cells available to place in $Philippines", Color.Event)
+      log(tr"\nThere are no cells available to place in $Philippines", Color.Event)
 
     plot match {
       case Some(p) =>
         addAvailablePlotToCountry(Philippines, p)
       case None =>
-        log(s"\nThere are no plots available to place in $Philippines", Color.Event)
+        log(tr"\nThere are no plots available to place in $Philippines", Color.Event)
     }
   }
 }

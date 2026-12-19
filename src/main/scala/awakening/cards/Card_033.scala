@@ -83,6 +83,6 @@ object Card_033 extends Card(33, "Benazir Bhutto", US, 3, Remove, NoLapsing, NoA
     if (game.getMuslim(Pakistan).isPoor)
       setGovernance(Pakistan, Fair)
     addEventMarkersToCountry(Pakistan, BenazirBhutto)
-    log("No jihad allowed in Pakistan while \"Benazir Bhutto is in effect\"")
+    log(tr"No jihad allowed in Pakistan while \"Benazir Bhutto is in effect\"")
   }
 }

@@ -74,8 +74,8 @@ object Card_354 extends Card(354, "Election Meddling", Unassociated, 3, NoRemove
   def executeEvent(role: Role): Unit = {
     val drm = game.getNonMuslim(Russia).posture match {
       case PostureUntested => None
-      case Hard            => Some((1, "Russia Hard"))
-      case Soft            => Some((-1, "Russia Soft"))
+      case Hard            => Some((1, tr"Russia Hard"))
+      case Soft            => Some((-1, tr"Russia Soft"))
     }
     rollUSPosture(drm.toList)
     logWorldPosture()

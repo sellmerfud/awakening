@@ -176,17 +176,17 @@ object Card_353 extends Card(353, "Bowling Green Massacre", Unassociated, 3, NoR
     case object Marker extends Choice
     case object Lapsing extends Choice
     val eventTypechoices = List(
-      choice(markerChoices.nonEmpty, Marker,  "Remove an event marker"),
-      choice(lapsingChoices.nonEmpty, Lapsing, "Remove a lapsing card")
+      choice(markerChoices.nonEmpty, Marker,  tr"Remove an event marker"),
+      choice(lapsingChoices.nonEmpty, Lapsing, tr"Remove a lapsing card")
     ).flatten
 
     // Left: marker name, Right: Lapsing card number
     val eventSelection: Either[EventMarker, Int] = if (isHuman(role)) {
-      askMenu("Choose one:", eventTypechoices).head match {
+      askMenu(tr"Choose one:", eventTypechoices).head match {
         case Marker =>
-          Left(askMenu("Remove which event marker:", markerChoices).head)
+          Left(askMenu(tr"Remove which event marker:", markerChoices).head)
         case Lapsing =>
-          Right(askMenu[Int]("Remove which lapsing card: ", lapsingChoices).head)
+          Right(askMenu[Int](tr"Remove which lapsing card: ", lapsingChoices).head)
       }
     }
     else if (role == Jihadist && game.botEnhancements && enhJihadBotPriorityEvent.nonEmpty)
@@ -208,7 +208,7 @@ object Card_353 extends Card(353, "Bowling Green Massacre", Unassociated, 3, NoR
         // Advisors marker can exist in multiple countries
         val target = countryNames(game.countries.filter(hasCountryMarker(marker))) match {
           case single::Nil => single
-          case candidates if isHuman(role) => askCountry(s"""Remove "$marker" from which country: """, candidates)
+          case candidates if isHuman(role) => askCountry(tr"""Remove "$marker" from which country: """, candidates)
           case candidates => JihadistBot.troopsMilitiaTarget(candidates).get
         }
         addEventTarget(target)
@@ -218,16 +218,16 @@ object Card_353 extends Card(353, "Bowling Green Massacre", Unassociated, 3, NoR
         removeLapsingEvent(lapsingCardNum)
     }
 
-    log(s"\n$role player draws a card.", Color.Event)
+    log(tr"\n$role player draws a card.", Color.Event)
     askCardDrawnFromDrawPile(role)
       .map(deck(_).numAndName)
       .foreach { cardDisplay =>
         if (isHuman(role))
-          log(s"\nAdd $cardDisplay to your ($role) hand.", Color.Event)
+          log(tr"\nAdd $cardDisplay to your ($role) hand.", Color.Event)
         else if (game.botEnhancements)
-          log(s"\nShuffle $cardDisplay into the $role Bot's hand of cards.", Color.Event)
+          log(tr"\nShuffle $cardDisplay into the $role Bot's hand of cards.", Color.Event)
         else
-          log(s"\nPlace $cardDisplay on top of the $role Bot's hand of cards.", Color.Event)
+          log(tr"\nPlace $cardDisplay on top of the $role Bot's hand of cards.", Color.Event)
       }
   }
 }

@@ -104,7 +104,7 @@ object Card_293 extends Card(293, "Attempted Coup", Jihadist, 2, NoRemove, NoLap
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Place which country into Civil War: ", getCandidates)
+      askCountry(tr"Place which country into Civil War: ", getCandidates)
     else
       getEnhBotPreferred match {
         // When triggered during US turn preferred candidates may be empty

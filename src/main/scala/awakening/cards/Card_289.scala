@@ -106,9 +106,9 @@ object Card_289 extends Card(289, "Strait of Hormuz", Jihadist, 1, NoRemove, Lap
   override
   def executeEvent(role: Role): Unit = {
     val gulf = countryNames(persianGulfExporters)
-    log(s"\nResource value of ${andList(gulf)}", Color.Event)
-    log("is decreased by 1 until the end of turn.", Color.Event)
-    log("\nResource value of all other oil exporters", Color.Event)
-    log("is increased by 1 until the end of turn.", Color.Event)
+    log(tr"\nResource value of ${andList(gulf)}", Color.Event)
+    log(tr"is decreased by 1 until the end of turn.", Color.Event)
+    log(tr"\nResource value of all other oil exporters", Color.Event)
+    log(tr"is increased by 1 until the end of turn.", Color.Event)
   }
 }

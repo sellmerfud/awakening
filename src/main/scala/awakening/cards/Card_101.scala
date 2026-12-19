@@ -87,7 +87,7 @@ object Card_101 extends Card(101, "Kosovo", Unassociated, 1, NoRemove, NoLapsing
   def executeEvent(role: Role): Unit = {
     addEventTarget(Serbia)
      if (game.prestige == MaxPrestige && game.getNonMuslim(Serbia).isOppositeUsPosture)
-      log("\nThe event has no effect.", Color.Event)
+      log(tr"\nThe event has no effect.", Color.Event)
     else {
       increasePrestige(1)
       setCountryPosture(Serbia, oppositePosture(game.usPosture))

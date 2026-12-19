@@ -78,14 +78,14 @@ object Card_199 extends Card(199, "US Consulate Attacked", Jihadist, 3, NoRemove
 
     if (hasCardInHand(US)) {
       if (isHuman(role))
-        log(s"\nDiscard the top card of the $US hand.", Color.Event)
+        log(tr"\nDiscard the top card of the $US hand.", Color.Event)
       else
-        log(s"\nYou ($US) must discard one random card.", Color.Event)
+        log(tr"\nYou ($US) must discard one random card.", Color.Event)
       askCardsDiscarded(US, 1)
     }
     else
-      log(s"\nThe $US does not have a card to discard.", Color.Event)
+      log(tr"\nThe $US does not have a card to discard.", Color.Event)
 
-    log("\nIf US Elections is played later this turn, US Posture switches automatically", Color.Event)
+    log(tr"\nIf US Elections is played later this turn, US Posture switches automatically", Color.Event)
   }
 }

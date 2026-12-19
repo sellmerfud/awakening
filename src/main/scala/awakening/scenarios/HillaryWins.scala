@@ -79,7 +79,7 @@ object HillaryWins extends Scenario {
     val second = getAwakeningTarget(Some(first))
     
     
-    log("\nAs part of setup we place an Awakening marker in two different random Muslim countries")
+    log(tr"\nAs part of setup we place an Awakening marker in two different random Muslim countries")
     log(separator())
     for (name <- List(first, second)) {
       testCountry(name)

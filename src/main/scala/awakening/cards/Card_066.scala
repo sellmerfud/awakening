@@ -81,6 +81,6 @@ object Card_066 extends Card(66, "Homegrown", Jihadist, 2, NoRemove, NoLapsing, 
       addSleeperCellsToCountry(UnitedKingdom, 1)
     }
     else
-      log(s"\nThere are no available cells on the track.  The event has no effect.", Color.Event)
+      log(tr"\nThere are no available cells on the track.  The event has no effect.", Color.Event)
   }
 }

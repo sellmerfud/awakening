@@ -50,6 +50,17 @@ import FUtil.Pathname
 
 object LabyrinthAwakening {
 
+  // Translation of the text displayed to the user. (See I18n.scala)
+  // Use tr"..." in place of s"..." for any text that is displayed.
+  implicit class TrInterpolator(val sc: StringContext) extends AnyVal {
+    def tr(args: Any*): String = I18n.interpolate(sc, args)
+  }
+  def tr(text: String): String = I18n.tr(text)
+  // Marks text for translation without translating it.  Use for text that
+  // is created before the language is selected or saved in the game file;
+  // translate it with tr() when it is displayed.
+  def N_(text: String): String = text
+
   lazy val SOFTWARE_VERSION: String = {
     def classLoader: ClassLoader =
       Thread.currentThread.getContextClassLoader match {
@@ -99,7 +110,7 @@ object LabyrinthAwakening {
   def dieRoll = nextInt(6) + 1
 
   // Prompt for a die roll value if so configured or just generate a random roll otherwise.
-  def getDieRoll(prompt: String = "Enter die roll: ", role: Option[Role] = None, allowAbort: Boolean = true): Int = {
+  def getDieRoll(prompt: String = tr"Enter die roll: ", role: Option[Role] = None, allowAbort: Boolean = true): Int = {
     if (game.manualDieRolls || (game.humanAutoRoll == false && role == Some(game.humanRole)))
       askOneOf(prompt, 1 to 6, allowAbort = allowAbort).map(_.toInt).get
     else
@@ -206,8 +217,9 @@ object LabyrinthAwakening {
     }
   }
 
+  // The description is translated when displayed.
   case class BotDifficulty(val order: Int, name: String, description: String) {
-    override def toString() = f"$name%-10s - $description"
+    override def toString() = f"$name%-10s - ${tr(description)}"
     val key = name.toLowerCase
   }
 
@@ -215,20 +227,20 @@ object LabyrinthAwakening {
   def isHuman(role: Role) = (role == game.humanRole)
 
   // US
-  val OffGuard  = BotDifficulty(1, "Off Guard", "Standard rules")
-  val Competent = BotDifficulty(2, "Competent", "Alert affects two plots in the same country")
-  val Adept     = BotDifficulty(3, "Adept"    , "Disrupt at two or more troops awards +2 prestige")
-  val Vigilant  = BotDifficulty(4, "Vigilant" , "No auto recruit in Regime Change or Civil War countries")
-  val Ruthless  = BotDifficulty(5, "Ruthless" , "US associated events trigger on first plot")
-  val NoMercy   = BotDifficulty(6, "NoMercy"  , "Ignore DRM penalty on War of Ideas")
+  val OffGuard  = BotDifficulty(1, "Off Guard", N_("Standard rules"))
+  val Competent = BotDifficulty(2, "Competent", N_("Alert affects two plots in the same country"))
+  val Adept     = BotDifficulty(3, "Adept"    , N_("Disrupt at two or more troops awards +2 prestige"))
+  val Vigilant  = BotDifficulty(4, "Vigilant" , N_("No auto recruit in Regime Change or Civil War countries"))
+  val Ruthless  = BotDifficulty(5, "Ruthless" , N_("US associated events trigger on first plot"))
+  val NoMercy   = BotDifficulty(6, "NoMercy"  , N_("Ignore DRM penalty on War of Ideas"))
 
   // Jihadist
-  val Muddled    = BotDifficulty(1, "Muddled"   , "Standard rules")
-  val Coherent   = BotDifficulty(2, "Coherent"  , "Ignore DRM penalty during Minor Jihad")
-  val Attractive = BotDifficulty(3, "Attractive", "Each successful plot places two available plot markers")
-  val Potent     = BotDifficulty(4, "Potent"    , "Each successful recruit places two available cells")
-  val Infectious = BotDifficulty(5, "Infectious", "US must play all cards")
-  val Virulent   = BotDifficulty(6, "Virulent"  , "Ignore all DRM penalties")
+  val Muddled    = BotDifficulty(1, "Muddled"   , N_("Standard rules"))
+  val Coherent   = BotDifficulty(2, "Coherent"  , N_("Ignore DRM penalty during Minor Jihad"))
+  val Attractive = BotDifficulty(3, "Attractive", N_("Each successful plot places two available plot markers"))
+  val Potent     = BotDifficulty(4, "Potent"    , N_("Each successful recruit places two available cells"))
+  val Infectious = BotDifficulty(5, "Infectious", N_("US must play all cards"))
+  val Virulent   = BotDifficulty(6, "Virulent"  , N_("Ignore all DRM penalties"))
 
   object BotDifficulty {
     implicit val BotDifficultyOrdering: Ordering[BotDifficulty] =
@@ -314,7 +326,7 @@ object LabyrinthAwakening {
   }
 
   case class PlotOnMap(plot: Plot, backlashed: Boolean = false) {
-    override def toString() = if (backlashed) s"${plot.name} (backlashed)" else plot.name
+    override def toString() = if (backlashed) tr"${plot.name} (backlashed)" else plot.name
   }
   implicit val PlotOnMapOrdering: Ordering[PlotOnMap] =
     Ordering.by { x: PlotOnMap => x.plot }
@@ -399,7 +411,7 @@ object LabyrinthAwakening {
     Good               -> "Good",
     Fair               -> "Fair",
     Poor               -> "Poor",
-    IslamistRule       -> "Islamist Rule")
+    IslamistRule       -> tr"Islamist Rule")
 
   val govFromString = Map(
    "Untested"      -> GovernanceUntested,
@@ -703,7 +715,7 @@ object LabyrinthAwakening {
 
   def plotsToStrings(plots: List[Plot], visible: Boolean = true): List[String] =
     (plots.size, visible) match {
-      case (0, _)     => List("none")
+      case (0, _)     => List(tr"none")
       case (n, false) => List(amountOf(n, "hidden plot"))
       case (_, true)  => plots.sorted.map(_.name)
     }
@@ -718,7 +730,7 @@ object LabyrinthAwakening {
     val lashed = plots count (_.backlashed)
     (plots.size, visible) match {
       case (0, _)                   => "none"
-      case (n, false) if lashed > 0 => s"${amountOf(n, "hidden plot")}, $lashed backlashed"
+      case (n, false) if lashed > 0 => tr"${amountOf(n, "hidden plot")}, $lashed backlashed"
       case (n, false)               => amountOf(n, "hidden plot")
       case (_, true)                => plots.sorted.map(_.toString).mkString(", ")
     }
@@ -957,9 +969,9 @@ object LabyrinthAwakening {
 
     def ops: Int = printedOps
 
-    def numAndName = s"#$number $cardName"
+    def numAndName = tr"#$number $cardName"
 
-    override def toString() = s"${numAndName} (${opsString(ops)})"
+    override def toString() = tr"${numAndName} (${opsString(ops)})"
 
     def eventIsPlayable(role: Role): Boolean =
       (association == Unassociated || association == role) && eventConditionsMet(role)
@@ -1020,9 +1032,9 @@ object LabyrinthAwakening {
 
     override def toString() = {
         addedCard match {
-        case None => s"$role plays ${cardNumAndName(cardNum)}"
-        case Some(SecondCard(num)) => s"$role plays ${cardNumAndName(cardNum)} and ${cardNumAndName(num)}"
-        case Some(AdditionalCard(num)) => s"$role plays ${cardNumAndName(cardNum)} with addtional ${cardNumAndName(num)}"
+        case None => tr"$role plays ${cardNumAndName(cardNum)}"
+        case Some(SecondCard(num)) => tr"$role plays ${cardNumAndName(cardNum)} and ${cardNumAndName(num)}"
+        case Some(AdditionalCard(num)) => tr"$role plays ${cardNumAndName(cardNum)} with addtional ${cardNumAndName(num)}"
       }
     }
   }
@@ -1031,34 +1043,34 @@ object LabyrinthAwakening {
     val role = US
     override def name = "PlayedReassessment"
     override def numCards = 2
-    override def toString() = s"$role plays ${cardNumAndName(card1)} and ${cardNumAndName(card2)} for reassessment"
+    override def toString() = tr"$role plays ${cardNumAndName(card1)} and ${cardNumAndName(card2)} for reassessment"
   }
 
   case class USDiscardedLastCard(cardNumber: Int) extends TurnAction {
     val role = US
     override def name = "USDiscardedLastCard"
-    override def toString() = s"$US discards last card ${cardNumAndName(cardNumber)}"
+    override def toString() = tr"$US discards last card ${cardNumAndName(cardNumber)}"
   }
 
   case class VoluntaryCadreRemoval(num: Int) extends TurnAction {
     override def name = "VoluntaryCadreRemoval"
-    override def toString() = s"Jihadist removes ${amountOf(num, "cadre")}"
+    override def toString() = tr"Jihadist removes ${amountOf(num, "cadre")}"
   }
 
   case class EndOfActionPhase(role: Role, phaseNum: Int, numPlots: Int) extends TurnAction {
     override def name = "EndOfActionPhase"
     override def toString() = {
       val suffix = role match {
-        case US => s", ${amountOf(numPlots, "unblocked plot")} resolved"
+        case US => tr", ${amountOf(numPlots, "unblocked plot")} resolved"
         case _ => ""
       }
-      s"End of ${ordinal(phaseNum)} $role action phase$suffix"
+      tr"End of ${ordinal(phaseNum)} $role action phase$suffix"
     }
   }
 
   case class AdjustmentMade(desc: String) extends TurnAction {
     override def name = "AdjustmentMade"
-    override def toString() = s"Adjustment: $desc"
+    override def toString() = tr"Adjustment: $desc"
   }
 
   object deck {
@@ -1192,7 +1204,7 @@ object LabyrinthAwakening {
     def singular        = name
     def plural          = s"${name}s"
 
-    override def toString() = plural
+    override def toString() = I18n.tr(plural)
   }
 
   object PieceType {
@@ -1265,7 +1277,7 @@ object LabyrinthAwakening {
       .map(t => amtPiece(totalOf(t), t))
 
     override def toString() =
-      if (isEmpty) "none"
+      if (isEmpty) tr"none"
       else descriptions.mkString(", ")
 
     // Return true of this Pieces instance contains at least all of the specified pieces.
@@ -1714,7 +1726,7 @@ object LabyrinthAwakening {
     }
     override def toString() = (cardNumber, discarded) match {
       case (0, true) => "(marker)" // Zero card number for 1st Plot box marker
-      case (n, true) => s"$display (marker)"
+      case (n, true) => tr"$display (marker)"
       case _ => display
     }
   }
@@ -1793,7 +1805,7 @@ object LabyrinthAwakening {
     saveName: String                     = "") {         // The name is not saved to disk it is set when the game is loaded
 
     def useExpansionRules   = currentMode == AwakeningMode || currentMode == ForeverWarMode
-    def scenarioNameDisplay = if (campaign) s"$scenarioName -- Campaign" else scenarioName
+    def scenarioNameDisplay = if (campaign) tr"$scenarioName -- Campaign" else scenarioName
 
     def botRole = if (humanRole == US) Jihadist else US
 
@@ -2182,10 +2194,10 @@ object LabyrinthAwakening {
     // --- Summaries --------------------------------------
     def actionSummary: Summary = {
       val summary = new Summary
-      summary.add(s"Actions this turn", Color.Info)
+      summary.add(tr"Actions this turn", Color.Info)
       summary.add(separator(char = '='), Color.Info)
       if (turnActions.isEmpty)
-        summary.add("none")
+        summary.add(tr"none")
       else {
         summary.addSeq(turnActions.reverse.map(_.toString))
       }
@@ -2194,57 +2206,57 @@ object LabyrinthAwakening {
 
     def scenarioSummary: Summary = {
       val summary = new Summary
-      summary.add(s"Scenario: ${scenarioNameDisplay}", Color.Info)
+      summary.add(tr"Scenario: ${scenarioNameDisplay}", Color.Info)
       summary.add(separator(char = '='), Color.Info)
-      summary.add(s"Game name   : ${saveName}")
-      summary.add(s"Game length : ${amountOf(game.gameLength, "deck")}")
+      summary.add(tr"Game name   : ${saveName}")
+      summary.add(tr"Game length : ${amountOf(game.gameLength, "deck")}")
       summary.add(separator())
-      summary.add(s"The Bot is playing the $botRole")
-      summary.add((if (botRole == US) "US Resolve" else "Jihadist Ideology"))
+      summary.add(tr"The Bot is playing the $botRole")
+      summary.add((if (botRole == US) tr"US Resolve" else tr"Jihadist Ideology"))
 
       for (difficulty <- botDifficulties)
-        summary.add(s"  $difficulty")
+        summary.add(tr"  $difficulty")
 
       if (scenarioNotes.nonEmpty) {
-        summary.add("")
-        summary.add("Scenario Notes:")
+        summary.add(tr"")
+        summary.add(tr"Scenario Notes:")
         summary.add(separator())
-        summary.addSeq(scenarioNotes)
+        summary.addSeq(scenarioNotes.map(tr))
       }
 
-      summary.add("")
-      summary.add("Options:")
+      summary.add(tr"")
+      summary.add(tr"Options:")
       summary.add(separator())
-      summary.add(s"Use Bot enhancements   : ${if (botEnhancements) "yes" else "no"}")
-      summary.add(s"Enhanced Bot difficulty: $enhBotDifficulty")
+      summary.add(tr"Use Bot enhancements   : ${yesOrNo(botEnhancements)}")
+      summary.add(tr"Enhanced Bot difficulty: $enhBotDifficulty")
       if (manualDieRolls)
-        summary.add(s"Manual die rolls       : ${if (manualDieRolls) "yes" else "no"}")
+        summary.add(tr"Manual die rolls       : ${yesOrNo(manualDieRolls)}")
       else
-        summary.add(s"Human auto roll        : ${if (humanAutoRoll) "yes" else "no"}")
-      summary.add(s"Bot logging            : ${if (botLogging) "yes" else "no"}")
-      summary.add(s"Ignore instant vicory  : ${if (ignoreVictory) "yes" else "no"}")
-      summary.add(s"Software version       : ${versionString}")
-      summary.add(s"Configuration file     : ${configPath.map(_.toString).getOrElse("None")}")
+        summary.add(tr"Human auto roll        : ${yesOrNo(humanAutoRoll)}")
+      summary.add(tr"Bot logging            : ${yesOrNo(botLogging)}")
+      summary.add(tr"Ignore instant vicory  : ${yesOrNo(ignoreVictory)}")
+      summary.add(tr"Software version       : ${versionString}")
+      summary.add(tr"Configuration file     : ${configPath.map(_.toString).getOrElse("None")}")
       summary
     }
 
     def scoringSummary: Summary = {
       val summary = new Summary
       val adjacency = humanRole match {
-        case Jihadist => if (islamistAdjacency) "with adjacency" else "without adjacency"
-        case US       => "adjacency not necessary"
+        case Jihadist => if (islamistAdjacency) tr"with adjacency" else tr"without adjacency"
+        case US       => tr"adjacency not necessary"
       }
-      summary.add("Current Score", Color.Info)
+      summary.add(tr"Current Score", Color.Info)
       summary.add(separator(char = '='), Color.Info)
-      summary.add(f"Good/Fair Countries   : $numGoodOrFair%2d | Good Resources   : $goodResources%2d")
-      summary.add(f"Poor/Islamic Countries: $numPoorOrIslamic%2d | Islamic Resources: $islamistResources%2d  ($adjacency)")
+      summary.add(tr"Good/Fair Countries   : ${f"$numGoodOrFair%2d"} | Good Resources   : ${f"$goodResources%2d"}")
+      summary.add(tr"Poor/Islamic Countries: ${f"$numPoorOrIslamic%2d"} | Islamic Resources: ${f"$islamistResources%2d"}  ($adjacency)")
       summary
     }
 
     def worldPostureDisplay = {
       val (worldPosture, level) = gwot
       val levelDisp = if (worldPosture == Even) "" else level.toString
-      s"$worldPosture $levelDisp"
+      tr"$worldPosture $levelDisp"
     }
 
     def statusSummary: Summary = {
@@ -2254,65 +2266,65 @@ object LabyrinthAwakening {
         .sortBy(_.name)
         .map(c => s"${c.name}:${c.pieces.totalCells}")
       val summary = new Summary
-      summary.add(s"Status", Color.Info)
+      summary.add(tr"Status", Color.Info)
       summary.add(separator(char = '='), Color.Info)
-      summary.add(s"Game mode       : $currentMode")
-      summary.add(s"Deck            : ${ordinal(deckNumber)} of $gameLength  (${amountOf(numCardsInDrawPile(), "card")} remaining)")
+      summary.add(tr"Game mode       : $currentMode")
+      summary.add(tr"Deck            : ${ordinal(deckNumber)} of $gameLength  (${amountOf(numCardsInDrawPile(), "card")} remaining)")
       summary.add(separator())
-      summary.add(f"US posture      : $usPosture | World posture     : ${worldPostureDisplay}  (GWOT penalty $gwotPenalty)")
-      summary.add(f"US prestige     : $prestige%2d   | Jihadist funding  : $funding%2d")
-      summary.add(f"US reserves     : ${reserves.us}%2d   | Jihadist reserves : ${reserves.jihadist}%2d")
-      summary.add(f"US cards        : ${cardsInHand.us}%2d   | Jihadist cards    : ${cardsInHand.jihadist}%2d")
+      summary.add(tr"US posture      : $usPosture | World posture     : ${worldPostureDisplay}  (GWOT penalty $gwotPenalty)")
+      summary.add(tr"US prestige     : ${f"$prestige%2d"}   | Jihadist funding  : ${f"$funding%2d"}")
+      summary.add(tr"US reserves     : ${f"${reserves.us}%2d"}   | Jihadist reserves : ${f"${reserves.jihadist}%2d"}")
+      summary.add(tr"US cards        : ${f"${cardsInHand.us}%2d"}   | Jihadist cards    : ${f"${cardsInHand.jihadist}%2d"}")
       summary.add(separator())
       if (useExpansionRules) {
-        summary.add(f"Troops on track : $troopsAvailable%2d   | Troop commitment: $troopCommitment")
-        summary.add(f"Militia on track: $militiaAvailable%2d   | Troops off map    : $offMapTroops%2d")
+        summary.add(tr"Troops on track : ${f"$troopsAvailable%2d"}   | Troop commitment: $troopCommitment")
+        summary.add(tr"Militia on track: ${f"$militiaAvailable%2d"}   | Troops off map    : ${f"$offMapTroops%2d"}")
       }
       else
-        summary.add(f"Troops on track : $troopsAvailable%2d   | Troop commitment  : $troopCommitment")
+        summary.add(tr"Troops on track : ${f"$troopsAvailable%2d"}   | Troop commitment  : $troopCommitment")
       summary.add(separator())
-      summary.add(f"Cells on track  : $cellsOnTrack%2d   |")
-      summary.add(f"Cells to recruit: ${cellsToRecruit}%2d   | Funding level     : ${fundingLevel}")
+      summary.add(tr"Cells on track  : ${f"$cellsOnTrack%2d"}   |")
+      summary.add(tr"Cells to recruit: ${f"${cellsToRecruit}%2d"}   | Funding level     : ${fundingLevel}")
       summary.add(separator())
-      summary.addSeq(wrap("Cells on map    : ", countriessWithCells, maxWidth = 74))
+      summary.addSeq(wrap(tr"Cells on map    : ", countriessWithCells, maxWidth = 74))
       if (useExpansionRules) {
         val albaghdadi = (globalEventInPlay(AlBaghdadi), caliphateDeclared) match {
-          case (true, true) => Some(s"$AlBaghdadi with Caliphate")
-          case (true, false) => Some(s"$AlBaghdadi without Caliphate")
+          case (true, true) => Some(tr"$AlBaghdadi with Caliphate")
+          case (true, false) => Some(tr"$AlBaghdadi without Caliphate")
           case (false, _) => None
         }
-        val camp = trainingCamp.map(name => s"$TrainingCamps in $name")
+        val camp = trainingCamp.map(name => tr"$TrainingCamps in $name")
         val events = albaghdadi.toList ::: camp.toList
         val eventDisplay = events match {
-          case Nil => " (none)     |"
+          case Nil => tr" (none)     |"
           case xs  => xs.mkString(" (", ", ", ")")
         }
         summary.add(separator())
-        summary.add(s"Extra cells$eventDisplay")
+        summary.add(tr"Extra cells$eventDisplay")
         val extraOnMap = (cellsOnMap - Manifest.Cells) max 0
-        summary.add(f"Available       : ${extraCellsAvailable}%2d   | Capacity          : ${extraCellCapacity}%2d")
-        summary.add(f"On map          : ${extraOnMap}%2d   |")
+        summary.add(tr"Available       : ${f"${extraCellsAvailable}%2d"}   | Capacity          : ${f"${extraCellCapacity}%2d"}")
+        summary.add(tr"On map          : ${f"${extraOnMap}%2d"}   |")
       }
       summary.add(separator())
-      summary.addSeq(wrap("Available plots : ", plotsToStrings(availablePlots, humanRole == Jihadist)))
+      summary.addSeq(wrap(tr"Available plots : ", plotsToStrings(availablePlots, humanRole == Jihadist)))
       if (useExpansionRules)
-        summary.addSeq(wrap( "Resolved plots  : ", plotsToStrings(resolvedPlots)))
-      summary.addSeq(wrap( "Removed plots   : ", plotsToStrings(removedPlots)))
+        summary.addSeq(wrap( tr"Resolved plots  : ", plotsToStrings(resolvedPlots)))
+      summary.addSeq(wrap( tr"Removed plots   : ", plotsToStrings(removedPlots)))
       if (activePlotCountries.isEmpty)
-        summary.add(s"Active plots    : none")
+        summary.add(tr"Active plots    : none")
       else {
-        summary.add(s"Active plots")
-        val fmt = "  %%-%ds : %%s".format(longestString(activePlotCountries.map(_.name)))
+        summary.add(tr"Active plots")
+        val fmt = tr"  %%-%ds : %%s".format(longestString(activePlotCountries.map(_.name)))
         for (c <- activePlotCountries) {
           val visible = humanRole == Jihadist || (c.name == UnitedStates && c.hasMarker(NEST))
           summary.add(fmt.format(c.name, mapPlotsDisplay(c.plots, visible)))
         }
       }
       val countryMarkerNames = for (c <- countries; m <- c.markers)
-        yield (s"${m.name} (${c.name})")
-      summary.addSeq(wrap("Event markers   : ", markers.map(_.name) ::: countryMarkerNames))
-      summary.addSeq(wrap("Lapsing         : ", eventsLapsing.sorted))
-      summary.add(s"1st plot        : ${firstPlotEntry.map(_.toString).getOrElse("none")}")
+        yield (tr"${m.name} (${c.name})")
+      summary.addSeq(wrap(tr"Event markers   : ", markers.map(_.name) ::: countryMarkerNames))
+      summary.addSeq(wrap(tr"Lapsing         : ", eventsLapsing.sorted))
+      summary.add(tr"1st plot        : ${firstPlotEntry.map(_.toString).getOrElse(tr"none")}")
       summary
     }
 
@@ -2328,27 +2340,27 @@ object LabyrinthAwakening {
           items += amountOf(num, label, pluralLabel)
       }
       def addItems(): Unit = if (items.nonEmpty)
-        summary.add(s"${items.mkString(", ")}")
+        summary.add(tr"${items.mkString(", ")}")
 
       getCountry(name) match {
         case n: NonMuslimCountry =>
-          val specialCase = if (n.iranSpecialCase) ", Special Case" else ""
-          summary.add("")
-          summary.add(s"$name - Non-Muslim$specialCase")
+          val specialCase = if (n.iranSpecialCase) tr", Special Case" else ""
+          summary.add(tr"")
+          summary.add(tr"$name - Non-Muslim$specialCase")
           summary.add(separator(length = 54))
-          summary.add(s"${govToString(n.governance)}, ${n.posture}, Recruit ${n.recruitNumber}")
+          summary.add(tr"${govToString(n.governance)}, ${n.posture}, Recruit ${n.recruitNumber}")
           if (n.pieces.nonEmpty)
             summary.add(n.pieces.toString)
           if (n.cadres > 0)
             summary.add(amountOf(n.cadres, "Cadre"))
           if (n.hasPlots) {
             val visible = humanRole == Jihadist || (name == UnitedStates && n.hasMarker(NEST))
-            summary.add(s"Plots: ${mapPlotsDisplay(n.plots, visible)}")
+            summary.add(tr"Plots: ${mapPlotsDisplay(n.plots, visible)}")
           }
           if (n.markers.size > 0)
-            summary.add(s"Markers: ${markersString(n.markers)}")
+            summary.add(tr"Markers: ${markersString(n.markers)}")
           if (n.wmdCache > 0)
-            summary.add(s"WMD cache: ${amountOf(n.wmdCache, "WMD plot")}")
+            summary.add(tr"WMD cache: ${amountOf(n.wmdCache, "WMD plot")}")
 
 
         case m: MuslimCountry =>
@@ -2357,33 +2369,33 @@ object LabyrinthAwakening {
           if (m.isUntested)
             descItems += "Untested"
           else
-            descItems += s"${govToString(m.governance)} ${m.alignment}"
+            descItems += tr"${govToString(m.governance)} ${m.alignment}"
           if (m.resourceValue == m.printedResources)
             descItems += amountOf(m.resourceValue, "resource")
           else
-            descItems += s"${amountOf(m.resourceValue, "resource")} (${m.printedResources})"
+            descItems += tr"${amountOf(m.resourceValue, "resource")} (${m.printedResources})"
           if (m.oilExporter && !m.hasMarker(TradeEmbargoJihadist))
-            descItems += "Oil exporter"
+            descItems += tr"Oil exporter"
 
           if (m.autoRecruit)
             descItems += "Auto-Recruit"
 
           if (m.inRegimeChange)
-            descItems += s"Regime Change (${m.regimeChange})"
+            descItems += tr"Regime Change (${m.regimeChange})"
           if (m.civilWar)
-             descItems += "Civil War"
+             descItems += tr"Civil War"
 
           val muslimType = if (m.isShiaMix) "Shia-Mix" else "Sunni"
           nameItems += name
           nameItems += "-"
-          nameItems += s"Muslim, $muslimType"
+          nameItems += tr"Muslim, $muslimType"
           if (isCaliphateCapital(name))
-            nameItems += "(Caliphate capital)"
+            nameItems += tr"(Caliphate capital)"
           else if (isCaliphateMember(name))
-            nameItems += "(Caliphate member)"
+            nameItems += tr"(Caliphate member)"
           if (m.truce)
             nameItems += " ** TRUCE **"
-          summary.add("")
+          summary.add(tr"")
           summary.add(nameItems.mkString(" "))
           summary.add(separator(length = 54))
           summary.add(descItems.mkString(", "))
@@ -2397,15 +2409,15 @@ object LabyrinthAwakening {
           numItem(m.awakening, "Awakening marker")
           numItem(m.reaction, "Reaction marker")
           if (m.besiegedRegime)
-            item("Besieged regime")
+            item(tr"Besieged regime")
           addItems()
 
           if (m.hasPlots)
-            summary.add(s"Plots: ${mapPlotsDisplay(m.plots, humanRole == Jihadist)}")
+            summary.add(tr"Plots: ${mapPlotsDisplay(m.plots, humanRole == Jihadist)}")
           if (m.markers.size > 0)
-            summary.add(s"Markers: ${markersString(m.markers)}")
+            summary.add(tr"Markers: ${markersString(m.markers)}")
           if (m.wmdCache > 0)
-            summary.add(s"WMD cache: ${amountOf(m.wmdCache, "WMD plot")}")
+            summary.add(tr"WMD cache: ${amountOf(m.wmdCache, "WMD plot")}")
       }
       summary
     }
@@ -2416,24 +2428,24 @@ object LabyrinthAwakening {
         ("Ops", targetsThisPhase.ops),
         ("Event", targetsThisPhase.event),
         ("Disrupted", targetsThisPhase.disrupted),
-        ("To fair/good", targetsThisPhase.testedOrImprovedToFairOrGood),
+        (tr"To fair/good", targetsThisPhase.testedOrImprovedToFairOrGood),
       )
       val lastPhase = List(
         ("Ops", targetsLastPhase.ops),
         ("Event", targetsLastPhase.event),
         ("Disrupted", targetsLastPhase.disrupted),
-        ("To fair/good", targetsLastPhase.testedOrImprovedToFairOrGood),
+        (tr"To fair/good", targetsLastPhase.testedOrImprovedToFairOrGood),
       )
       def addEntries(entries: List[(String, Set[String])]): Unit = {
         val width = longestString(entries.map(_._1))
         for ((name, targets) <- entries)
-          summary.addSeq(wrap(s"${padLeft(name, width)}: ", targets.toSeq.sorted))
+          summary.addSeq(wrap(tr"${padLeft(name, width)}: ", targets.toSeq.sorted))
       }
 
-      summary.add(s"\nTargets this action phase", Color.Info)
+      summary.add(tr"\nTargets this action phase", Color.Info)
       summary.add(separator(char = '='), Color.Info)
       addEntries(thisPhase)
-      summary.add(s"\nTargets last action phase", Color.Info)
+      summary.add(tr"\nTargets last action phase", Color.Info)
       summary.add(separator(char = '='), Color.Info)
       addEntries(lastPhase)
 
@@ -2443,38 +2455,38 @@ object LabyrinthAwakening {
 
     def deckSummary: Summary = {
       val summary = new Summary
-      summary.add("Cards in the draw pile (or in player/bot hand)", Color.Info)
+      summary.add(tr"Cards in the draw pile (or in player/bot hand)", Color.Info)
       summary.add(separator(char = '='), Color.Info)
-      summary.addSeq(wrapInColumns("", cardsInDrawPileOrHands().map(deck(_).numAndName), maxWidth = 120))
+      summary.addSeq(wrapInColumns(tr"", cardsInDrawPileOrHands().map(deck(_).numAndName), maxWidth = 120))
       summary
     }
 
     def discardedCardsSummary: Summary = {
       val summary = new Summary
-      summary.add("Cards in the discard pile", Color.Info)
+      summary.add(tr"Cards in the discard pile", Color.Info)
       summary.add(separator(char = '='), Color.Info)
-      summary.addSeq(wrapInColumns("", cardsDiscarded.sorted.map(deck(_).numAndName), maxWidth = 120))
+      summary.addSeq(wrapInColumns(tr"", cardsDiscarded.sorted.map(deck(_).numAndName), maxWidth = 120))
       summary
     }
 
     def removedCardsSummary: Summary = {
       val summary = new Summary
-      summary.add("Cards removed from the game", Color.Info)
+      summary.add(tr"Cards removed from the game", Color.Info)
       summary.add(separator(char = '='), Color.Info)
-      summary.addSeq(wrapInColumns("", cardsRemoved.map(deck(_).numAndName), maxWidth = 120))
+      summary.addSeq(wrapInColumns(tr"", cardsRemoved.map(deck(_).numAndName), maxWidth = 120))
       summary
     }
 
     def caliphateSummary: Summary = {
       val summary = new Summary
-      summary.add("Caliphate", Color.Info)
+      summary.add(tr"Caliphate", Color.Info)
       summary.add(separator(char = '='), Color.Info)
       game.allCaliphateMembers match {
         case Nil =>
-          summary.add("There is no Caliphate declared")
+          summary.add(tr"There is no Caliphate declared")
 
         case capital::others =>
-          summary.add(s"${capital}  (Capital)")
+          summary.add(tr"${capital}  (Capital)")
           for (member <- others)
             summary.add(member)
       }
@@ -2483,11 +2495,11 @@ object LabyrinthAwakening {
 
     def civilWarSummary: Summary = {
       val summary = new Summary
-      summary.add("Civil Wars", Color.Info)
+      summary.add(tr"Civil Wars", Color.Info)
       summary.add(separator(char = '='), Color.Info)
       val civilWars = muslims.filter(_.civilWar)
       if (civilWars.isEmpty)
-        summary.add("There are no countries in civil war")
+        summary.add(tr"There are no countries in civil war")
       else
         summary.add(civilWars.map(_.name).mkString(", "))
       summary
@@ -2580,20 +2592,19 @@ object LabyrinthAwakening {
 
   def cacheYesOrNo(prompt: String) = cacheQuestion(askYorN(prompt))
 
+  // The singular and plural forms are translated.  (See I18n.trPlural)
   def pluralize(num: Int, name: String, plural: Option[String] = None) =
-    (num.abs, plural) match {
-      case (1, _)            => name
-      case (_, Some(plural)) => plural
-      case _                 => s"${name}s"
-  }
+    I18n.trPlural(num, name, plural.getOrElse(s"${name}s"))
   // If num is 1 use the name as is
   // otherwise either use the plural if given or add an 's' to the name.
   def amountOf(num: Int, name: String, plural: Option[String] = None) =
-    s"$num ${pluralize(num, name, plural)}"
+    tr"$num ${pluralize(num, name, plural)}"
 
   def opsString(num: Int) = amountOf(num, "Op")
 
-  def diceString(num: Int) = if (num == 1) "1 die" else s"$num dice"
+  def yesOrNo(value: Boolean) = if (value) tr"yes" else tr"no"
+
+  def diceString(num: Int) = if (num == 1) tr"1 die" else tr"$num dice"
 
   // Returns comma separated string with last choice separated by "and"
   //    List("apples")                      => "apples"
@@ -2602,8 +2613,8 @@ object LabyrinthAwakening {
   def andList(x: Seq[Any]) = x match {
     case Seq()     => ""
     case Seq(a)    => a.toString
-    case Seq(a, b) => s"${a.toString} and ${b.toString}"
-    case _         => x.dropRight(1).mkString(", ") + ", and " + x.last.toString
+    case Seq(a, b) => tr"${a.toString} and ${b.toString}"
+    case _         => x.dropRight(1).mkString(", ") + tr", and " + x.last.toString
   }
 
   // Returns comma separated string with last choice separated by "or"
@@ -2613,8 +2624,8 @@ object LabyrinthAwakening {
   def orList(x: Seq[Any]) = x match {
     case Seq()     => ""
     case Seq(a)    => a.toString
-    case Seq(a, b) => s"${a.toString} or ${b.toString}"
-    case _         => x.dropRight(1).mkString(", ") + ", or " + x.last.toString
+    case Seq(a, b) => tr"${a.toString} or ${b.toString}"
+    case _         => x.dropRight(1).mkString(", ") + tr", or " + x.last.toString
   }
 
   case class MatchOneError(msg: String, ambiguous: Seq[String])
@@ -2625,7 +2636,7 @@ object LabyrinthAwakening {
     // Filter out any abbreviations that do not have a match with one of the options.
     val abbr = abbreviations.filter { case (_, name) => options.contains(name) }
     if (trimmed.isEmpty)
-      Left(MatchOneError(s"Input is empty.", Seq.empty))
+      Left(MatchOneError(tr"Input is empty.", Seq.empty))
     else {
       val lowerInput = trimmed.toLowerCase
       val allOptions = (options ++ abbr.keys).distinct
@@ -2636,7 +2647,7 @@ object LabyrinthAwakening {
       // val matches = normalized.distinct.filter(_ startsWith trimmed.toLowerCase)
       matches match {
         case Seq() =>
-          Left(MatchOneError(s"\"$trimmed\" is not valid.", Seq.empty))
+          Left(MatchOneError(tr"\"$trimmed\" is not valid.", Seq.empty))
 
         case Seq((value, _))  =>
           abbr.get(value) match {
@@ -2653,7 +2664,7 @@ object LabyrinthAwakening {
           }
 
         case ambiguous =>
-          Left(MatchOneError(s"\"$trimmed\" is ambiguous.", ambiguous.map(_._1)))
+          Left(MatchOneError(tr"\"$trimmed\" is ambiguous.", ambiguous.map(_._1)))
       }
     }
   }
@@ -2682,7 +2693,7 @@ object LabyrinthAwakening {
     if (trimmed.isEmpty)
       None
     else if (trimmed == "?") {
-      println(s"Enter one of:\n${orList(displayList)}")
+      println(tr"Enter one of:\n${orList(displayList)}")
       None
     }
     else {
@@ -2695,7 +2706,7 @@ object LabyrinthAwakening {
       // val matches = normalized.distinct.filter(_ startsWith trimmed.toLowerCase)
       matches match {
         case Seq() =>
-          println(s"'$trimmed' is not valid. Must be one of:\n${orList(displayList)}")
+          println(tr"'$trimmed' is not valid. Must be one of:\n${orList(displayList)}")
           None
         case Seq((value, _))  =>
           abbr.get(value) match {
@@ -2722,8 +2733,8 @@ object LabyrinthAwakening {
             .sorted
             .distinct
             .map(x => Some(x) -> x)
-          val prompt = s"'$trimmed' is ambiguous.  Choose one:"
-          askMenu(prompt, choices :+ (None -> "None of the above"), allowAbort = allowAbort).head
+          val prompt = tr"'$trimmed' is ambiguous.  Choose one:"
+          askMenu(prompt, choices :+ (None -> tr"None of the above"), allowAbort = allowAbort).head
 
           // println(s"'$input' is ambiguous. (${orList(ambiguous)})")
           // None
@@ -2747,7 +2758,7 @@ object LabyrinthAwakening {
             case input                  => testResponse(Some(input))
           }
         case Some(AbortCard) if allowAbort =>
-          if (askYorN("Really abort? (y/n) ")) throw AbortAction else testResponse(None)
+          if (askYorN(tr"Really abort? (y/n) ")) throw AbortAction else testResponse(None)
         case s => s
       }
     }
@@ -2762,6 +2773,8 @@ object LabyrinthAwakening {
         r.trim.toLowerCase match {
           case "n" | "no"  => Some(false)
           case "y" | "yes" => Some(true)
+          // Italian
+          case "s" | "si" | "sì" if !I18n.isEnglish => Some(true)
           case _           => None
         }
     }
@@ -2774,10 +2787,10 @@ object LabyrinthAwakening {
 
   def askExitAfterWin(): Boolean = {
     val choices = List(
-      false -> "Continue with the game ignoring instant victory conditions.",
-      true  -> "Exit the game."
+      false -> tr"Continue with the game ignoring instant victory conditions.",
+      true  -> tr"Exit the game."
     )
-    askMenu("Choose one:", choices).head
+    askMenu(tr"Choose one:", choices).head
   }
 
   def askInt(prompt: String, low: Int, high: Int, default: Option[Int] = None, allowAbort: Boolean = true): Int = {
@@ -2789,9 +2802,9 @@ object LabyrinthAwakening {
       default match {
         case Some(d) =>
           val p = if (choices.size > 6)
-            "%s (%d - %d) Default = %d: ".format(prompt, choices.head, choices.last, d)
+            tr"%s (%d - %d) Default = %d: ".format(prompt, choices.head, choices.last, d)
           else
-            "%s (%s) Default = %d: ".format(prompt, orList(choices), d)
+            tr"%s (%s) Default = %d: ".format(prompt, orList(choices), d)
           askOneOf(p, choices, allowNone = true, allowAbort = allowAbort).map(_.toInt) match {
             case None    => d
             case Some(x) => x
@@ -2810,7 +2823,7 @@ object LabyrinthAwakening {
     assert(candidates.nonEmpty, s"askCountry(): list of candidates cannot be empty")
     // If only one candidate then don't bother to ask
     if (candidates.size == 1) {
-      println(s"$prompt ${candidates.head}")
+      println(tr"$prompt ${candidates.head}")
       candidates.head
     }
     else
@@ -2821,7 +2834,7 @@ object LabyrinthAwakening {
   def askCountries(num: Int, candidates: List[String], allowDuplicates: Boolean = false): List[String] = {
     def nextCountry(n: Int, targets: List[String]): List[String] = {
       if (n <= num && targets.nonEmpty) {
-        val name = askCountry(s"Select ${ordinal(n)} country: ", targets)
+        val name = askCountry(tr"Select ${ordinal(n)} country: ", targets)
         val newTargets = if (allowDuplicates) targets else (targets.filterNot(_ == name))
         name :: nextCountry(n + 1, newTargets)
       }
@@ -2837,7 +2850,7 @@ object LabyrinthAwakening {
     val entries   = plots.sorted.zipWithIndex.map { case (p, i) => i.toString -> p }
     val choices   = plots.sorted.zipWithIndex.map { case (p, i) => i.toString -> p.toString }
     val plotMap   = Map(entries:_*)
-    askMenu(s"Choose ${amountOf(maxPlots, "plot")}:", choices, maxPlots, allowAbort = allowAbort).map(plotMap)
+    askMenu(tr"Choose ${amountOf(maxPlots, "plot")}:", choices, maxPlots, allowAbort = allowAbort).map(plotMap)
   }
 
   // Used when the user must select 1 or more available plots to place in a country.
@@ -2851,7 +2864,7 @@ object LabyrinthAwakening {
       val entries   = plots.sorted.zipWithIndex.map { case (p, i) => i.toString -> p }
       val choices   = plots.sorted.zipWithIndex.map { case (p, i) => i.toString -> p.toString }
       val plotMap   = Map(entries:_*)
-      askMenu(s"Choose ${amountOf(maxPlots, "plot")}:", choices, maxPlots, allowAbort = allowAbort).map(plotMap)
+      askMenu(tr"Choose ${amountOf(maxPlots, "plot")}:", choices, maxPlots, allowAbort = allowAbort).map(plotMap)
     }
 
   // Ask the user to select a number of available plots
@@ -2861,8 +2874,8 @@ object LabyrinthAwakening {
 
   // Return true for Awakening Marker, false for Reaction Marker
   def askPlaceAwakeningOrReactionMarker: Boolean = {
-    val choices = List(true -> "Place awakening marker", false -> "Place reaction marker")
-    askMenu("Choose one:", choices).head
+    val choices = List(true -> tr"Place awakening marker", false -> tr"Place reaction marker")
+    askMenu(tr"Choose one:", choices).head
   }
 
   // Returns (actives, sleepers)
@@ -2878,24 +2891,24 @@ object LabyrinthAwakening {
     else if (c.pieces.sleeperCells == 0)
       (maxCells, 0)
     else {
-      println(s"\n$countryName has ${andList(cellsPresent.descriptions)}")
+      println(tr"\n$countryName has ${andList(cellsPresent.descriptions)}")
 
       if (maxCells == 1) {
-        val choices = List((1, 0) -> "Active", (0, 1) -> "Sleeper")
-        askMenu("Which cell:", choices).head
+        val choices = List((1, 0) -> tr("Active"), (0, 1) -> tr("Sleeper"))
+        askMenu(tr"Which cell:", choices).head
       }
       else {
         if (sleeperFocus) {
           val smax     = maxCells min cellsPresent.sleeperCells
           val smin     = (maxCells - cellsPresent.activeCells) max 0
-          val prompt   = "\nHow many sleeper cells? "
+          val prompt   = tr"\nHow many sleeper cells? "
           val sleepers = askInt(prompt, smin, smax, Some(smax))
           (maxCells - sleepers, sleepers)
         }
         else {
           val amax    = maxCells min cellsPresent.activeCells
           val amin     = (maxCells - cellsPresent.sleeperCells) max 0
-          val prompt  = "\nHow many active cells? "
+          val prompt  = tr"\nHow many active cells? "
           val actives = askInt(prompt, amin, amax, Some(amax))
           (actives, maxCells - actives)
         }
@@ -2917,13 +2930,13 @@ object LabyrinthAwakening {
       if (maxCells == totalCells)
         (cellsPresent, true)  // Remove the lot
       else {
-        println(s"\n$countryName has ${andList(cellsPresent.descriptions)}. And Sadr is present.")
-        val sadr = askYorN("\nDo you want to select Sadr? (y/n) ")
+        println(tr"\n$countryName has ${andList(cellsPresent.descriptions)}. And Sadr is present.")
+        val sadr = askYorN(tr"\nDo you want to select Sadr? (y/n) ")
 
         val (actives, sleepers) = if (maxCells == 1 && sadr)
           (0, 0)
         else if (maxCells == 1) // Not selecting Sadr
-          askMenu("Which cell:", List((1, 0) -> "Active", (0, 1) -> "Sleeper")).head
+          askMenu(tr"Which cell:", List((1, 0) -> tr("Active"), (0, 1) -> tr("Sleeper"))).head
         else {
           val adjustedMax = if (sadr) maxCells - 1 else maxCells
           if (adjustedMax == cellsPresent.total)
@@ -2935,14 +2948,14 @@ object LabyrinthAwakening {
           else if (sleeperFocus) {
             val smax     = adjustedMax min cellsPresent.sleeperCells
             val smin     = (adjustedMax - cellsPresent.activeCells) max 0
-            val prompt   = "\nHow many sleeper cells? "
+            val prompt   = tr"\nHow many sleeper cells? "
             val sleepers = askInt(prompt, smin, smax, Some(smax))
             (maxCells - sleepers , sleepers)
           }
           else {
             val amax    = adjustedMax min cellsPresent.activeCells
             val amin     = (adjustedMax - cellsPresent.sleeperCells) max 0
-            val prompt  = "\nHow many active cells? "
+            val prompt  = tr"\nHow many active cells? "
             val actives = askInt(prompt, amin, amax, Some(amax))
             (actives, maxCells - actives)
           }
@@ -2975,15 +2988,15 @@ object LabyrinthAwakening {
       TroopCube
     else {
       val choices = List(
-        choice(c.pieces.usTroops > 0, TroopCube,   s"Troop cube (${c.pieces.usTroops} present)"),
-        choice(militia > 0,  MilitiaCube, s"Militia cube (${militia} present)")
+        choice(c.pieces.usTroops > 0, TroopCube,   tr"Troop cube (${c.pieces.usTroops} present)"),
+        choice(militia > 0,  MilitiaCube, tr"Militia cube (${militia} present)")
       ).flatten ++ (c.troopsMarkers.sorted.map(x => TroopMarker(x.name) -> x.name))
-      askMenu("Choose one:", choices).head
+      askMenu(tr"Choose one:", choices).head
     }
   }
 
   def askPosture(country: String): String =
-    askSimpleMenu(s"Select the posture of $country: ", List(Soft, Hard))
+    askSimpleMenu(tr"Select the posture of $country: ", List(Soft, Hard))
 
 
   sealed trait CardDrawSource {
@@ -2993,23 +3006,23 @@ object LabyrinthAwakening {
   }
 
   case object FromDiscard extends CardDrawSource {
-    override def name = "Discard pile"
+    override def name = tr"Discard pile"
     override def contains(cardNum: Int) = game.cardsDiscarded.contains(cardNum)
   }
 
   case object FromLapsing extends CardDrawSource {
-    override def name = "Lapsing box"
+    override def name = tr"Lapsing box"
     override def contains(cardNum: Int) = game.cardsLapsing().contains(cardNum)
   }
 
   case object From1stPlot extends CardDrawSource {
-    override def name = "First Plot box"
+    override def name = tr"First Plot box"
     override def contains(cardNum: Int) = game.isFirstPlot(cardNum)
   }
 
   // Used for adjustments
   case object FromRemoved extends CardDrawSource {
-    override def name = "Removed pile"
+    override def name = tr"Removed pile"
     override def contains(cardNum: Int) = game.cardsRemoved.contains(cardNum)
   }
 
@@ -3018,7 +3031,7 @@ object LabyrinthAwakening {
   // the card cannot be anywhere else.
   case object FromDrawPile extends CardDrawSource {
     override
-    def name = "Draw pile"
+    def name = tr"Draw pile"
 
     override
     def contains(cardNum: Int): Boolean = {
@@ -3030,9 +3043,9 @@ object LabyrinthAwakening {
 
   case class FromRole(role: Role) extends CardDrawSource {
     override def name = if (isHuman(role))
-      s"$role Player hand"
+      tr"$role Player hand"
       else
-      s"$role Bot hand"
+      tr"$role Bot hand"
 
     // Currently we do not track specific cards in the player/bot
     // hand.  We treat them the same is any card that is not currently
@@ -3138,29 +3151,29 @@ object LabyrinthAwakening {
       def display = s"[${cardNumAndName(num)}]"
 
       if (!deck.isValidCardNumber(num))
-        println(s"$num is not a valid card number for any of the scenario decks.")
+        println(tr"$num is not a valid card number for any of the scenario decks.")
       else if (!game.cardsInUse.contains(num) && game.campaign)
-        println(s"$display is not a valid card for the current campaign scenario.")
+        println(tr"$display is not a valid card for the current campaign scenario.")
       else if (!game.cardsInUse.contains(num))
-        println(s"$display is not a valid card for the current scenario.")
+        println(tr"$display is not a valid card for the current scenario.")
       else if (!cardFoundIn(sources, num)) {
-        println(s"$display is not in the ${orList(sources.map(_.name))}")
+        println(tr"$display is not in the ${orList(sources.map(_.name))}")
         cardLocation(num).foreach { location =>
-          println(s"It is in the ${location.name}")
+          println(tr"It is in the ${location.name}")
         }
       }
       else if (!onlyOk(num)) {
-        println(s"${cardNumAndName(num)} is not allowed.")
-        println(s"Select one of ${cardList(only)}")
+        println(tr"${cardNumAndName(num)} is not allowed.")
+        println(tr"Select one of ${cardList(only)}")
       }
       else if (!exceptOk(num)) {
-        println(s"${cardNumAndName(num)} cannot be drawn.")
-        println(s"Select a card other than ${cardList(except)}")
+        println(tr"${cardNumAndName(num)} cannot be drawn.")
+        println(tr"Select a card other than ${cardList(except)}")
       }
       else if (!opsOk(num))
-        println(s"${cardNumAndName(num)} is not a $opsList Ops card.")
+        println(tr"${cardNumAndName(num)} is not a $opsList Ops card.")
       else if (!assocOk(num))
-        println(s"${cardNumAndName(num)} is not $assocList.")
+        println(tr"${cardNumAndName(num)} is not $assocList.")
       else
         isValid = true
 
@@ -3176,7 +3189,7 @@ object LabyrinthAwakening {
             case null | "" if allowNone => None
             case null | "" => testResponse(None)
             case ABORT() if allowAbort =>
-              if (askYorN("Really abort? (y/n) "))
+              if (askYorN(tr"Really abort? (y/n) "))
                 throw AbortAction
               else
                 testResponse(None)
@@ -3191,7 +3204,7 @@ object LabyrinthAwakening {
             testResponse(None)
 
           case Some(input) =>
-            println(s"$input is not a valid card number.")
+            println(tr"$input is not a valid card number.")
             testResponse(None)
       }
     }
@@ -3208,7 +3221,7 @@ object LabyrinthAwakening {
     if (initial.isEmpty && onlyList.nonEmpty) {
       val cardChoices = onlyList.map(n => Some(n) -> cardNumAndName(n))
       val menuChoices = if (allowNone)
-        cardChoices :+ (None -> "None")
+        cardChoices :+ (None -> tr("None"))
       else
         cardChoices
       askMenu(prompt, menuChoices).head
@@ -3261,33 +3274,33 @@ object LabyrinthAwakening {
     val usHasMoreThanTwice = usScore > jihadistScore * 2
     val winner = if (usHasMinimum && usHasMoreThanTwice) US else Jihadist
     val scoreEntries = goodEntries.zipAll(irEntries, emptyEntry, emptyEntry)
-    val header  = "Good Resources              Islamist Rule Resources"
-    val header2 = "                            (Plus green regime change)"
+    val header  = tr"Good Resources              Islamist Rule Resources"
+    val header2 = tr"                            (Plus green regime change)"
     val divider = "--------------------------  --------------------------"
     log()
-    log("Game Over after exhausting the final deck", Color.Info)
+    log(tr"Game Over after exhausting the final deck", Color.Info)
     log(separator(char = '='), Color.Info)
-    log(s"$winner victory!")
+    log(tr"$winner victory!")
     log()
     log(header)
     if (anyGreenRC)
       log(header2)
     log(divider)
     for ((us, jihadist) <- scoreEntries)
-      log(s"$us  $jihadist")
+      log(tr"$us  $jihadist")
     log(divider)
-    log(s"${ScoreEntry("", usScore)}  ${ScoreEntry("", jihadistScore)}")
+    log(tr"${ScoreEntry("", usScore)}  ${ScoreEntry("", jihadistScore)}")
     log()
     if (winner == US) {
       if (isHuman(US))
-        log(s"Good resources are at least $usMinimum.")
-      log(s"Good resources are more than twice Islamist Rule resources.")
+        log(tr"Good resources are at least $usMinimum.")
+      log(tr"Good resources are more than twice Islamist Rule resources.")
     }
     else {
       if (!usHasMinimum)
-        log(s"Good resources less than $usMinimum.")
+        log(tr"Good resources less than $usMinimum.")
       if (!usHasMoreThanTwice)
-        log(s"Good resources are not more than twice Islamist Rule resources.")
+        log(tr"Good resources are not more than twice Islamist Rule resources.")
     }
     pause()
   }
@@ -3320,41 +3333,41 @@ object LabyrinthAwakening {
 
     log()
     if (numCardsInDrawPile() == 0)
-      log("Shuffle the Awakening cards to form a new draw pile.", Color.Info)
+      log(tr"Shuffle the Awakening cards to form a new draw pile.", Color.Info)
     else {
-      log("Shuffle the Awakening cards and place them beneath the existing draw pile.", Color.Info)
+      log(tr"Shuffle the Awakening cards and place them beneath the existing draw pile.", Color.Info)
       if (game.botEnhancements)
-        log("\nAfter drawing cards for the Enhanced Bot, shuffle the Bot's hand.", Color.Info)
+        log(tr"\nAfter drawing cards for the Enhanced Bot, shuffle the Bot's hand.", Color.Info)
     }
-    log("\nThe Awakening expansion rules are now in effect.", Color.Info)
+    log(tr"\nThe Awakening expansion rules are now in effect.", Color.Info)
     if (!game.botEnhancements)
-      log("The Bot will now use the Awakening priorities.", Color.Info)
+      log(tr"The Bot will now use the Awakening priorities.", Color.Info)
     // If Syria is under Islamist rule then the WMD cache should be added to the available plots.
     log()
     if (syria.isIslamistRule) {
-      log("Syria is now a Shia-Mix country, place the Syria country mat on the board.", Color.Info)
-      log("Because Syria is under Islamist Rule, add the two WMD plots", Color.Info)
-      log("from the Syria cache to the available plots box.", Color.Info)
+      log(tr"Syria is now a Shia-Mix country, place the Syria country mat on the board.", Color.Info)
+      log(tr"Because Syria is under Islamist Rule, add the two WMD plots", Color.Info)
+      log(tr"from the Syria cache to the available plots box.", Color.Info)
       addRemovedWMDToAvailable(2)
     }
     else {
-      log("Syria is now a Shia-Mix country, place the Syria country mat on the board.", Color.Info)
+      log(tr"Syria is now a Shia-Mix country, place the Syria country mat on the board.", Color.Info)
       addRemovedWMDToCache(Syria, 2)
     }
     log()
     // Add WMD to Iran cache
-    log("Place the Iran country mat on the board.", Color.Info)
+    log(tr"Place the Iran country mat on the board.", Color.Info)
     addRemovedWMDToCache(Iran, 1)
 
-    log("\nPlace the 'Off Map Forces' mat on the boaard", Color.Info)
+    log(tr"\nPlace the 'Off Map Forces' mat on the boaard", Color.Info)
     log()
     //  Place an awakening marker in Algeria/Tunisia if possible
     //  otherwise in a random muslim country
     val awakeningTarget = if (algeria.canTakeAwakeningOrReactionMarker)
       AlgeriaTunisia
     else {
-      log(s"$AlgeriaTunisia cannot take an awakening marker.", Color.Info)
-      log("An awakening marker will be added to a random Muslim country.", Color.Info)
+      log(tr"$AlgeriaTunisia cannot take an awakening marker.", Color.Info)
+      log(tr"An awakening marker will be added to a random Muslim country.", Color.Info)
       randomAwakeTarget()
     }
 
@@ -3376,15 +3389,15 @@ object LabyrinthAwakening {
       )
     log()
     if (numCardsInDrawPile() == 0)
-      log("Shuffle the Forever War cards to form a new draw pile.", Color.Info)
+      log(tr"Shuffle the Forever War cards to form a new draw pile.", Color.Info)
     else {
-      log("Shuffle the Forever War cards and place them beneath the existing draw pile.", Color.Info)
+      log(tr"Shuffle the Forever War cards and place them beneath the existing draw pile.", Color.Info)
       if (game.botEnhancements)
-        log("\nAfter drawing cards for the Enhanced Bot, shuffle the Bot's hand.", Color.Info)
+        log(tr"\nAfter drawing cards for the Enhanced Bot, shuffle the Bot's hand.", Color.Info)
     }
 
     if (!game.botEnhancements)
-      log("\nThe Bot will now use the Forever War priorities.", Color.Info)
+      log(tr"\nThe Bot will now use the Forever War priorities.", Color.Info)
   }
 
   // This function is called when a card must be drawn from the
@@ -3419,13 +3432,13 @@ object LabyrinthAwakening {
       // If this was not a 3 deck game, then give the user a
       // chance to extend the game.
       val choices = Range.inclusive(game.gameLength + 1, 3).toList
-        .map(len => Some(len) -> s"Extend game to $len decks") :+ (None, "Quit game")
-      askMenu("\nChoose one:", choices).head match {
+        .map(len => Some(len) -> tr"Extend game to $len decks") :+ (None, tr"Quit game")
+      askMenu(tr"\nChoose one:", choices).head match {
         case Some(len) =>
-          log(s"\nGame length extended from ${game.gameLength} to $len decks.", Color.Info)
+          log(tr"\nGame length extended from ${game.gameLength} to $len decks.", Color.Info)
           game = game.copy(gameLength = len)
         case None =>
-          saveGameState(Some("Game Over"), true)
+          saveGameState(Some(tr"Game Over"), true)
           throw QuitGame
       }
     }
@@ -3446,11 +3459,11 @@ object LabyrinthAwakening {
     else {
       // Single scenario game
       if (numCardsInDrawPile() == 0)
-        log("\nShuffle the discard pile to form a new draw pile.", Color.Info)
+        log(tr"\nShuffle the discard pile to form a new draw pile.", Color.Info)
       else
-        log("\nShuffle the discard pile and place it beneath the existing draw pile.", Color.Info)
-      log(s"This begins the ${ordinal(game.deckNumber)} deck of ${game.gameLength}.", Color.Info)
-      log("Move the deck marker one space to the right.", Color.Info)
+        log(tr"\nShuffle the discard pile and place it beneath the existing draw pile.", Color.Info)
+      log(tr"This begins the ${ordinal(game.deckNumber)} deck of ${game.gameLength}.", Color.Info)
+      log(tr"Move the deck marker one space to the right.", Color.Info)
       game = game.copy(
         deckNumber = game.deckNumber + 1,
         cardsDiscarded = Nil
@@ -3470,7 +3483,7 @@ object LabyrinthAwakening {
   // triggered and the card is placed in the discard  pile.)
   // Returns true if the card was taken into hand.
   def processCardDrawn(role: Role, cardNum: Int, source: CardDrawSource, triggerAvenger: Boolean = true): Boolean = {
-    log(s"\n$role draws ${cardNumAndName(cardNum)} from the $source", Color.Info)
+    log(tr"\n$role draws ${cardNumAndName(cardNum)} from the $source", Color.Info)
     source match {
       case FromDrawPile =>
         // We don't keep track of cards in the deck
@@ -3479,7 +3492,7 @@ object LabyrinthAwakening {
         game = game.copy(cardsDiscarded = game.cardsDiscarded.filterNot(_ == cardNum))
 
       case FromLapsing =>
-        log("Mark the event as still lapsing.", Color.Info)
+        log(tr"Mark the event as still lapsing.", Color.Info)
         val newLapsing = game.eventsLapsing.map {
           case LapsingEntry(`cardNum`, _) => LapsingEntry(cardNum, discarded = true)
           case other => other
@@ -3487,7 +3500,7 @@ object LabyrinthAwakening {
         game = game.copy(eventsLapsing = newLapsing)
 
       case From1stPlot =>
-        log("Place an inuse marker in the first plot box.", Color.Info)
+        log(tr"Place an inuse marker in the first plot box.", Color.Info)
         // Card number of zero used for 1st Plot marker
         game = game.copy(firstPlotEntry = Some(LapsingEntry(0, discarded = true)))
 
@@ -3547,14 +3560,14 @@ object LabyrinthAwakening {
     opsRequired: Set[Int] = Set.empty,
     assocRequired: Set[CardAssociation] = Set.empty,
   ): List[Either[Int, Int]] = {
-    val blankIfNone = if (lessOk) " (blank if none)" else ""
+    val blankIfNone = if (lessOk) tr" (blank if none)" else ""
 
     def prompt(num: Int) = optPrompt
       .getOrElse {
         if (totalNum > 1)
-          s"\nWhat is the # of the ${ordinal(num)} card that was drawn$blankIfNone: "
+          tr"\nWhat is the # of the ${ordinal(num)} card that was drawn$blankIfNone: "
         else
-          s"\nWhat is the # of the card that was drawn$blankIfNone: "
+          tr"\nWhat is the # of the card that was drawn$blankIfNone: "
       }
 
 
@@ -3562,7 +3575,7 @@ object LabyrinthAwakening {
       if (num <= totalNum) {
         // If only source is the draw pile and the draw pile is empty...
         if (sources == List(FromDrawPile) && numCardsInDrawPile() == 0) {
-          log("\nThe draw pile is empty and a card must be drawn.", Color.Info)
+          log(tr"\nThe draw pile is empty and a card must be drawn.", Color.Info)
           handleEmptyDrawPile(atEndOfTurn = false)
         }
 
@@ -3639,7 +3652,7 @@ object LabyrinthAwakening {
     if (sources.isEmpty)
       Nil
     else {
-      displayLine(s"\nSelect a card from the ${orList(sources.map(_.name).toList)} and add it to your hand.")
+      displayLine(tr"\nSelect a card from the ${orList(sources.map(_.name).toList)} and add it to your hand.")
       askCardsDrawnFull(role, 1, sources.toList, except = prohibited)
         .flatMap(_.toSeq)
     }
@@ -3650,20 +3663,20 @@ object LabyrinthAwakening {
     val eventName = card.cardName
 
     decreaseCardsInHand(role, 1)
-    log(s"\n$role discards ${cardNumAndName(cardNum)}", Color.Event)
+    log(tr"\n$role discards ${cardNumAndName(cardNum)}", Color.Event)
     if (cardNum == AvengerCard)
       avengerCardDrawn(discarded = true)
     else if (card.autoTrigger) {
-      log(s"\"$eventName\" is being discarded, so the event triggers", Color.Event)
+      log(tr"\"$eventName\" is being discarded, so the event triggers", Color.Event)
       log(separator())
       card.executeEvent(US)  // Role does not matter
     }
     else if (triggerRole.exists(role => card.eventWillTrigger(role))) {
-      log(s"\nThe \"$eventName\" event is triggered.", Color.Event)
+      log(tr"\nThe \"$eventName\" event is triggered.", Color.Event)
       performCardEvent(card, Jihadist, triggered = true)
     }
     else if (triggerRole.nonEmpty)
-      log(s"\nThe \"$eventName\" event does not trigger.", Color.Event)
+      log(tr"\nThe \"$eventName\" event does not trigger.", Color.Event)
     // Finally, place the card in the discard pile
     // unless it has been removed from the game or placed in the lapsing box
     // after it's event triggered
@@ -3680,8 +3693,8 @@ object LabyrinthAwakening {
     assocRequired: Set[CardAssociation] = Set.empty,
     only: Set[Int] = Set.empty,
     allowNone: Boolean = false): Option[Int] = {
-    val blankIfNone = if (allowNone) " (blank if none)" else ""
-    val prompt = optPrompt.getOrElse(s"What # of the card being discarded$blankIfNone: ")
+    val blankIfNone = if (allowNone) tr" (blank if none)" else ""
+    val prompt = optPrompt.getOrElse(tr"What # of the card being discarded$blankIfNone: ")
 
     val optCardNum = askCardNumber(
       FromRole(role)::Nil,
@@ -3709,20 +3722,20 @@ object LabyrinthAwakening {
      only: Set[Int] = Set.empty,
   ): List[Int] = {
     val blankIfNone = if (lessOk)
-       " (blank if none)"
+       tr" (blank if none)"
     else
       ""
     def nextCard(currentNum: Int): List[Int] = {
       if (currentNum <= numCards) {
         val prompt = (numCards, only.nonEmpty) match {
           case (1, true) =>
-            s"\nWhat is the $role card being discarded: "
+            tr"\nWhat is the $role card being discarded: "
           case (_, true) =>
-            s"\nWhat is the ${ordinal(currentNum)} $role card being discarded: "
+            tr"\nWhat is the ${ordinal(currentNum)} $role card being discarded: "
           case (1, false) =>
-            s"\nWhat is the # of the $role card being discarded$blankIfNone: "
+            tr"\nWhat is the # of the $role card being discarded$blankIfNone: "
           case (_, false) =>
-            s"\nWhat is the # of the ${ordinal(currentNum)} $role card being discarded$blankIfNone: "
+            tr"\nWhat is the # of the ${ordinal(currentNum)} $role card being discarded$blankIfNone: "
         }
         askCardBeingDiscarded(
           role,
@@ -3749,9 +3762,9 @@ object LabyrinthAwakening {
     def nextCard(currentNum: Int, accumulatedOps: Int): Unit = {
       if (accumulatedOps < totalOps && hasCardInHand(role)) {
         val prompt =
-          s"\nWhat is the # of the ${ordinal(currentNum)} $role card being discarded: (blank if none) "
+          tr"\nWhat is the # of the ${ordinal(currentNum)} $role card being discarded: (blank if none) "
 
-        displayLine(s"\n${amountOf(accumulatedOps, "Op")} of $totalOps have been accounted for.", Color.Info)
+        displayLine(tr"\n${amountOf(accumulatedOps, "Op")} of $totalOps have been accounted for.", Color.Info)
         askCardBeingDiscarded(role, Some(prompt), triggerRole) match {
           case None =>
           case Some(cardNum) =>
@@ -3769,12 +3782,12 @@ object LabyrinthAwakening {
     val card = deck(AvengerCard)
     val name = card.cardName
     val action = if (discarded)
-      "is being discarded"
+      tr"is being discarded"
     else
-      "was drawn"
+      tr"was drawn"
 
     log()
-    log(s"""${card.numAndName} $action, so the event triggers""", Color.Event)
+    log(tr"""${card.numAndName} $action, so the event triggers""", Color.Event)
     log(separator())
     card.executeEvent(US)
   }
@@ -3818,16 +3831,16 @@ object LabyrinthAwakening {
       else {
         val indexMap = (itemsRemaining.keys.zipWithIndex.map(_.swap)).toMap
         val choicePrompt = if (numChoices > 1)
-          s"${ordinal(num)} Selection: "
+          tr"${ordinal(num)} Selection: "
         else
-          "Selection: "
+          tr"Selection: "
         if (items.size > 1 &&  prompt != "") {
           println()
           println(prompt)
           println(separator())
         }
         for ((key, i) <- itemsRemaining.keysIterator.zipWithIndex)
-          println(s"${i+1}: ${itemsRemaining(key)}")
+          println(tr"${i+1}: ${itemsRemaining(key)}")
         println(separator())
         val choice = askOneOf(choicePrompt, 1 to itemsRemaining.size, allowAbort = allowAbort).get.toInt
         val index  = choice - 1
@@ -3868,18 +3881,18 @@ object LabyrinthAwakening {
         val number = String.format(s"%${numWidth}d: ", i+1)
         val (name, detail) = itemMap(key)
         if (sameLine) {
-          val prefix = s"${number}${name} "
+          val prefix = tr"${number}${name} "
           wrap(prefix, detail, delim = delim, showNone = false).foreach(println)
         }
         else {
           val offset = " " * (numWidth + 2)
-          println(s"${number}${name}")
+          println(tr"${number}${name}")
           if (detail.nonEmpty)
             wrap(offset, detail, delim = delim, showNone = false).foreach(println)
         }
       }
       println(separator())
-      val choice = askOneOf("Selection: ", 1 to itemMap.size, allowAbort = allowAbort).get.toInt
+      val choice = askOneOf(tr"Selection: ", 1 to itemMap.size, allowAbort = allowAbort).get.toInt
       indexMap(choice - 1) // convert back to zero based
     }
   }
@@ -3925,13 +3938,13 @@ object LabyrinthAwakening {
           Some((itemMap(action(0)), Option(param).map(_.trim)))
 
         case _ =>
-          println(s"Not valid. Enter one of: $validOptions")
+          println(tr"Not valid. Enter one of: $validOptions")
           getInput()
       }
     }
 
     for ((_, char, display) <- items)
-        println(s"$char: $display")
+        println(tr"$char: $display")
       println(separator(54))
     getInput()
   }
@@ -3957,9 +3970,9 @@ object LabyrinthAwakening {
         def disp(t: MapItem) = {fmt.format(t.country, amountOf(t.num, name))}
         val choices = targets.map(t => t.country -> disp(t))
         println()
-        val country = askMenu(s"${amountOf(numItems, name)} remaining, choose country", choices).head
+        val country = askMenu(tr"${amountOf(numItems, name)} remaining, choose country", choices).head
         val limit   = targets.find(_.country == country).get.num min numItems
-        val num     = askInt("How many", 1, limit)
+        val num     = askInt(tr"How many", 1, limit)
         val newTargets = targets.map { t =>
           if (t.country == country)
             t.copy(num = t.num - num)
@@ -3983,8 +3996,8 @@ object LabyrinthAwakening {
           Nil
         else {
           val len = longestString(sources.map(_.name))
-          val fmttrk = "%%-%ds  (contains %%d cells)".format(len)
-          val fmt    = "%%-%ds  (contains %%d active and %%d sleeper)".format(len)
+          val fmttrk = tr"%%-%ds  (contains %%d cells)".format(len)
+          val fmt    = tr"%%-%ds  (contains %%d active and %%d sleeper)".format(len)
           def disp(i: CellsItem) = if (i.name == "track")
             fmttrk.format(i.name, i.cells.sleeperCells)
           else
@@ -4001,12 +4014,12 @@ object LabyrinthAwakening {
                 firstSrc
               else {
                 val choices = sources.map(i => i.name -> disp(i))
-                val name = askMenu(s"${amountOf(numRemaining, "cell")} remaining, choose from:", choices).head
+                val name = askMenu(tr"${amountOf(numRemaining, "cell")} remaining, choose from:", choices).head
                 sources.find (_.name == name).get
               }
               val name = src.name
               val mx = numRemaining min src.cells.total
-              val n = askInt(s"Choose how many cells from $name", 1, mx, Some(mx))
+              val n = askInt(tr"Choose how many cells from $name", 1, mx, Some(mx))
               val cells = if (name == "track")
                 Pieces(sleeperCells = n)
               else
@@ -4072,12 +4085,12 @@ object LabyrinthAwakening {
       }
       else {
 
-        val name = askMenu("Remove cells from which country:", choices).head
+        val name = askMenu(tr"Remove cells from which country:", choices).head
         val c    = game.getCountry(name)
         val others = totalRemaining - c.totalCells
         val minNum = if (upto) 0 else (numToRemove - others) max 0 min c.totalCells
         val maxNum = c.totalCells min numToRemove
-        val num = askInt(s"\nRemove how many cells from $name", minNum, maxNum)
+        val num = askInt(tr"\nRemove how many cells from $name", minNum, maxNum)
         val (cells, sadr) = askCells(name, num, sleeperFocus)
         askNext(
           numToRemove - num,
@@ -4106,7 +4119,7 @@ object LabyrinthAwakening {
         b += amountOf(c.pieces.activeCells, "active")
       if (c.hasSadr)
         b += "Sadr"
-      name -> s"$name ${b.toList.mkString("(", ", ", ")")}"
+      name -> tr"$name ${b.toList.mkString("(", ", ", ")")}"
     }
     askNext(maxCells min totalCells, choices, Vector.empty)
   }
@@ -4141,7 +4154,7 @@ object LabyrinthAwakening {
 
     if (game.manualDieRolls) {
       val candidates = countryNames(game.muslims)
-      game.getMuslim(askCountry("Select \"Random Muslim\" country: ", candidates, allowAbort = false))
+      game.getMuslim(askCountry(tr"Select \"Random Muslim\" country: ", candidates, allowAbort = false))
     }
     else {
       val row = dieRoll - 1        // tan die
@@ -4165,7 +4178,7 @@ object LabyrinthAwakening {
 
   def randomShiaMixCountry: MuslimCountry = if (game.manualDieRolls) {
     val candidates = countryNames(randomShiaMixList)
-    game.getMuslim(askCountry("Select \"Random Shia Mix\" country: ", candidates, allowAbort = false))
+    game.getMuslim(askCountry(tr"Select \"Random Shia Mix\" country: ", candidates, allowAbort = false))
   }
   else {
     val muslimKey = List(dieRoll, dieRoll, dieRoll).sum match {
@@ -4225,7 +4238,7 @@ object LabyrinthAwakening {
     if (country.isUntested) {
       country match {
         case m: MuslimCountry    =>
-          val die = getDieRoll(s"Enter test die roll for $name: ")
+          val die = getDieRoll(tr"Enter test die roll for $name: ")
           val newGov = if (die < 5)
             Poor
           else
@@ -4233,16 +4246,16 @@ object LabyrinthAwakening {
           if (newGov == Fair)
             addTestedOrImprovedToFairOrGood(name)
           game = game.updateCountry(m.copy(governance = newGov, alignment = Neutral))
-          log(s"${m.name} tested: Set to ${govToString(newGov)} Neutral", Color.MapPieces)
+          log(tr"${m.name} tested: Set to ${govToString(newGov)} Neutral", Color.MapPieces)
 
         case n: NonMuslimCountry =>
-          val die = getDieRoll(s"Enter test die roll for $name: ")
+          val die = getDieRoll(tr"Enter test die roll for $name: ")
           val newPosture = if (die < 5)
             Soft
           else
             Hard
           game = game.updateCountry(n.copy(postureValue = newPosture))
-          log(s"${n.name} tested: Set posture to $newPosture", Color.MapPieces)
+          log(tr"${n.name} tested: Set posture to $newPosture", Color.MapPieces)
           logWorldPosture()
       }
       true
@@ -4254,58 +4267,58 @@ object LabyrinthAwakening {
   // This is used by some events.
   def rollGovernance(name: String): Unit = {
     val m = game getMuslim name
-    val die = getDieRoll(s"Enter governance die roll for $name: ")
-    log(s"Governance die roll: $die")
+    val die = getDieRoll(tr"Enter governance die roll for $name: ")
+    log(tr"Governance die roll: $die")
     val newGov = if (die < 5) Poor else Fair
     game = game.updateCountry(m.copy(governance = newGov))
-    log(s"Set the governance of $name to ${govToString(newGov)}", Color.MapPieces)
+    log(tr"Set the governance of $name to ${govToString(newGov)}", Color.MapPieces)
   }
 
   // The default drm when rolling US posture is +1
   def rollUSPosture(drms: List[(Int, String)] = Nil): Unit = {
-    val die = getDieRoll("Enter US posture die roll: ")
-    val allDrms = (1, "Rolling US Posture") :: drms
+    val die = getDieRoll(tr"Enter US posture die roll: ")
+    val allDrms = (1, tr"Rolling US Posture") :: drms
     val modifiedDie = die + allDrms.map(_._1).sum
     val newPosture = if (modifiedDie < 5)
       Soft
     else
       Hard
-    log(s"Roll United States posture")
-    log(s"Die roll: $die")
+    log(tr"Roll United States posture")
+    log(tr"Die roll: $die")
     for ((drm, desc) <- allDrms)
       log(f"$drm%+d  $desc")
     if (allDrms.nonEmpty)
-      log(s"Modified roll: $modifiedDie")
+      log(tr"Modified roll: $modifiedDie")
 
     setUSPosture(newPosture)
   }
 
   def setUSPosture(newPosture: String): Unit = {
     if (game.usPosture == newPosture)
-      log(s"US posture remains $newPosture", Color.MapMarker)
+      log(tr"US posture remains $newPosture", Color.MapMarker)
     else {
       game = game.copy(usPosture = newPosture)
-      log(s"Set US posture to $newPosture", Color.MapMarker)
+      log(tr"Set US posture to $newPosture", Color.MapMarker)
     }
   }
 
   def rollCountryPosture(name: String, drm: Int = 0, logWorld: Boolean = true): Unit = {
     assert(name != UnitedStates, "rollCountryPosture() called for United States.  Use RollUSPosture()")
     val n = game.getNonMuslim(name)
-    val die = getDieRoll(s"Enter posture die roll for $name: ")
+    val die = getDieRoll(tr"Enter posture die roll for $name: ")
     val modifiedDie = die + drm
-    log(s"\nRoll posture of $name")
-    log(s"Die roll: $die")
+    log(tr"\nRoll posture of $name")
+    log(tr"Die roll: $die")
     if (drm != 0) {
       log(f"$drm%+d drm")
-      log(s"Modified roll: $modifiedDie")
+      log(tr"Modified roll: $modifiedDie")
     }
     val newPosture = if (modifiedDie < 5) Soft else Hard
     if (n.posture == newPosture)
-      log(s"The posture of $name remains $newPosture", Color.MapPieces)
+      log(tr"The posture of $name remains $newPosture", Color.MapPieces)
     else {
       game = game.updateCountry(n.copy(postureValue = newPosture))
-      log(s"Set the posture of $name to $newPosture", Color.MapPieces)
+      log(tr"Set the posture of $name to $newPosture", Color.MapPieces)
       if (logWorld)
         logWorldPosture()
     }
@@ -4323,10 +4336,10 @@ object LabyrinthAwakening {
     val awakeningMod     = m.awakening
     val reactionMod      = -m.reaction
     logNotZero(prestigeMod,      "Prestige")
-    logNotZero(shiftToGoodMod,   "Shift to Good governance")
-    logNotZero(gwotMod,          "GWOT penalty")
+    logNotZero(shiftToGoodMod,   tr"Shift to Good governance")
+    logNotZero(gwotMod,          tr"GWOT penalty")
     logNotZero(aidMod,           "Aid")
-    logNotZero(adjToGoodAllyMod, "Adjacent to Good Ally")
+    logNotZero(adjToGoodAllyMod, tr"Adjacent to Good Ally")
     logNotZero(awakeningMod,     "Awakening")
     logNotZero(reactionMod,      "Reaction")
 
@@ -4335,7 +4348,7 @@ object LabyrinthAwakening {
 
     val drm = if (game.usResolve(NoMercy)) {
       if (!silent && penalty < 0)
-        log(s"$US Bot with NoMercy resolve ignores DRM penalty")
+        log(tr"$US Bot with NoMercy resolve ignores DRM penalty")
       bonus
     }
     else
@@ -4343,7 +4356,7 @@ object LabyrinthAwakening {
 
     val modRoll = die + drm
     if (!silent && (bonus > 0 || penalty < 0))
-      log(s"Modified roll: $modRoll")
+      log(tr"Modified roll: $modRoll")
     modRoll
   }
 
@@ -4359,19 +4372,19 @@ object LabyrinthAwakening {
 
     val finalDrm = if (game.jihadistIdeology(Virulent)) {
       if (!silent && drm > 0)
-        log(s"$Jihadist Bot with Virulent Ideology ignores DRM penalty for Jihad")
+        log(tr"$Jihadist Bot with Virulent Ideology ignores DRM penalty for Jihad")
       0
     }
     else if (game.jihadistIdeology(Coherent) && !major) {
       if (!silent && drm > 0)
-        log(s"$Jihadist Bot with Coherent Ideology ignores DRM penalty for Minor Jihad")
+        log(tr"$Jihadist Bot with Coherent Ideology ignores DRM penalty for Minor Jihad")
       0
     }
     else
       drm
     val modRoll = die + finalDrm
     if (!silent && (awakeningMod != 0 || reactionMod != 0))
-      log(s"Modified roll: $modRoll")
+      log(tr"Modified roll: $modRoll")
     modRoll
   }
 
@@ -4383,26 +4396,26 @@ object LabyrinthAwakening {
     game.getMuslim(capital).caliphateCandidate
 
   def askDeclareCaliphate(capital: String): Boolean =
-    askYorN(s"Do you wish to declare a Caliphate with $capital as the Capital? (y/n) ")
+    askYorN(tr"Do you wish to declare a Caliphate with $capital as the Capital? (y/n) ")
 
 
   // Throws an exception if a Caliphate already exists
   def declareCaliphate(name: String): Unit = {
-    val side = if (isHuman(Jihadist)) "Player" else "Bot"
+    val side = if (isHuman(Jihadist)) tr"Player" else "Bot"
     val prevGameState = game
     assert(!game.caliphateDeclared, "declareCaliphate() called and a Caliphate Capital already on the map")
     assert(game.isMuslim(name), s"setCaliphateCapital() called on non-muslim country: $name")
     assert(game.getMuslim(name).caliphateCandidate, s"setCaliphateCapital() called on invalid country: $name")
 
-    log(s"\nJihadist $side declares $name as the Caliphate Capital.", Color.Event)
+    log(tr"\nJihadist $side declares $name as the Caliphate Capital.", Color.Event)
     log(separator(), Color.Event)
 
     game = game.copy(caliphateCapital = Some(name))
     for (memberName <- game.allCaliphateMembers) {
       if (memberName == name)
-        log(s"Place Caliphate capital marker in $memberName", Color.MapPieces)
+        log(tr"Place Caliphate capital marker in $memberName", Color.MapPieces)
       else
-        log(s"Place Caliphate member marker in $memberName", Color.MapPieces)
+        log(tr"Place Caliphate member marker in $memberName", Color.MapPieces)
 
       val member = game.getMuslim(memberName)
       flipAllSleepersCells(memberName)
@@ -4448,13 +4461,13 @@ object LabyrinthAwakening {
               .filter(_.caliphateCandidate)
               .map(_.name)
 
-            log(s"\nThe Caliphate capital in $previousCapital has been displaced!", Color.Info)
+            log(tr"\nThe Caliphate capital in $previousCapital has been displaced!", Color.Info)
             log(separator(), Color.Info)
-            log(s"Remove the Caliphate capital marker from $previousCapital", Color.MapPieces)
+            log(tr"Remove the Caliphate capital marker from $previousCapital", Color.MapPieces)
 
             if (candidates.size == 0) {
-              log(s"There are no adjacent countries that can become the new Caliphate capital.", Color.Info)
-              log(s"\nDisplacing the Caliphate capital affects funding and prestige.", Color.Info)
+              log(tr"There are no adjacent countries that can become the new Caliphate capital.", Color.Info)
+              log(tr"\nDisplacing the Caliphate capital affects funding and prestige.", Color.Info)
               game = game.copy(caliphateCapital = None)
               decreaseFunding(2)
               increasePrestige(2)
@@ -4468,13 +4481,13 @@ object LabyrinthAwakening {
               val newCapitalName = if (candidates.size == 1)
                 candidates.head
               else if (isHuman(Jihadist))
-                askSimpleMenu("Choose the new Caliphate capital:", candidates.sorted)
+                askSimpleMenu(tr"Choose the new Caliphate capital:", candidates.sorted)
               else
                 JihadistBot.pickNewCaliphateCapital(previousCapital)
 
               // Replace member marker with capital marker in new Capital.
-              log(s"Remove Caliphate member marker from $newCapitalName", Color.MapPieces)
-              log(s"Place the Caliphate capital marker in $newCapitalName", Color.MapPieces)
+              log(tr"Remove Caliphate member marker from $newCapitalName", Color.MapPieces)
+              log(tr"Place the Caliphate capital marker in $newCapitalName", Color.MapPieces)
               game = game.copy(caliphateCapital = Some(newCapitalName))
 
               // Get new caliphate now that we have updated the capital
@@ -4493,14 +4506,14 @@ object LabyrinthAwakening {
               // Check to see if any of the caliphate members are no longer eligible, or
               // if any new countries are now eligible and log messages accordingly
               for (member <- removedMembers)
-                log(s"Remove the Caliphate member marker from $member", Color.MapPieces)
+                log(tr"Remove the Caliphate member marker from $member", Color.MapPieces)
 
               for (member <- newMembers) {
-                log(s"Place a Caliphate member marker in $member", Color.MapPieces)
+                log(tr"Place a Caliphate member marker in $member", Color.MapPieces)
                 flipAllSleepersCells(member)
               }
 
-              log(s"\nDisplacing the Caliphate capital affects funding and prestige.", Color.Info)
+              log(tr"\nDisplacing the Caliphate capital affects funding and prestige.", Color.Info)
               decreaseFunding(1)
               increasePrestige(1)
               logExtraCellCapacityChange(prevGame)
@@ -4520,11 +4533,11 @@ object LabyrinthAwakening {
             // if any new countries are now eligible and log messages accordingly
             log()
             for (member <- removedMembers)
-              log(s"Remove the Caliphate member marker from $member", Color.MapPieces)
+              log(tr"Remove the Caliphate member marker from $member", Color.MapPieces)
 
             log()
             for (member <- newMembers) {
-              log(s"Place a Caliphate member marker in $member", Color.MapPieces)
+              log(tr"Place a Caliphate member marker in $member", Color.MapPieces)
               flipAllSleepersCells(member)
             }
 
@@ -4564,10 +4577,10 @@ object LabyrinthAwakening {
 
     if (game.useExpansionRules) {
       if (lapsingEventInPlay(ArabWinter))
-        log("No convergence performed because \"Arab Winter\" is in effect", Color.Info)
+        log(tr"No convergence performed because \"Arab Winter\" is in effect", Color.Info)
       else {
         val target = randomConvergenceTarget.name
-        log(s"\nConvergence for ${forCountry} takes place in ${target}")
+        log(tr"\nConvergence for ${forCountry} takes place in ${target}")
         log(separator())
         testCountry(target)
         if (awakening)
@@ -4587,7 +4600,7 @@ object LabyrinthAwakening {
     var first = true
     if (stringValues.isEmpty) {
       if (showNone)
-        s.append("none")
+        s.append(tr"none")
     }
     else {
       val margin = " " * prefix.length
@@ -4638,7 +4651,7 @@ object LabyrinthAwakening {
 
     if (values.isEmpty) {
       if (showNone)
-        Seq("none")
+        Seq(tr"none")
       else
         Seq.empty
     }
@@ -4666,7 +4679,7 @@ object LabyrinthAwakening {
   //  Return true  if the user enters skip.
   //  This allows the caller to discontinue calling pause.
   def pause(optPrompt: Option[String] = None): Boolean = {
-    val prompt = optPrompt.getOrElse("Press Enter to continue")
+    val prompt = optPrompt.getOrElse(tr"Press Enter to continue")
     val (color, reset) = if (game.showColor)
       (Console.GREEN, Console.RESET)
     else
@@ -4678,7 +4691,7 @@ object LabyrinthAwakening {
   def displayLine(text: String = "", color: Option[Color] = None): Unit = {
     color match {
       case Some(color) if game == null || game.showColor =>
-        println(s"${color.sequence}${text}${Console.RESET}")
+        println(tr"${color.sequence}${text}${Console.RESET}")
       case _ =>
         println(text)
     }
@@ -4692,10 +4705,10 @@ object LabyrinthAwakening {
   }
 
   def debug(line: String, color: Option[Color] = None): Unit =
-    log(s"DEBUG: $line", color.orElse(Color.Debug))
+    log(tr"DEBUG: $line", color.orElse(Color.Debug))
 
   def logAdjustment(name: String): Unit = {
-    log(s"\n$name adjusted.", Color.Info)
+    log(tr"\n$name adjusted.", Color.Info)
   }
 
   def inspect[T](name: String, value: T): T = {
@@ -4714,38 +4727,38 @@ object LabyrinthAwakening {
       case x if x.toString.trim == "" => "none"
       case x                          => x.toString.trim
     }
-    log(s"\n$name adjusted from [${normalize(oldValue)}] to [${normalize(newValue)}]", Color.Info)
+    log(tr"\n$name adjusted from [${normalize(oldValue)}] to [${normalize(newValue)}]", Color.Info)
   }
 
   def logAdjustment(countryName: String, attributeName: String, oldValue: Any, newValue: Any): Unit =
-    logAdjustment(s"$countryName: $attributeName", oldValue, newValue)
+    logAdjustment(tr"$countryName: $attributeName", oldValue, newValue)
 
   def logCardPlay(player: Role, card: Card, opsOnly: Boolean = false, allowOpponentTrigger: Boolean = true): Unit = {
     val opponent = player.opponent
     val fakeNews = if (lapsingEventInPlay(FakeNews))
-     """, but will be cancelled by "Fake News""""
+     tr""", but will be cancelled by "Fake News""""
     else
       ""
 
     log()
     log(separator(char = '='), Color.Other)
-    log(s"$player plays $card", Color.Other)
+    log(tr"$player plays $card", Color.Other)
 
     if (card.autoTrigger)
-      log(s"The ${card.association} event will automatically trigger", Color.Info)
+      log(tr"The ${card.association} event will automatically trigger", Color.Info)
     else if ((card.association == player || card.association == Unassociated) && !opsOnly) {
       if (player == Jihadist && lapsingEventInPlay(TheDoorOfItjihad))
-        log(s"The ${card.association} event is NOT playable [The door of Itjihad was closed]", Color.Info)
+        log(tr"The ${card.association} event is NOT playable [The door of Itjihad was closed]", Color.Info)
       else if (card.eventIsPlayable(player))
-        log(s"The ${card.association} event is playable$fakeNews", Color.Info)
+        log(tr"The ${card.association} event is playable$fakeNews", Color.Info)
       else
-        log(s"The ${card.association} event is NOT playable", Color.Info)
+        log(tr"The ${card.association} event is NOT playable", Color.Info)
     }
     else if (card.association == opponent && allowOpponentTrigger) {
       if (card.eventWillTrigger(opponent))
-        log(s"The $opponent event conditions are currently satisfied$fakeNews.", Color.Info)
+        log(tr"The $opponent event conditions are currently satisfied$fakeNews.", Color.Info)
       else
-        log(s"The $opponent event conditions are NOT currently satisfied.", Color.Info)
+        log(tr"The $opponent event conditions are NOT currently satisfied.", Color.Info)
     }
   }
 
@@ -4769,10 +4782,10 @@ object LabyrinthAwakening {
 
   // Get ordinal number.
   def ordinal(i: Int): String = i match {
-    case x if x != 11 && x % 10 == 1 => s"${x}st"
-    case x if x != 12 && x % 10 == 2 => s"${x}nd"
-    case x if x != 13 && x % 10 == 3 => s"${x}rd"
-    case x => s"${x}th"
+    case x if x != 11 && x % 10 == 1 => tr"${x}st"
+    case x if x != 12 && x % 10 == 2 => tr"${x}nd"
+    case x if x != 13 && x % 10 == 3 => tr"${x}rd"
+    case x => tr"${x}th"
   }
 
   def longestString(strings: Seq[String]): Int =
@@ -4815,7 +4828,7 @@ object LabyrinthAwakening {
 
 
   def logWorldPosture(): Unit = {
-    log(s"World Posture is ${game.worldPostureDisplay}  (GWOT penalty ${game.gwotPenalty})", Color.Info)
+    log(tr"World Posture is ${game.worldPostureDisplay}  (GWOT penalty ${game.gwotPenalty})", Color.Info)
   }
 
 
@@ -4835,10 +4848,10 @@ object LabyrinthAwakening {
     var pauseNext = pauseAfter
     if (saveNumber <= lastSaveNumber) {
       val prompt   = if (saveNumber == lastSaveNumber)
-        "Press Enter to continue"
+        tr"Press Enter to continue"
       else
-        "Press Enter to continue (or 'skip' to skip these prompts)"
-      val header   = s">>> History of save point $saveNumber <<<\n"
+        tr"Press Enter to continue (or 'skip' to skip these prompts)"
+      val header   = tr">>> History of save point $saveNumber <<<\n"
       val entries = loadSavedLog(game.saveName, saveNumber)
 
       optWriter match {
@@ -4932,7 +4945,7 @@ object LabyrinthAwakening {
           // Should not get here, but need to avoid compiler match not exhaustive warning
           (maxIndex, 0, None)
         case p::_ =>
-          throw HistoryError(s"Invalid input: $cmdline\nType h ? for help.")
+          throw HistoryError(tr"Invalid input: $cmdline\nType h ? for help.")
       }
       val endIndex = count match {
         case -1         => -1
@@ -4941,7 +4954,7 @@ object LabyrinthAwakening {
       }
 
       if (count == -1) {
-        val help = """|
+        val help = tr"""|
           |History command help
           |-----------------------------------------------------------------------------
           |If you enter the 'history' command with no arguments you will see a menu.
@@ -4975,16 +4988,16 @@ object LabyrinthAwakening {
             printHistorySegment(startIndex, endIndex, true, None)
 
           case Some(path) if (path.isDirectory) =>
-              throw new HistoryError(s"Cannot redirect to a directory ($path)!")
+              throw new HistoryError(tr"Cannot redirect to a directory ($path)!")
           case Some(path) =>
             path.writer { stream =>
               printHistorySegment(startIndex, endIndex, false, Some(stream))
             }
-            println(s"\nHistory was written to file: $path")
+            println(tr"\nHistory was written to file: $path")
         }
     }
     catch {
-      case e: IOException => println(s"IOException: ${e.getMessage}")
+      case e: IOException => println(tr"IOException: ${e.getMessage}")
       case HistoryError(msg) => println(msg)
     }
   }
@@ -5029,26 +5042,26 @@ object LabyrinthAwakening {
 
     val lastAction = mostRecentSaveNumber(game.saveName).get
     val choices = List(
-      choice(true, Last, "Last action"),
-      choice(true, Current, "Current turn actions"),
-      choice(game.turn > 1, Prev, "Previous turn actions"),
-      choice(game.turn > 1, Turn, "Choosen turn actions"),
-      choice(true, All, "Entire history"),
+      choice(true, Last, tr"Last action"),
+      choice(true, Current, tr"Current turn actions"),
+      choice(game.turn > 1, Prev, tr"Previous turn actions"),
+      choice(game.turn > 1, Turn, tr"Choosen turn actions"),
+      choice(true, All, tr"Entire history"),
       choice(true, Done, "Finished"),
     ).flatten
 
-    askMenu("Show history of:", choices).head match {
+    askMenu(tr"Show history of:", choices).head match {
       case Last =>
         printHistorySegment(lastAction, lastAction, false)
 
       case Current =>
         findFirstSavePointOfTurn(game.turn) match {
           case Some(start) if start == game.history.size =>
-            displayLine("\nNo actions yet in the current turn.", Color.Event)
+            displayLine(tr"\nNo actions yet in the current turn.", Color.Event)
           case Some(start) =>
             printHistorySegment(start, lastAction, true)
           case None =>
-            displayLine("\nCould not determine save point.", Color.Event)
+            displayLine(tr"\nCould not determine save point.", Color.Event)
         }
 
       case Prev =>
@@ -5056,14 +5069,14 @@ object LabyrinthAwakening {
           case (Some(start), Some(next)) =>
             printHistorySegment(start, next - 1, true)
           case _ =>
-            displayLine("\nCould not determine save point.", Color.Event)
+            displayLine(tr"\nCould not determine save point.", Color.Event)
         }
 
       case Turn =>
-        val turn = askInt("Show history of which turn", 1, game.turn)
+        val turn = askInt(tr"Show history of which turn", 1, game.turn)
         findFirstSavePointOfTurn(turn) match {
           case Some(start) if start == game.history.size =>
-            displayLine("\nNo actions yet in the current turn.", Color.Event)
+            displayLine(tr"\nNo actions yet in the current turn.", Color.Event)
           case Some(start) if turn == game.turn =>
             printHistorySegment(start, lastAction, true)
           case Some(start) =>
@@ -5071,10 +5084,10 @@ object LabyrinthAwakening {
               case Some(next) =>
                 printHistorySegment(start, next - 1, true)
               case None =>
-                displayLine("\nCould not determine save point.", Color.Event)
+                displayLine(tr"\nCould not determine save point.", Color.Event)
             }
           case None =>
-            displayLine("\nCould not determine save point.", Color.Event)
+            displayLine(tr"\nCould not determine save point.", Color.Event)
         }
 
       case All =>
@@ -5126,13 +5139,13 @@ object LabyrinthAwakening {
     val cardsThisPhase = numCardsPlayedInCurrentPhase()
 
     val scName = if (game.campaign)
-      s"${game.scenarioName} campaign"
+      tr"${game.scenarioName} campaign"
     else
       game.scenarioName
     val gameDesc    = Seq(
-      s"scenario: $scName",
-      s"playing ${game.humanRole}",
-      if (endOfTurn) "" else s"turn ${game.turn}",
+      tr"scenario: $scName",
+      tr"playing ${game.humanRole}",
+      if (endOfTurn) "" else tr"turn ${game.turn}",
       segmentDesc,
     ).filterNot(_.isEmpty).mkString(", ")
     val segment = GameSegment(saveNumber, endOfTurn, Seq(segmentDesc).filterNot(_.isEmpty))
@@ -5209,13 +5222,13 @@ object LabyrinthAwakening {
         case null => None
         case x if x.trim.length == 0 => None
         case VALID_NAME(name) if name.length > 55 =>
-          println("Game names must 55 characters or less")
+          println(tr"Game names must 55 characters or less")
           getName()
 
         case VALID_NAME(name) =>
           if ((gamesDir/name).exists) {
-            displayLine(s"\nA game called '$name' already exists.", Color.Info)
-            if (askYorN(s"Do you want to overwrite the existing game? (y/n) ")) {
+            displayLine(tr"\nA game called '$name' already exists.", Color.Info)
+            if (askYorN(tr"Do you want to overwrite the existing game? (y/n) ")) {
               (gamesDir/name).rmtree()
               Some(name)
             }
@@ -5225,7 +5238,7 @@ object LabyrinthAwakening {
           else
             Some(name)
         case name =>
-          println("Game names must consist of one or more letters, numbers, spaces, dashes or underscores")
+          println(tr"Game names must consist of one or more letters, numbers, spaces, dashes or underscores")
           getName()
       }
     }
@@ -5254,17 +5267,17 @@ object LabyrinthAwakening {
           .filterNot(_.endOfTurn)   // Don't allow rollback to end of turn
           .map {
             case GameSegment(saveNumber, endOfTurn, summary) =>
-              saveNumber -> (s"[Save point $fmt]".format(saveNumber), summary)
+              saveNumber -> (tr"[Save point $fmt]".format(saveNumber), summary)
           }
         val otherChoices: List[(Int, (String, Seq[String]))] = List(
-          choice(pageNum > firstPage, PAGE_UP,   "Page up, show newer save points ", Seq.empty),
-          choice(pageNum < lastPage,  PAGE_DOWN, "Page down, show older save points ", Seq.empty),
+          choice(pageNum > firstPage, PAGE_UP,   tr"Page up, show newer save points ", Seq.empty),
+          choice(pageNum < lastPage,  PAGE_DOWN, tr"Page down, show older save points ", Seq.empty),
           choice(true,                CANCEL,    "Cancel", Seq.empty)
         ).flatten
 
         val current = game.history.last
         // displayLine("\nRollback to the beginning of a previous save point.", Color.Info)
-        displayLine("The save points are displayed with the most recent first.", Color.Info)
+        displayLine(tr"The save points are displayed with the most recent first.", Color.Info)
 
         askMenuWithWrap(prompt, saveChoices:::otherChoices) match {
           case CANCEL      => None
@@ -5277,7 +5290,7 @@ object LabyrinthAwakening {
       if (game.history.size > 1)
         showPage(startPage)
       else {
-        println("\nThere are no previous save points")
+        println(tr"\nThere are no previous save points")
         None
       }
     }
@@ -5288,13 +5301,13 @@ object LabyrinthAwakening {
 
   // Allows the user to roll back to the beginning of any turn.
   def rollback(): Unit = {
-    val prompt = "Roll back to replay starting at which save point:"
+    val prompt = tr"Roll back to replay starting at which save point:"
 
     def promptUser(startPage: Int): Option[Int] = {
-      displayLine("\nRollback to the beginning of a selected save point.", Color.Info)
+      displayLine(tr"\nRollback to the beginning of a selected save point.", Color.Info)
       askSavePoint(prompt, 0) match {
         case Some((saveNumber, pageNum)) =>
-          if (askYorN(s"Are you sure you want to rollback to this save point? (y/n) "))
+          if (askYorN(tr"Are you sure you want to rollback to this save point? (y/n) "))
             Some(saveNumber)
           else
             promptUser(pageNum)
@@ -5308,7 +5321,7 @@ object LabyrinthAwakening {
         val target = saveNumber - 1  // We actually load the previous savePoint
         val oldGameState = game
         val segment = game.history.find(_.saveNumber == saveNumber).get
-        displayLine(s"\nRolling back to start of [Save point ${segment.saveNumber}] ${segment.summary.head}", Color.Info)
+        displayLine(tr"\nRolling back to start of [Save point ${segment.saveNumber}] ${segment.summary.head}", Color.Info)
         game = loadGameState(game.saveName, target)
         saveGameDescription(game.saveName, game.description)  // Update the description file
         // Remove all safe files that succeed this one.
@@ -5325,9 +5338,9 @@ object LabyrinthAwakening {
   def inspect(): Unit = {
     // Pronpt for what to show while inspecting a seleted save point
     def inspectPrompt(segment: GameSegment): Unit = {
-      displayLine(s"\nInspecting prior to [Save point ${segment.saveNumber}] ${segment.summary.head}", Color.Info)
+      displayLine(tr"\nInspecting prior to [Save point ${segment.saveNumber}] ${segment.summary.head}", Color.Info)
       displayLine(separator(), Color.Info)
-      readLine("Inspect (blank to cancel): ") match {
+      readLine(tr"Inspect (blank to cancel): ") match {
         case null | "" =>
         case input =>
           showCommand(Some(input))
@@ -5336,8 +5349,8 @@ object LabyrinthAwakening {
     }
 
     def nextInspect(startPage: Int): Unit = {
-      val prompt = "Inspect which save point:"
-      displayLine("\nInspect the game at the start of a selected save point.", Color.Info)
+      val prompt = tr"Inspect which save point:"
+      displayLine(tr"\nInspect the game at the start of a selected save point.", Color.Info)
       askSavePoint(prompt, startPage) match {
         case Some((saveNumber, pageNum)) =>
           val segment = game.history.find(_.saveNumber == saveNumber).get
@@ -5384,7 +5397,7 @@ object LabyrinthAwakening {
     def showHeader(): Unit = if (!headerShown) {
       headerShown = true
       println()
-      println("The following changes should be made to the game board")
+      println(tr"The following changes should be made to the game board")
       println(separator())
     }
 
@@ -5392,43 +5405,43 @@ object LabyrinthAwakening {
       if (oldValue != newValue) b += msg
 
     show(from.botDifficulties, to.botDifficulties,
-        "Set the bot difficulties to %s".format(to.botDifficulties.map(_.name).mkString(", ")))
-    show(from.goodResources, to.goodResources, s"Set Good Resources to ${to.goodResources}")
-    show(from.islamistResources, to.islamistResources, s"Set Islamic Resources to ${to.islamistResources}")
-    show(from.numGoodOrFair, to.numGoodOrFair, s"Set Good/Fair Countries to ${to.numGoodOrFair}")
-    show(from.numPoorOrIslamic, to.numPoorOrIslamic, s"Set Poor/Islamic Countries to ${to.numPoorOrIslamic}")
-    show(from.prestige, to.prestige, s"Set prestige to ${to.prestige}")
-    show(from.usPosture, to.usPosture, s"Set US posture to ${to.usPosture}")
-    show(from.gwot, to.gwot, s"Set World posture to ${to.worldPostureDisplay}")
-    show(from.reserves.us, to.reserves.us, s"Set US reserves to ${to.reserves.us}")
-    show(from.reserves.jihadist, to.reserves.jihadist, s"Set Jihadist reserves to ${to.reserves.jihadist}")
+        tr"Set the bot difficulties to %s".format(to.botDifficulties.map(_.name).mkString(", ")))
+    show(from.goodResources, to.goodResources, tr"Set Good Resources to ${to.goodResources}")
+    show(from.islamistResources, to.islamistResources, tr"Set Islamic Resources to ${to.islamistResources}")
+    show(from.numGoodOrFair, to.numGoodOrFair, tr"Set Good/Fair Countries to ${to.numGoodOrFair}")
+    show(from.numPoorOrIslamic, to.numPoorOrIslamic, tr"Set Poor/Islamic Countries to ${to.numPoorOrIslamic}")
+    show(from.prestige, to.prestige, tr"Set prestige to ${to.prestige}")
+    show(from.usPosture, to.usPosture, tr"Set US posture to ${to.usPosture}")
+    show(from.gwot, to.gwot, tr"Set World posture to ${to.worldPostureDisplay}")
+    show(from.reserves.us, to.reserves.us, tr"Set US reserves to ${to.reserves.us}")
+    show(from.reserves.jihadist, to.reserves.jihadist, tr"Set Jihadist reserves to ${to.reserves.jihadist}")
     show(from.troopsAvailable, to.troopsAvailable,
-          s"Set troops on the track to ${to.troopsAvailable} (${to.troopCommitment})")
-    show(from.offMapTroops, to.offMapTroops, s"Set troops in off-map box to ${to.offMapTroops}")
-    show(from.militiaAvailable, to.militiaAvailable, s"Set available militia to ${to.militiaAvailable}")
-    show(from.funding, to.funding, s"Set jihadist funding to ${to.funding} (${to.fundingLevel})")
-    show(from.cellsOnTrack, to.cellsOnTrack, s"Set cells on the funding track to ${to.cellsOnTrack}")
-    show(from.extraCellsAvailable, to.extraCellsAvailable, s"Set cells in \"extra cells\" area to ${to.extraCellsAvailable}")
+          tr"Set troops on the track to ${to.troopsAvailable} (${to.troopCommitment})")
+    show(from.offMapTroops, to.offMapTroops, tr"Set troops in off-map box to ${to.offMapTroops}")
+    show(from.militiaAvailable, to.militiaAvailable, tr"Set available militia to ${to.militiaAvailable}")
+    show(from.funding, to.funding, tr"Set jihadist funding to ${to.funding} (${to.fundingLevel})")
+    show(from.cellsOnTrack, to.cellsOnTrack, tr"Set cells on the funding track to ${to.cellsOnTrack}")
+    show(from.extraCellsAvailable, to.extraCellsAvailable, tr"Set cells in \"extra cells\" area to ${to.extraCellsAvailable}")
     show(from.resolvedPlots.sorted, to.resolvedPlots.sorted,
-          s"Set resolvedPlots plots to ${plotsDisplay(to.resolvedPlots)}")
+          tr"Set resolvedPlots plots to ${plotsDisplay(to.resolvedPlots)}")
     show(from.availablePlots.sorted, to.availablePlots.sorted,
-          s"Set available plots to ${plotsDisplay(to.availablePlots, to.humanRole == Jihadist)}")
+          tr"Set available plots to ${plotsDisplay(to.availablePlots, to.humanRole == Jihadist)}")
     show(from.markers.sorted,  to.markers.sorted,
-            s"Set global event markers to: ${markersString(to.markers)}" )
+            tr"Set global event markers to: ${markersString(to.markers)}" )
     (from.firstPlotEntry, to.firstPlotEntry) match {
       case (x, y) if x == y =>  // No change
       case (_, Some(event)) =>
-        b += s"Place $event int the first plot box"
+        b += tr"Place $event int the first plot box"
       case (_, None) =>
-        b += "There should be no first plot card or marker"
+        b += tr"There should be no first plot card or marker"
     }
     if (from.eventsLapsing.sorted != to.eventsLapsing.sorted) {
-      b += "The following events are lapsing:"
+      b += tr"The following events are lapsing:"
       if (to.eventsLapsing.isEmpty)
-        b += "  None"
+        b += tr"  None"
       to.eventsLapsing
         .sorted
-        .foreach(event => b += s"  $event")
+        .foreach(event => b += tr"  $event")
     }
     val (fromDiscard, toDiscard) = (from.cardsDiscarded.toSet, to.cardsDiscarded.toSet)
     val noLongerDiscarded = fromDiscard -- toDiscard
@@ -5437,34 +5450,34 @@ object LabyrinthAwakening {
     val noLongerRemoved = fromRemoved -- toRemoved
     val newlyRemoved = toRemoved -- fromRemoved
     if (noLongerDiscarded.nonEmpty) {
-      b += "The following cards should be retrieved from the Discard pile:"
+      b += tr"The following cards should be retrieved from the Discard pile:"
       noLongerDiscarded
         .toSeq
         .sorted
-        .foreach(c => b += s"  ${cardNumAndName(c)}")
+        .foreach(c => b += tr"  ${cardNumAndName(c)}")
     }
 
     if (noLongerRemoved.nonEmpty) {
-      b += "The following cards should be retrieved from the Removed pile:"
+      b += tr"The following cards should be retrieved from the Removed pile:"
       noLongerRemoved
         .toSeq
         .sorted
-        .foreach(c => b += s"  ${cardNumAndName(c)}")
+        .foreach(c => b += tr"  ${cardNumAndName(c)}")
     }
 
     if (newlyDiscarded.nonEmpty) {
-      b += "The following cards should be added to the Discard pile:"
+      b += tr"The following cards should be added to the Discard pile:"
       newlyDiscarded
         .toSeq
         .sorted
-        .foreach(c => b += s"  ${cardNumAndName(c)}")
+        .foreach(c => b += tr"  ${cardNumAndName(c)}")
     }
     if (newlyRemoved.nonEmpty) {
-      b += "The following cards should be added to the Removed pile:"
+      b += tr"The following cards should be added to the Removed pile:"
       newlyRemoved
         .toSeq
         .sorted
-        .foreach(c => b += s"  ${cardNumAndName(c)}")
+        .foreach(c => b += tr"  ${cardNumAndName(c)}")
     }
 
     if (b.nonEmpty) {
@@ -5473,9 +5486,9 @@ object LabyrinthAwakening {
     }
 
     def showChange(value: Any, desc: String) = value match {
-      case true =>  b += s"Add $desc"
-      case false => b += s"Remove $desc"
-      case x     => b += s"Set $desc to $x"
+      case true =>  b += tr"Add $desc"
+      case false => b += tr"Remove $desc"
+      case x     => b += tr"Set $desc to $x"
     }
     def showC[T](f: Country, optTo: Option[Country], value: (Country) => T, desc: String) = {
       optTo foreach { t =>
@@ -5503,20 +5516,20 @@ object LabyrinthAwakening {
       val toN = if (to isNonMuslim fromM.name) Some(to getNonMuslim fromM.name) else None
 
       if (toN.nonEmpty)
-        b += s"Flip the country mat to the non-Muslim side"
+        b += tr"Flip the country mat to the non-Muslim side"
       showC(fromM, toM orElse toN, m => govToString(m.governance), "governance")
       showM(fromM, toM, _.alignment, "alignment")
-      showC(fromM, toM orElse toN, _.pieces.sleeperCells, "sleeper cells")
-      showC(fromM, toM orElse toN, _.pieces.activeCells, "active cells")
-      showC(fromM, toM orElse toN, _.cadres, "cadre markers")
+      showC(fromM, toM orElse toN, _.pieces.sleeperCells, tr"sleeper cells")
+      showC(fromM, toM orElse toN, _.pieces.activeCells, tr"active cells")
+      showC(fromM, toM orElse toN, _.cadres, tr"cadre markers")
       showC(fromM, toM orElse toN, _.pieces.usTroops, "troops")
       showM(fromM, toM, _.pieces.militia, "militia")
 
-      showM(fromM, toM, _.aidMarkers, "aid markers")
-      showM(fromM, toM, _.awakening, "awakening markers")
-      showM(fromM, toM, _.reaction, "reaction markers")
-      showM(fromM, toM, _.besiegedRegime, "besieged regime marker")
-      showM(fromM, toM, _.regimeChange, "Regime Change")
+      showM(fromM, toM, _.aidMarkers, tr"aid markers")
+      showM(fromM, toM, _.awakening, tr"awakening markers")
+      showM(fromM, toM, _.reaction, tr"reaction markers")
+      showM(fromM, toM, _.besiegedRegime, tr"besieged regime marker")
+      showM(fromM, toM, _.regimeChange, tr"Regime Change")
 
       toM foreach { t =>
         val fromCap = from.isCaliphateCapital(fromM.name)
@@ -5525,25 +5538,25 @@ object LabyrinthAwakening {
         val toMem   = to.isCaliphateMember(t.name)
 
         if (fromCap != toCap)
-          b += s"${if (toCap) "Add" else "Remove"} Caliphate Capital marker"
+          b += (if (toCap) tr"Add Caliphate Capital marker" else tr"Remove Caliphate Capital marker")
         if (fromMem != toMem)
-          b += s"${if (toMem) "Add" else "Remove"} Caliphate member marker"
+          b += (if (toMem) tr"Add Caliphate member marker" else tr"Remove Caliphate member marker")
       }
-      showC(fromM, toM orElse toN, _.wmdCache, "WMD cache")
+      showC(fromM, toM orElse toN, _.wmdCache, tr"WMD cache")
       (toM orElse toN) foreach { t =>
         val newVal = t.plots.sorted
         if (fromM.plots.sorted != newVal)
-          b += s"Plots: ${mapPlotsDisplay(newVal, to.humanRole == Jihadist)}"
+          b += tr"Plots: ${mapPlotsDisplay(newVal, to.humanRole == Jihadist)}"
       }
       (toM orElse toN) foreach { t =>
         val newVal = t.markers.sorted
         if (fromM.markers.sorted != newVal)
-          b += s"Event markers: ${markersString(newVal)}"
+          b += tr"Event markers: ${markersString(newVal)}"
       }
 
       if (b.nonEmpty) {
         showHeader()
-        b.prepend(s"\n${fromM.name} changes:\n${separator()}")
+        b.prepend(tr"\n${fromM.name} changes:\n${separator()}")
         b foreach println
       }
     }
@@ -5555,27 +5568,27 @@ object LabyrinthAwakening {
       val toN = if (to isNonMuslim fromN.name) Some(to getNonMuslim fromN.name) else None
 
       showN(fromN, toN, _.posture, "posture")
-      showC(fromN, toN orElse toM, _.pieces.sleeperCells, "sleeper cells")
-      showC(fromN, toN orElse toM, _.pieces.activeCells, "active cells")
-      showC(fromN, toN orElse toM, _.cadres, "cadre marker")
+      showC(fromN, toN orElse toM, _.pieces.sleeperCells, tr"sleeper cells")
+      showC(fromN, toN orElse toM, _.pieces.activeCells, tr"active cells")
+      showC(fromN, toN orElse toM, _.cadres, tr"cadre marker")
       showC(fromN, toN orElse toM, _.pieces.usTroops, "troops")
-      showC(fromN, toN orElse toM, _.wmdCache, "WMD cache")
+      showC(fromN, toN orElse toM, _.wmdCache, tr"WMD cache")
       (toN orElse toM) foreach { t =>
         val newVal = t.plots.sorted
         if (fromN.plots.sorted != newVal) {
           val visible = to.humanRole == Jihadist ||
                       (t.name == UnitedStates && t.hasMarker(NEST))
-          b += s"Set plots to ${mapPlotsDisplay(newVal, visible)}"
+          b += tr"Set plots to ${mapPlotsDisplay(newVal, visible)}"
         }
       }
       (toN orElse toM) foreach { t =>
         val newVal = t.markers.sorted
         if (fromN.markers.sorted != newVal)
-          b += s"Set markers to ${markersString(newVal)}"
+          b += tr"Set markers to ${markersString(newVal)}"
       }
       if (b.nonEmpty) {
         showHeader()
-        b.prepend(s"\n${fromN.name} changes:\n${separator()}")
+        b.prepend(tr"\n${fromN.name} changes:\n${separator()}")
         b foreach println
       }
     }
@@ -5588,7 +5601,7 @@ object LabyrinthAwakening {
         if (opsAdded > 0) {
           game = game.copy(reserves = game.reserves.copy(us = game.reserves.us + opsAdded))
           log(
-            s"$US adds ${opsString(opsAdded)} to reserves.  Reserves now ${opsString(game.reserves.us)}",
+            tr"$US adds ${opsString(opsAdded)} to reserves.  Reserves now ${opsString(game.reserves.us)}",
             Color.MapMarker)
         }
       case Jihadist =>
@@ -5596,7 +5609,7 @@ object LabyrinthAwakening {
         if (opsAdded > 0) {
           game = game.copy(reserves = game.reserves.copy(jihadist = game.reserves.jihadist + opsAdded))
           log(
-            s"$Jihadist adds ${opsString(opsAdded)} to reserves.  Reserves now ${opsString(game.reserves.jihadist)}",
+            tr"$Jihadist adds ${opsString(opsAdded)} to reserves.  Reserves now ${opsString(game.reserves.jihadist)}",
             Color.MapMarker)
         }
     }
@@ -5609,14 +5622,14 @@ object LabyrinthAwakening {
         val opsRemoved = game.reserves.us - newReserves
         game = game.copy(reserves = game.reserves.copy(us = newReserves))
         log(
-          s"$US subtracts ${opsString(opsRemoved)} from reserves.  Reserves now ${opsString(newReserves)}",
+          tr"$US subtracts ${opsString(opsRemoved)} from reserves.  Reserves now ${opsString(newReserves)}",
           Color.MapMarker)
       case Jihadist if game.reserves.jihadist > 0 && ops > 0 =>
         val newReserves = (game.reserves.jihadist - ops) max 0
         val opsRemoved = game.reserves.jihadist - newReserves
         game = game.copy(reserves = game.reserves.copy(jihadist = newReserves))
         log(
-          s"$Jihadist subtracts ${opsString(opsRemoved)} from reserves.  Reserves now ${opsString(newReserves)}",
+          tr"$Jihadist subtracts ${opsString(opsRemoved)} from reserves.  Reserves now ${opsString(newReserves)}",
           Color.MapMarker)
       case _ =>
     }
@@ -5625,12 +5638,12 @@ object LabyrinthAwakening {
   def clearReserves(role: Role): Unit = {
     if (role == US && game.reserves.us > 0) {
       game = game.copy(reserves = game.reserves.copy(us = 0))
-      log(s"$role reserves set to zero", Color.MapMarker)
+      log(tr"$role reserves set to zero", Color.MapMarker)
       pause()
     }
     else if (role == Jihadist && game.reserves.jihadist > 0) {
       game = game.copy(reserves = game.reserves.copy(jihadist = 0))
-      log(s"$role reserves set to zero", Color.MapMarker)
+      log(tr"$role reserves set to zero", Color.MapMarker)
       pause()
     }
   }
@@ -5661,10 +5674,10 @@ object LabyrinthAwakening {
   def polarization(): Unit = {
     val candidates = game.muslims.filter(m => m.awakeningDelta.abs > 1)
     log()
-    log("Polarization")
+    log(tr"Polarization")
     log(separator())
     if (candidates.isEmpty) {
-      log("No countries affected", Color.Info)
+      log(tr"No countries affected", Color.Info)
       pause()
     }
     else
@@ -5687,7 +5700,7 @@ object LabyrinthAwakening {
         for (name <- names; m = game.getMuslim(name)) {
           m.awakeningDelta match {
             case _ if m.truce  =>
-              log(s"\nPolarization skipped in $name because it is under TRUCE.", Color.Info)
+              log(tr"\nPolarization skipped in $name because it is under TRUCE.", Color.Info)
             case 2 =>
               addAwakeningMarker(name)
             case -2 =>
@@ -5740,9 +5753,9 @@ object LabyrinthAwakening {
       val hitsRemaining =  (unfulfilled + multiplier - 1) / multiplier
 
       log()
-      log(s"$US must absorb ${amountOf(losses, "loss", Some("losses"))}")
+      log(tr"$US must absorb ${amountOf(losses, "loss", Some("losses"))}")
       if (hamaOffensive)
-        log(s"$multiplier losses per hit [Hama Offensive]", Color.Info)
+        log(tr"$multiplier losses per hit [Hama Offensive]", Color.Info)
 
       val (markersLost, troopsLost, militiaLost) = if (isHuman(US)) {
         // If there are any markers representing troops or
@@ -5764,12 +5777,12 @@ object LabyrinthAwakening {
           def nextHit(lossesRemaining: Int, markers: List[TroopsMarker], troops: Int, militia: Int): Unit = {
             if (lossesRemaining > 0 && (markers.nonEmpty || troops > 0 || militia > 0)) {
               val choices = List(
-                choice(troops > 0,  TroopCube,  "Troop cube"),
-                choice(militia > 0, MilitiaCube,"Militia cube")
+                choice(troops > 0,  TroopCube,  tr"Troop cube"),
+                choice(militia > 0, MilitiaCube,tr"Militia cube")
               ).flatten ++
-                (markers.sorted.map(m => TroopMarker(m.name) -> s"${m.name}  (absorbs ${amountOf(m.num, "loss", Some("losses"))})"))
-              println(s"$US must take ${amountOf(lossesRemaining, "more loss", Some("more losses"))}")
-              askMenu("Which unit will take the next loss:", choices).head match {
+                (markers.sorted.map(m => TroopMarker(m.name) -> tr"${m.name}  (absorbs ${amountOf(m.num, "loss", Some("losses"))})"))
+              println(tr"$US must take ${amountOf(lossesRemaining, "more loss", Some("more losses"))}")
+              askMenu(tr"Which unit will take the next loss:", choices).head match {
                 case TroopCube   =>
                   troopsLost  += 1; nextHit(lossesRemaining - 1, markers, troops - 1, militia)
                 case MilitiaCube =>
@@ -5833,12 +5846,12 @@ object LabyrinthAwakening {
       val hitsRemaining =  (unfulfilled + multiplier - 1) / multiplier
       val desc = List(
         if (troopsOrAdvisors) Some("Troops/Advisors") else None,
-        if (expandedROE) Some("Expanded ROE") else None,
+        if (expandedROE) Some(tr"Expanded ROE") else None,
       ).flatten.mkString(", ")
       log()
-      log(s"$Jihadist must absorb ${amountOf(losses, "loss", Some("losses"))}")
+      log(tr"$Jihadist must absorb ${amountOf(losses, "loss", Some("losses"))}")
       if (multiplier > 1)
-        log(s"$multiplier losses per hit [$desc]", Color.Info)
+        log(tr"$multiplier losses per hit [$desc]", Color.Info)
 
       val (cellsLost, sadr) = if (m.totalCells <= losses)
         (m.pieces.only(Cells), m.hasSadr)
@@ -5865,11 +5878,11 @@ object LabyrinthAwakening {
     assert(game.getMuslim(name).civilWar, s"civilWarAttrition() called on non-Civil War country: $name")
 
     if (underTruce(name))
-      log(s"\nNo attrition in $name because it is under TRUCE.", Color.Info)
+      log(tr"\nNo attrition in $name because it is under TRUCE.", Color.Info)
     else {
       val siegeOfMosul = lapsingEventInPlay(SiegeofMosul)
       val hamaOffensiveDisplay = if (hamaOffensive)
-        " (Hama Offensive)"
+        tr" (Hama Offensive)"
       else
         ""
       // Get the fresh instance of the Muslim country
@@ -5877,13 +5890,13 @@ object LabyrinthAwakening {
       // If Siege of Mosul in play then cells are halved and (troops + militia)
       // are doubled
       val usPresence = List(
-        if (m.pieces.militia > 0) Some(s"${m.pieces.militia} militia") else None,
+        if (m.pieces.militia > 0) Some(tr"${m.pieces.militia} militia") else None,
         if (m.numAdvisors > 0) Some(amountOf(m.numAdvisors, "Advisors marker")) else None,
         if (m.pieces.usTroops > 0) Some(amountOf(m.pieces.usTroops, "troop")) else None,
       ).flatten ::: m.troopsMarkers
       val jihadistPresence = List(
           if (m.pieces.totalCells > 0) Some(amountOf(m.pieces.totalCells, "cell")) else None,
-          if (m.hasSadr) Some("Sadr marker") else None,
+          if (m.hasSadr) Some(tr"Sadr marker") else None,
       ).flatten
       val totalCells = if (siegeOfMosul) m.totalCells / 2 else m.totalCells
       val totalTroopsAndMilitia = if (siegeOfMosul) m.totalTroopsAndMilitia * 2 else m.totalTroopsAndMilitia
@@ -5891,49 +5904,49 @@ object LabyrinthAwakening {
         case Nil => "none"
         case _ => usPresence.mkString(", ") + (
                     if (siegeOfMosul)
-                      s" [doubled] = $totalTroopsAndMilitia"
+                      tr" [doubled] = $totalTroopsAndMilitia"
                     else
-                      s" = $totalTroopsAndMilitia"
+                      tr" = $totalTroopsAndMilitia"
                   )
       }
       val jihadistPresenceString = jihadistPresence match {
         case Nil => "none"
         case _ => jihadistPresence.mkString(", ") + (
                     if (siegeOfMosul)
-                      s" [halved] = $totalCells"
+                      tr" [halved] = $totalCells"
                     else
-                      s" = $totalCells"
+                      tr" = $totalCells"
                   )
       }
 
       log()
-      log(s"Attrition: $name$hamaOffensiveDisplay")
+      log(tr"Attrition: $name$hamaOffensiveDisplay")
       log(separator())
       if (siegeOfMosul) {
-        log(s"Siege of Mosul is in effect: cells are halved, troops/militia are doubled", Color.Info)
+        log(tr"Siege of Mosul is in effect: cells are halved, troops/militia are doubled", Color.Info)
       }
-      log(s"US presence: $usPresenceString")
-      log(s"Jihadist presence: $jihadistPresenceString")
+      log(tr"US presence: $usPresenceString")
+      log(tr"Jihadist presence: $jihadistPresenceString")
 
 
-      val jihadDie = getDieRoll(s"Enter Jihadist attrition die roll for $name: ")
-      val usDie = getDieRoll(s"Enter US attrition die roll for $name: ")
+      val jihadDie = getDieRoll(tr"Enter Jihadist attrition die roll for $name: ")
+      val usDie = getDieRoll(tr"Enter US attrition die roll for $name: ")
       val jihadHits = totalCells / 6 + (if (jihadDie <= totalCells % 6) 1 else 0)
       val usHits    = totalTroopsAndMilitia / 6 + (if (usDie <= totalTroopsAndMilitia % 6) 1 else 0)
 
       if (totalCells > 0 || totalTroopsAndMilitia > 0) {
         if (totalTroopsAndMilitia > 0 && totalTroopsAndMilitia % 6 != 0)
-          log(s"\nUS die roll : $usDie")
+          log(tr"\nUS die roll : $usDie")
         else if (totalTroopsAndMilitia > 0)
-          log(s"\nUS die roll : not necessary")
+          log(tr"\nUS die roll : not necessary")
 
         if (totalCells > 0 && totalCells % 6 != 0)
-          log(s"Jihadist die roll: $jihadDie")
+          log(tr"Jihadist die roll: $jihadDie")
         else if (totalCells > 0)
-          log(s"Jihadist die roll: not necessary")
+          log(tr"Jihadist die roll: not necessary")
 
-        log(s"The US inflicts ${amountOf(usHits, "hit")} on the Jihadist")
-        log(s"\nThe Jihadist inflicts ${amountOf(jihadHits, "hit")} on the US")
+        log(tr"The US inflicts ${amountOf(usHits, "hit")} on the Jihadist")
+        log(tr"\nThe Jihadist inflicts ${amountOf(jihadHits, "hit")} on the US")
 
         if (jihadHits + usHits > 0) {
           val unfulfilledJihadHits = usCivilWarLosses(m, jihadHits, hamaOffensive)
@@ -5944,14 +5957,14 @@ object LabyrinthAwakening {
             val delta = unfulfilledJihadHits - unfulfilledUSHits
             if (delta == 0) {
               if (unfulfilledJihadHits != 0)
-                log(s"\nBoth sides have ${amountOf(unfulfilledJihadHits, "unfulfilled hit")}.  No further effects.")
+                log(tr"\nBoth sides have ${amountOf(unfulfilledJihadHits, "unfulfilled hit")}.  No further effects.")
             }
             else {
               log()
               if (unfulfilledJihadHits > 0)
-                log(s"${amountOf(unfulfilledJihadHits, "unfulfilled Jihadist hit")} against the US")
+                log(tr"${amountOf(unfulfilledJihadHits, "unfulfilled Jihadist hit")} against the US")
               if (unfulfilledUSHits > 0)
-                log(s"${amountOf(unfulfilledUSHits, "unfulfilled US hit")} against the Jihadist")
+                log(tr"${amountOf(unfulfilledUSHits, "unfulfilled US hit")} against the Jihadist")
               if (delta > 0) {
                 val (shifts, newAlign) = (delta, m.alignment) match {
                   case (_, Adversary) => (0, Adversary)
@@ -5999,10 +6012,10 @@ object LabyrinthAwakening {
   def endTurnCivilWarAttrition(): Unit = {
     def civilWars = game.muslims.filter(_.civilWar)
     log()
-    log("Civil War Attrition")
+    log(tr"Civil War Attrition")
     log(separator())
     if (civilWars.isEmpty) {
-      log("No countries in civil war")
+      log(tr"No countries in civil war")
       pause()
     }
     else {
@@ -6010,10 +6023,10 @@ object LabyrinthAwakening {
         val totalAdvisors = civilWars.map(_.numAdvisors).sum
         // Add militia for any Advisors present
         if (civilWars.exists(_.numAdvisors > 0)) {
-          log("\nAdvisors")
+          log(tr"\nAdvisors")
           log(separator())
           if (game.militiaAvailable == 0) {
-            log("There are no available militia")
+            log(tr"There are no available militia")
             pause()
           }
           else if (game.militiaAvailable >= totalAdvisors) {
@@ -6030,10 +6043,10 @@ object LabyrinthAwakening {
                 .map(m => (m.name, m.numAdvisors)).toMap
               def nextMilita(numLeft: Int): Unit = if (numLeft > 0) {
                 val unfulfilled = advisorMap.values.sum
-                val target      = askCountry("Place militia in which country: ", advisorMap.keys.toList.sorted)
+                val target      = askCountry(tr"Place militia in which country: ", advisorMap.keys.toList.sorted)
                 val numAdvisors = advisorMap(target)
                 val maxNum      = numAdvisors min numLeft
-                val num         = askInt(s"Place how many militia in $target", 1, maxNum)
+                val num         = askInt(tr"Place how many militia in $target", 1, maxNum)
                 addMilitiaToCountry(target, num)
                 if (num == numAdvisors)
                   advisorMap -= target
@@ -6042,7 +6055,7 @@ object LabyrinthAwakening {
                 nextMilita(numLeft - num)
 
               }
-              println("\nThere are more Advisors markers than available militia")
+              println(tr"\nThere are more Advisors markers than available militia")
               nextMilita(game.militiaAvailable)
 
             }
@@ -6082,14 +6095,14 @@ object LabyrinthAwakening {
         // The Bot will never do this.
         val usReserves = game.reserves.us
         val addReserves = if (ops < tested.governance && isHuman(US) && ops + usReserves >= tested.governance) {
-          displayLine(s"\n${opsString(ops)} is not enough to complete the War of Ideas in $name.", Color.Info)
-          askYorN(s"\nWould you like to expend your reserves of ${opsString(usReserves)}? (y/n) ")
+          displayLine(tr"\n${opsString(ops)} is not enough to complete the War of Ideas in $name.", Color.Info)
+          askYorN(tr"\nWould you like to expend your reserves of ${opsString(usReserves)}? (y/n) ")
         }
         else
           false
 
         val totalOps = if (addReserves) {
-          log(s"\n$US player expends their reserves of ${opsString(usReserves)}", Color.Info)
+          log(tr"\n$US player expends their reserves of ${opsString(usReserves)}", Color.Info)
           game = game.copy(reserves = game.reserves.copy(us = 0))
           ops + usReserves
         }
@@ -6097,45 +6110,45 @@ object LabyrinthAwakening {
           ops
 
         if (totalOps < tested.governance) {
-          log(s"Not enough Ops to complete War of Ideas in $name")
+          log(tr"Not enough Ops to complete War of Ideas in $name")
         }
         else {
-          log(s"$US performs War of Ideas in $name")
+          log(tr"$US performs War of Ideas in $name")
           log(separator())
-          val die = getDieRoll(s"Enter WoI die roll for $name: ", Some(US))
-          log(s"Die roll: $die")
+          val die = getDieRoll(tr"Enter WoI die roll for $name: ", Some(US))
+          log(tr"Die roll: $die")
           val modRoll = modifyWoiRoll(die, tested, ignoreGwotPenalty)
           if (modRoll <= 4) {
-            log("Failure")
-            log(s"$name remains ${govToString(tested.governance)} ${tested.alignment}", Color.MapPieces)
+            log(tr"Failure")
+            log(tr"$name remains ${govToString(tested.governance)} ${tested.alignment}", Color.MapPieces)
             if (modRoll == 4 && tested.aidMarkers == 0)
               addAidMarker(name)
           }
           else if (tested.isNeutral) {
-            log("Success")
+            log(tr"Success")
             setAlignment(name, Ally)
           }
           else {
-            log("Success")
+            log(tr"Success")
             improveGovernance(name, 1, canShiftToGood = true)
           }
         }
 
-      case n: NonMuslimCountry if n.iranSpecialCase => println("Cannot do War of Ideas in Iran")
+      case n: NonMuslimCountry if n.iranSpecialCase => println(tr"Cannot do War of Ideas in Iran")
       case n: NonMuslimCountry =>
         log()
-        log(s"$US performs War of Ideas in $name")
+        log(tr"$US performs War of Ideas in $name")
         log(separator())
-        val die = getDieRoll(s"Enter WoI die roll for $name: ", Some(US))
+        val die = getDieRoll(tr"Enter WoI die roll for $name: ", Some(US))
         val newPosture = if (die > 4) Hard else Soft
         game = game.updateCountry(n.copy(postureValue = newPosture))
-        log(s"Die roll: $die")
+        log(tr"Die roll: $die")
         if (newPosture == n.posture)
-          log(s"Posture of $name remains $newPosture", Color.MapPieces)
+          log(tr"Posture of $name remains $newPosture", Color.MapPieces)
         else
-          log(s"Change posture of $name from ${n.posture} to $newPosture", Color.MapPieces)
+          log(tr"Change posture of $name from ${n.posture} to $newPosture", Color.MapPieces)
         if (newPosture == game.usPosture) {
-          log(s"Increase US prestige by 1 (New posture matches US posture)")
+          log(tr"Increase US prestige by 1 (New posture matches US posture)")
           increasePrestige(1)
         }
         logWorldPosture()
@@ -6153,8 +6166,8 @@ object LabyrinthAwakening {
       log()
       moveTroops(source, dest, numTroops)
       val m = game.getMuslim(dest)
-      val die = getDieRoll(s"Enter governance die roll for $dest: ", Some(US))
-      log(s"Governance die roll: $die")
+      val die = getDieRoll(tr"Enter governance die roll for $dest: ", Some(US))
+      log(tr"Governance die roll: $die")
       val newGov = if (die < 5) Poor else Fair
       addOpsTarget(dest)
       val updatedPieces = m.pieces
@@ -6170,9 +6183,9 @@ object LabyrinthAwakening {
 
       if (newGov == Fair)
         addTestedOrImprovedToFairOrGood(dest)
-      log(s"Place a green regime change marker in $dest", Color.MapPieces)
-      log(s"Set governance of ${m.name} ${govToString(newGov)}", Color.MapPieces)
-      log(s"Set alignment of ${m.name} Ally", Color.MapPieces)
+      log(tr"Place a green regime change marker in $dest", Color.MapPieces)
+      log(tr"Set governance of ${m.name} ${govToString(newGov)}", Color.MapPieces)
+      log(tr"Set alignment of ${m.name} Ally", Color.MapPieces)
       rollPrestige()
       endCivilWar(dest)  // Can't have civil war in regime change performed due to event, etc.
       if (dest == Iraq)
@@ -6194,9 +6207,9 @@ object LabyrinthAwakening {
     moveTroops(source, dest, numTroops)
     val m = game.getMuslim(source)
     if (m.aidMarkers > 0)
-      log(s"Remove aid marker${if (m.aidMarkers > 1) "s" else ""} from ${m.name}", Color.MapPieces)
+      log(if (m.aidMarkers > 1) tr"Remove aid markers from ${m.name}" else tr"Remove aid marker from ${m.name}", Color.MapPieces)
     if (!m.besiegedRegime)
-      log(s"Add besieged regime marker to ${m.name}", Color.MapPieces)
+      log(tr"Add besieged regime marker to ${m.name}", Color.MapPieces)
     game = game.updateCountry(m.copy(aidMarkers = 0,besiegedRegime = true))
     rollPrestige()
   }
@@ -6208,7 +6221,7 @@ object LabyrinthAwakening {
     addOpsTarget(target)
     addDisruptedTarget(target)
     if (globalEventInPlay(AlAnbar) && AlAnbarTargets(target))
-      log(s"Disrupt removes only 1 cell [$AlAnbar]", Color.Event)
+      log(tr"Disrupt removes only 1 cell [$AlAnbar]", Color.Event)
 
     game.disruptLosses(target) match {
       case Some(Left(numCells)) =>
@@ -6224,7 +6237,7 @@ object LabyrinthAwakening {
         throw new IllegalStateException(s"performDisrupt(): $target has no cells or cadre")
     }
     if (bumpPrestige && game.usResolve(Adept)) {
-      log(s"$US Bot with Adept resolve disrupt increases prestige by 2")
+      log(tr"$US Bot with Adept resolve disrupt increases prestige by 2")
       increasePrestige(2)
     }
     else if (bumpPrestige)
@@ -6248,21 +6261,21 @@ object LabyrinthAwakening {
     if (plot == PlotWMD) {
       val updatedPlots = game.plotData.copy(removedPlots = plot :: game.removedPlots)
       game = game.copy(plotData = updatedPlots)
-      log(s"$plot alerted in $countryName, remove it from the game.", Color.MapPieces)
+      log(tr"$plot alerted in $countryName, remove it from the game.", Color.MapPieces)
       if (game.useExpansionRules) {
-        log(s"Increase prestige 1 (alerting WMD plot)")
+        log(tr"Increase prestige 1 (alerting WMD plot)")
         increasePrestige(1)
       }
     }
     else if (game.useExpansionRules) {
       val updatedPlots = game.plotData.copy(resolvedPlots = plot :: game.resolvedPlots)
       game = game.copy(plotData = updatedPlots)
-      log(s"$plot alerted in $countryName, move it to the resolved plots box.", Color.MapPieces)
+      log(tr"$plot alerted in $countryName, move it to the resolved plots box.", Color.MapPieces)
     }
     else {
       val updatedPlots = game.plotData.copy(availablePlots = plot :: game.availablePlots)
       game = game.copy(plotData = updatedPlots)
-      log(s"$plot alerted in $countryName, move it to the available plots box.", Color.MapPieces)
+      log(tr"$plot alerted in $countryName, move it to the available plots box.", Color.MapPieces)
     }
   }
 
@@ -6279,7 +6292,7 @@ object LabyrinthAwakening {
           if (active)
             hideActiveCells(to, 1)
           else
-            log("Travelling a sleeper cell within the same country has no further effect", Color.MapPieces)
+            log(tr"Travelling a sleeper cell within the same country has no further effect", Color.MapPieces)
         }
         else
           moveCellsBetweenCountries(from, to, 1, active, forTravel = true)
@@ -6295,7 +6308,7 @@ object LabyrinthAwakening {
       case Nil => Nil
       case TravelAttempt(from, to, active) :: remaining =>
         log()
-        log(s"Attempt travel from $from to $to")
+        log(tr"Attempt travel from $from to $to")
         log(separator())
         testCountry(to)
         addOpsTarget(to)
@@ -6305,25 +6318,25 @@ object LabyrinthAwakening {
                            qatariCrisisAdjacencyMap.contains(from) &&
                            qatariCrisisAdjacencyMap.contains(to))
 
-             s" [$QatariCrisis]"
+             tr" [$QatariCrisis]"
           else
             ""
 
-          log(s"Travel from $from to $to succeeds automatically$qatari")
+          log(tr"Travel from $from to $to succeeds automatically$qatari")
           handleResult(true, from, to, active)
         }
         else {
-          val die = getDieRoll("Enter travel die roll: ", Some(Jihadist))
-          log(s"Die roll: $die")
+          val die = getDieRoll(tr"Enter travel die roll: ", Some(Jihadist))
+          log(tr"Die roll: $die")
           val modRoll = if (game.isTrainingCamp(from)) {
-            log(s"-1 Travelling from Training Camps")
-            log(s"Modified roll: ${die - 1}")
+            log(tr"-1 Travelling from Training Camps")
+            log(tr"Modified roll: ${die - 1}")
             die - 1
           }
           else
             die
           val success = modRoll <= game.getCountry(to).governance
-          log(if (success) "Success" else "Failure")
+          log(if (success) tr"Success" else tr"Failure")
           handleResult(success, from, to, active)
         }
         (to, success) :: performTravels(remaining)
@@ -6343,28 +6356,28 @@ object LabyrinthAwakening {
     attempts match {
       case Nil => 0
       case _ if game.availablePlots.isEmpty =>
-        log(s"There are no more available plots")
+        log(tr"There are no more available plots")
         0
       case PlotAttempt(name, active) :: remaining =>
         log()
-        log(s"Plot attempt in $name")
+        log(tr"Plot attempt in $name")
         log(separator())
         testCountry(name)  // It is possible that the country was reverted to untested by an event.
         if (active)
-          log("Using an already active cell")
+          log(tr"Using an already active cell")
         else
           flipSleeperCells(name, 1)
-        val die = getDieRoll("Enter plot die roll: ", Some(Jihadist))
-        log(s"Die roll: $die")
+        val die = getDieRoll(tr"Enter plot die roll: ", Some(Jihadist))
+        log(tr"Die roll: $die")
         val success = die <= game.getCountry(name).governance
-        log(if (success) "Success" else "Failure")
+        log(if (success) tr"Success" else tr"Failure")
 
         if (success) {
           // Ask the user which plot to place.  The Bot takes a random plot regardless of ops spent.
           val plots = if (isHuman(Jihadist))
             askAvailablePlots(1, ops)
           else if (game.jihadistIdeology(Attractive)) {
-            log(s"$Jihadist Bot with Attractive Ideology places two plots")
+            log(tr"$Jihadist Bot with Attractive Ideology places two plots")
             JihadistBot.selectPlotMarkers(name, 2, game.availablePlots)
           }
           else
@@ -6382,7 +6395,7 @@ object LabyrinthAwakening {
     @tailrec def showNext(list: List[Plot], index: Int): Unit = list match {
       case Nil =>
       case plot :: rest =>
-        println(s"$index) ${plot.name}")
+        println(tr"$index) ${plot.name}")
         showNext(rest, index + 1)
     }
     showNext(plots.toList, 1)
@@ -6407,20 +6420,20 @@ object LabyrinthAwakening {
       case Nil => Nil
       case JihadTarget(name, major, cells, sadr, phantoms, ignoreFailures)::remaining =>
         val m = game.getMuslim(name)
-        val jihad = if (major) "Major Jihad" else "Jihad"
+        val jihad = if (major) tr"Major Jihad" else "Jihad"
         assert(!m.isIslamistRule, s"Cannot perform $jihad in Islamist Rule country")
         assert(!(major && m.isGood), s"Cannot perform $jihad in country with Good governance")
         val numAttempts = cells.total + phantoms + (if (sadr) 1 else 0)
         log()
-        log(s"Conduct $jihad in $name")
+        log(tr"Conduct $jihad in $name")
         log(separator())
         testCountry(name)  // It is possible that the country was reverted to untested by an event.
         if (major) {
           val failureMsg = if (ignoreFailures)
-            ", ignoring failures"
+            tr", ignoring failures"
           else
             ""
-          log(s"Rolling ${diceString(numAttempts)}$failureMsg")
+          log(tr"Rolling ${diceString(numAttempts)}$failureMsg")
           flipAllSleepersCells(name)
         }
         else {
@@ -6433,14 +6446,14 @@ object LabyrinthAwakening {
             disp += "Sadr"
 
           val usingMsg = if (disp.nonEmpty)
-            s", using ${disp.mkString(", ")}"
+            tr", using ${disp.mkString(", ")}"
           else
             ""
           val failureMsg = if (ignoreFailures)
-            ", ignoring failures"
+            tr", ignoring failures"
           else
             ""
-          log(s"Rolling ${diceString(numAttempts)}$usingMsg$failureMsg")
+          log(tr"Rolling ${diceString(numAttempts)}$usingMsg$failureMsg")
           if (cells.sleeperCells > 0)
             flipSleeperCells(name, cells.sleeperCells)
         }
@@ -6448,11 +6461,11 @@ object LabyrinthAwakening {
         def nextAttempt(num: Int): Int = num match {
           case n if n <= numAttempts =>
             val ord = if (numAttempts == 1) "" else s"${ordinal(num)} "
-            val die = getDieRoll(s"Enter ${ord}Jihad die roll: ", Some(Jihadist))
-            log(s"\n${ord}Die roll: $die")
+            val die = getDieRoll(tr"Enter ${ord}Jihad die roll: ", Some(Jihadist))
+            log(tr"\n${ord}Die roll: $die")
             val modRoll = modifyJihadRoll(die, m, major)
             val result  = modRoll <= m.governance
-            log(if (result) "Success" else "Failure")
+            log(if (result) tr"Success" else tr"Failure")
             (if (result) 1 else 0) + nextAttempt(num + 1)
           case _ => 0  // No more attempts
         }
@@ -6466,7 +6479,7 @@ object LabyrinthAwakening {
         )
         log()
         if (major)
-          log(s"Major Jihad ${if (majorSuccess) "succeeds" else "fails"}")
+          log(tr"Major Jihad ${if (majorSuccess) tr"succeeds" else tr"fails"}")
         // Remove one active cell for each failure
         if (!ignoreFailures) {
           val actives = Pieces(activeCells = if (sadrFailure) failures -1 else failures)
@@ -6489,21 +6502,21 @@ object LabyrinthAwakening {
 
   def performCardEvent(card: Card, role: Role, triggered: Boolean = false): Boolean = {
     if (!card.autoTrigger && lapsingEventInPlay(FakeNews)) {
-      log("\n%s event \"%s\" is cancelled by \"Fake News\"".format(card.association, card.cardName), Color.Event)
+      log(tr"\n%s event \"%s\" is cancelled by \"Fake News\"".format(card.association, card.cardName), Color.Event)
       removeLapsingEvent(FakeNews)
       false  // Event was cancelled
     }
     else if (!card.autoTrigger && triggered && !card.eventConditionsMet(role)) {
-      log("\n%s event \"%s\" does not trigger. The event conditions are not satisfied. ".format(card.association, card.cardName))
+      log(tr"\n%s event \"%s\" does not trigger. The event conditions are not satisfied. ".format(card.association, card.cardName))
       false
     }
     else {
       if (card.autoTrigger)
-        log("\n%s automatic event \"%s\" triggers".format(card.association, card.cardName))
+        log(tr"\n%s automatic event \"%s\" triggers".format(card.association, card.cardName))
       else if (triggered)
-        log("\n%s event \"%s\" triggers".format(card.association, card.cardName))
+        log(tr"\n%s event \"%s\" triggers".format(card.association, card.cardName))
       else
-        log("\n%s executes the \"%s\" event".format(role, card.cardName))
+        log(tr"\n%s executes the \"%s\" event".format(role, card.cardName))
       log(separator())
       card.executeEvent(role)
 
@@ -6529,28 +6542,28 @@ object LabyrinthAwakening {
 
   def addCardToDiscardPile(cardNumber: Int): Unit = {
     if (cardNumber == CriticalMiddle) {
-      log("\nIMPORTANT!", Color.Event)
-      log("Place the \"Critical Middle\" card in the approximate middle of the draw pile.", Color.Event)
+      log(tr"\nIMPORTANT!", Color.Event)
+      log(tr"Place the \"Critical Middle\" card in the approximate middle of the draw pile.", Color.Event)
     }
     else {
-      log("\nPut %s in the discard pile".format(deck(cardNumber).numAndName), Color.Event)
+      log(tr"\nPut %s in the discard pile".format(deck(cardNumber).numAndName), Color.Event)
       game = game.copy(cardsDiscarded = cardNumber :: game.cardsDiscarded)
     }
   }
 
   def removeCardFromGame(cardNumber: Int): Unit = {
-    log("\nRemove %s from the game".format(deck(cardNumber).numAndName), Color.Event)
+    log(tr"\nRemove %s from the game".format(deck(cardNumber).numAndName), Color.Event)
     game = game.copy(cardsRemoved = cardNumber :: game.cardsRemoved)
   }
 
   def putCardInLapsingBox(cardNumber: Int): Unit = {
-    log("\nPut %s in the lapsing box".format(deck(cardNumber).numAndName), Color.Event)
+    log(tr"\nPut %s in the lapsing box".format(deck(cardNumber).numAndName), Color.Event)
     game = game.copy(eventsLapsing = LapsingEntry(cardNumber) :: game.eventsLapsing)
   }
 
   def cardDrawnFromFirstPlotBox(cardNumber: Int): Unit = {
-    log("\n%s drawn from the 1st Plot box".format(deck(cardNumber).numAndName), Color.Event)
-    log("Place an inuse marker in the first plot box.", Color.Event)
+    log(tr"\n%s drawn from the 1st Plot box".format(deck(cardNumber).numAndName), Color.Event)
+    log(tr"Place an inuse marker in the first plot box.", Color.Event)
     // Card number of zero used for 1st Plot marker
     game = game.copy(firstPlotEntry = Some(LapsingEntry(0, discarded = true)))
   }
@@ -6558,23 +6571,23 @@ object LabyrinthAwakening {
   // Prestige roll used
   //   After regime change, withdraw, unblocked plot in the US, or by event.
   def rollPrestige(): Unit = {
-    log("\nRoll Prestige...", Color.Info)
+    log(tr"\nRoll Prestige...", Color.Info)
     log(separator(), Color.Info)
-    val dirDie = getDieRoll(s"Enter die roll for prestige change direction: ")
+    val dirDie = getDieRoll(tr"Enter die roll for prestige change direction: ")
     val shiftDice   = List(
-      getDieRoll(s"Enter 1st die roll for prestige change value: "),
-      getDieRoll(s"Enter 2nd die roll for prestige change value: ")
+      getDieRoll(tr"Enter 1st die roll for prestige change value: "),
+      getDieRoll(tr"Enter 2nd die roll for prestige change value: ")
     )
     val shiftAmount = shiftDice.min
     val drm = if (game.gwotPenalty > 0) -1 else 0
     val increase = (dirDie + drm >= 5)
 
-    log(s"Direction roll: $dirDie")
+    log(tr"Direction roll: $dirDie")
     if (game.gwotPenalty > 0) {
-      log(s"-1: GWOT penalty is not zero")
-      log(s"Modified roll: ${dirDie - 1}")
+      log(tr"-1: GWOT penalty is not zero")
+      log(tr"Modified roll: ${dirDie - 1}")
     }
-    log(s"Rolls for shift amount: ${shiftDice.head} and ${shiftDice.last} (lowest value is used)")
+    log(tr"Rolls for shift amount: ${shiftDice.head} and ${shiftDice.last} (lowest value is used)")
     if (increase)
       increasePrestige(shiftAmount)
     else
@@ -6591,16 +6604,16 @@ object LabyrinthAwakening {
       val newGov = (m.governance - levels) max minGov
       val delta  = m.governance - newGov
       if (delta == 0)
-        log(s"The governance of $name remains ${govToString(m.governance)}", Color.MapPieces)
+        log(tr"The governance of $name remains ${govToString(m.governance)}", Color.MapPieces)
       else {
         if (newGov == Good) {
           // Note: "Training Camps" marker is handle specially.
-          log(s"Improve governance of $name to ${govToString(newGov)}", Color.MapPieces)
-          if (m.besiegedRegime) log(s"Remove besieged regime marker from $name", Color.MapPieces)
-          if (m.aidMarkers > 0) log(s"Remove ${amountOf(m.aidMarkers, "aid marker")} from $name", Color.MapPieces)
-          if (m.awakening > 0 ) log(s"Remove ${amountOf(m.awakening, "awakening marker")} from $name", Color.MapPieces)
-          if (m.reaction > 0  ) log(s"Remove ${amountOf(m.reaction, "reaction marker")} from $name", Color.MapPieces)
-          if (m.pieces.militia > 0   ) log(s"Remove ${m.pieces.militia} militia from $name", Color.MapPieces)
+          log(tr"Improve governance of $name to ${govToString(newGov)}", Color.MapPieces)
+          if (m.besiegedRegime) log(tr"Remove besieged regime marker from $name", Color.MapPieces)
+          if (m.aidMarkers > 0) log(tr"Remove ${amountOf(m.aidMarkers, "aid marker")} from $name", Color.MapPieces)
+          if (m.awakening > 0 ) log(tr"Remove ${amountOf(m.awakening, "awakening marker")} from $name", Color.MapPieces)
+          if (m.reaction > 0  ) log(tr"Remove ${amountOf(m.reaction, "reaction marker")} from $name", Color.MapPieces)
+          if (m.pieces.militia > 0   ) log(tr"Remove ${m.pieces.militia} militia from $name", Color.MapPieces)
 
           evaluateCaliphateChanges {
             val improved = m.copy(
@@ -6619,9 +6632,9 @@ object LabyrinthAwakening {
             performConvergence(forCountry = name, awakening = true)
         }
         else {
-          log(s"Improve the governance of $name to ${govToString(newGov)}", Color.MapPieces)
+          log(tr"Improve the governance of $name to ${govToString(newGov)}", Color.MapPieces)
           if (m.awakening > 0)
-            log(s"Remove ${amountOf(delta min m.awakening, "awakening marker")} from $name", Color.MapPieces)
+            log(tr"Remove ${amountOf(delta min m.awakening, "awakening marker")} from $name", Color.MapPieces)
           val improved = m.copy(
               governance = newGov,
               awakening  = (m.awakening - delta) max 0 // Remove one awakening for each level actually improved
@@ -6653,21 +6666,21 @@ object LabyrinthAwakening {
       val newGov = (m.governance + levels) min maxGov
       val delta  = newGov - m.governance
       if (delta == 0)
-        log(s"The governance of $name remains ${govToString(m.governance)}", Color.MapPieces)
+        log(tr"The governance of $name remains ${govToString(m.governance)}", Color.MapPieces)
       else {
         if (newGov == IslamistRule) {
-          log(s"Set governance of $name to ${govToString(newGov)}", Color.MapPieces)
+          log(tr"Set governance of $name to ${govToString(newGov)}", Color.MapPieces)
           increaseFunding(m.resourceValue)
           if (m.totalTroopsThatAffectPrestige > 0) {
-            log(s"Set US prestige to 1 (troops present)", Color.MapMarker)
+            log(tr"Set US prestige to 1 (troops present)", Color.MapMarker)
             game = game.copy(prestige = 1)
           }
           // Always remove aid when degraded to IR
-          if (m.besiegedRegime) log(s"Remove besieged regime marker from $name", Color.MapPieces)
-          if (m.aidMarkers > 0) log(s"Remove ${amountOf(m.aidMarkers, "aid marker")} from $name", Color.MapPieces)
-          if (m.awakening > 0 ) log(s"Remove ${amountOf(m.awakening, "awakening marker")} from $name", Color.MapPieces)
-          if (m.reaction > 0  ) log(s"Remove ${amountOf(m.reaction, "reaction marker")} from $name", Color.MapPieces)
-          if (m.pieces.militia > 0   ) log(s"Remove ${m.pieces.militia} militia from $name", Color.MapPieces)
+          if (m.besiegedRegime) log(tr"Remove besieged regime marker from $name", Color.MapPieces)
+          if (m.aidMarkers > 0) log(tr"Remove ${amountOf(m.aidMarkers, "aid marker")} from $name", Color.MapPieces)
+          if (m.awakening > 0 ) log(tr"Remove ${amountOf(m.awakening, "awakening marker")} from $name", Color.MapPieces)
+          if (m.reaction > 0  ) log(tr"Remove ${amountOf(m.reaction, "reaction marker")} from $name", Color.MapPieces)
+          if (m.pieces.militia > 0   ) log(tr"Remove ${m.pieces.militia} militia from $name", Color.MapPieces)
           // When a country becomes IR, any plots in the country remain
           val degraded = m.copy(
             governance = IslamistRule,
@@ -6691,9 +6704,9 @@ object LabyrinthAwakening {
           log()
         }
         else {
-          log(s"Degrade the governance of $name to ${govToString(newGov)}", Color.MapPieces)
+          log(tr"Degrade the governance of $name to ${govToString(newGov)}", Color.MapPieces)
           if (m.reaction > 0)
-            log(s"Remove ${amountOf(delta min m.reaction, "reaction marker")} from $name", Color.MapPieces)
+            log(tr"Remove ${amountOf(delta min m.reaction, "reaction marker")} from $name", Color.MapPieces)
           // Remove One reaction for each level actually degraded
           val degraded = m.copy(governance = newGov, reaction = (m.reaction - delta)  max 0)
           evaluateCaliphateChanges {
@@ -6709,7 +6722,7 @@ object LabyrinthAwakening {
     if (m.isUntested) {
       val align = alignment getOrElse Neutral
       game = game.updateCountry(m.copy(governance = gov, alignment = align))
-      log(s"Set $name to ${govToString(gov)} $align", Color.MapPieces)
+      log(tr"Set $name to ${govToString(gov)} $align", Color.MapPieces)
     }
     else {
       // Use the improveGovernance/degradeGovernance functions to make sure
@@ -6727,11 +6740,11 @@ object LabyrinthAwakening {
   def setAlignment(name: String, newAlign: String): Unit = {
     var m = game.getMuslim(name)
     if (m.isUntested || m.alignment != newAlign) {
-      log(s"Set the alignment of $name to $newAlign", Color.MapPieces)
+      log(tr"Set the alignment of $name to $newAlign", Color.MapPieces)
       game = game.updateCountry(m.copy(alignment = newAlign))
       if (name == Iran && newAlign != Adversary && (game.getCountry(Iran).hasMarker(TradeEmbargoJihadist))) {
         removeEventMarkersFromCountry(Iran, TradeEmbargoJihadist)
-        log("Iran may resume oil exports", Color.Event)
+        log(tr"Iran may resume oil exports", Color.Event)
       }
       else if (name == Iran && newAlign != Adversary && (game.getCountry(Iran).hasMarker(TradeEmbargoUS))) {
         removeEventMarkersFromCountry(Iran, TradeEmbargoUS)
@@ -6753,7 +6766,7 @@ object LabyrinthAwakening {
     m.alignment match {
       case Adversary => setAlignment(name, Neutral)
       case Neutral   => setAlignment(name, Ally)
-      case _         => log(s"The alignment of $name remains ${m.alignment}", Color.MapPieces)
+      case _         => log(tr"The alignment of $name remains ${m.alignment}", Color.MapPieces)
     }
   }
 
@@ -6762,14 +6775,14 @@ object LabyrinthAwakening {
     m.alignment match {
       case Ally    => setAlignment(name, Neutral)
       case Neutral => setAlignment(name, Adversary)
-      case _       => log(s"The alignment of $name remains ${m.alignment}", Color.MapPieces)
+      case _       => log(tr"The alignment of $name remains ${m.alignment}", Color.MapPieces)
     }
   }
 
   // Remove all markers from the country (except any wmd cache)
   // and make it untested.
   def setCountryToUntested(name: String): Unit = {
-    log(s"Revert $name to an untested country", Color.Event)
+    log(tr"Revert $name to an untested country", Color.Event)
     log(separator())
     if (game isMuslim name) {
       val m = game.getMuslim(name)
@@ -6788,7 +6801,7 @@ object LabyrinthAwakening {
         endRegimeChange(name)
         endCivilWar(name)
         game = game.updateCountry(game.getMuslim(name).copy(governance = GovernanceUntested))
-        log(s"Remove the ${govToString(m.governance)} governance marker from $name", Color.MapPieces)
+        log(tr"Remove the ${govToString(m.governance)} governance marker from $name", Color.MapPieces)
       }
     }
     else {
@@ -6800,7 +6813,7 @@ object LabyrinthAwakening {
         removePlotFromCountry(name, p, toAvailable = true)
       removeEventMarkersFromCountry(name, n.markers:_*)
       game = game.updateCountry(game.getNonMuslim(name).copy(postureValue = PostureUntested))
-      log(s"Remove the ${n.posture} posture marker from $name", Color.MapPieces)
+      log(tr"Remove the ${n.posture} posture marker from $name", Color.MapPieces)
       logWorldPosture()
     }
   }
@@ -6809,10 +6822,10 @@ object LabyrinthAwakening {
     val n = game.getNonMuslim(name)
     assert(n.canChangePosture, s"Cannot set posture in $name")
     if (n.posture == newPosture)
-      log(s"The posture of $name remains $newPosture", Color.MapPieces)
+      log(tr"The posture of $name remains $newPosture", Color.MapPieces)
     else {
       game = game.updateCountry(n.copy(postureValue = newPosture))
-      log(s"Set posture of $name to $newPosture", Color.MapPieces)
+      log(tr"Set posture of $name to $newPosture", Color.MapPieces)
       logWorldPosture()
     }
   }
@@ -6824,8 +6837,8 @@ object LabyrinthAwakening {
 
   def flipIranToShiaMixMuslim(): Unit = {
     // See Event Instructions table
-    log("\nFlip Iran country mat to its Shia-Mix Muslim side", Color.Event)
-    log("Set Iran to Fair Adversary", Color.MapPieces)
+    log(tr"\nFlip Iran country mat to its Shia-Mix Muslim side", Color.Event)
+    log(tr"Set Iran to Fair Adversary", Color.MapPieces)
     val iran = game.getNonMuslim(Iran)
     game = game.updateCountry(DefaultMuslimIran.copy(
       pieces       = iran.pieces,
@@ -6853,8 +6866,8 @@ object LabyrinthAwakening {
   //  Check to see if the Tehran Beirut Land Corridor has been disrupted.
   def checkTehranBeirutLandCorridor(): Unit = {
     if (countryEventInPlay(Iran, TehranBeirutLandCorridor) && !tehranBeirutLandCorridorSatisfied) {
-      log(s"The $TehranBeirutLandCorridor has been disrupted.", Color.Event)
-      log("Iran is now a 2 Resource country again.", Color.Event)
+      log(tr"The $TehranBeirutLandCorridor has been disrupted.", Color.Event)
+      log(tr"Iran is now a 2 Resource country again.", Color.Event)
       removeEventMarkersFromCountry(Iran, TehranBeirutLandCorridor)
     }
   }
@@ -6877,7 +6890,7 @@ object LabyrinthAwakening {
   def addGlobalEventMarker(marker: GlobalMarker): Unit = {
     if (globalEventNotInPlay(marker)) {
       game = game.addMarker(marker)
-      log(s"""Place "$marker" marker in the Events In Play box""", Color.MapMarker)
+      log(tr"""Place "$marker" marker in the Events In Play box""", Color.MapMarker)
     }
   }
 
@@ -6891,15 +6904,15 @@ object LabyrinthAwakening {
       if (marker == SouthChinaSeaCrisis) {
         // Move troops from out of play to track when
         // South China Seas Crisis marker is removed.
-        log(s"\nSouth China Seas Crisis ends", Color.Event)
+        log(tr"\nSouth China Seas Crisis ends", Color.Event)
         moveOfMapTroopsToTrack(2)
       }
       else if (marker == Sequestration) {
-        log("Sequestration ends", Color.Event)
+        log(tr"Sequestration ends", Color.Event)
         moveOfMapTroopsToTrack(3)
       }
 
-      log(s"""Remove "$marker" marker from the Events In Play box""", Color.MapMarker)
+      log(tr"""Remove "$marker" marker from the Events In Play box""", Color.MapMarker)
       logExtraCellCapacityChange(priorGameState)
     }
   }
@@ -6909,7 +6922,7 @@ object LabyrinthAwakening {
   def setTrumpTweetsON(): Unit = if (!trumpTweetsON) {
     if (globalEventInPlay(TrumpTweetsOFF)) {
       game = game.removeMarker(TrumpTweetsOFF).addMarker(TrumpTweetsON)
-      log(s"""Flip the "Trump Tweets" marker to ON""", Color.FlipPieces)
+      log(tr"""Flip the "Trump Tweets" marker to ON""", Color.FlipPieces)
     }
     else
       addGlobalEventMarker(TrumpTweetsON)
@@ -6917,14 +6930,14 @@ object LabyrinthAwakening {
 
   def setTrumpTweetsOFF(): Unit = if (trumpTweetsON) {
     game = game.removeMarker(TrumpTweetsON).addMarker(TrumpTweetsOFF)
-    log(s"""Flip the "Trump Tweets" marker to OFF""", Color.FlipPieces)
+    log(tr"""Flip the "Trump Tweets" marker to OFF""", Color.FlipPieces)
   }
 
   def addEventMarkersToCountry(countryName: String, markers: CountryMarker*): Unit = {
     for (marker <- markers) {
       val c = game.getCountry(countryName)
       if (!(c.hasMarker(marker))) {
-        log(s"""Place "$marker" marker in $countryName""", Color.MapMarker)
+        log(tr"""Place "$marker" marker in $countryName""", Color.MapMarker)
         c match {
           case m: MuslimCountry    => game = game.updateCountry(m.addMarkers(marker))
           case n: NonMuslimCountry => game = game.updateCountry(n.addMarkers(marker))
@@ -6938,7 +6951,7 @@ object LabyrinthAwakening {
     for (marker <- markers) {
       val c = game.getCountry(countryName)
       if (c.hasMarker(marker)) {
-        log(s"""Remove "$marker" marker from $countryName""", Color.MapMarker)
+        log(tr"""Remove "$marker" marker from $countryName""", Color.MapMarker)
         c match {
           case m: MuslimCountry    => game = game.updateCountry(m.removeMarkers(marker))
           case n: NonMuslimCountry => game = game.updateCountry(n.removeMarkers(marker))
@@ -6958,7 +6971,7 @@ object LabyrinthAwakening {
   // only adds a marker if it is not already present.
   def addAdvisorsToCountry(countryName: String): Unit = if (game.isMuslim(countryName)) {
     val m = game.getMuslim(countryName)
-    log(s"""Place "$Advisors" marker in $countryName""", Color.MapPieces)
+    log(tr"""Place "$Advisors" marker in $countryName""", Color.MapPieces)
     game = game.updateCountry(m.addMarkers(Advisors))
   }
 
@@ -6980,7 +6993,7 @@ object LabyrinthAwakening {
     if (event == TrainingCamps) {
       game.trainingCamp match {
         case Some(existing) if existing == targetCountry =>
-          log(s"Training Camps marker remains in $targetCountry")
+          log(tr"Training Camps marker remains in $targetCountry")
         case Some(existing) =>
           removeEventMarkersFromCountry(existing, TrainingCamps)
           addEventMarkersToCountry(targetCountry, TrainingCamps)
@@ -7005,23 +7018,23 @@ object LabyrinthAwakening {
     if (game.extraCellCapacity != priorGameState.extraCellCapacity) {
       val alBaghdadi = (game.markers contains AlBaghdadi)
       val msg = game.extraCellCapacity match {
-        case 0                => s"There is no longer an event in play that grants extra cells"
-        case 5 if alBaghdadi  => s"$AlBaghdadi is in play and a Caliphate has been declared"
-        case 5                => s"$TrainingCamps is in a Caliphate country"
-        case 3 if alBaghdadi  => s"$AlBaghdadi is in play and no Caliphate has been declared"
-        case 3                => s"$TrainingCamps is in play in a non-Caliphate country"
+        case 0                => tr"There is no longer an event in play that grants extra cells"
+        case 5 if alBaghdadi  => tr"$AlBaghdadi is in play and a Caliphate has been declared"
+        case 5                => tr"$TrainingCamps is in a Caliphate country"
+        case 3 if alBaghdadi  => tr"$AlBaghdadi is in play and no Caliphate has been declared"
+        case 3                => tr"$TrainingCamps is in play in a non-Caliphate country"
         case x => throw new IllegalStateException(s"Invalid training camp capacity: $x")
       }
 
       log(msg, Color.Info)
-      log(s"The \"extra cells\" area now has a capacity of ${amountOf(game.extraCellCapacity, "cell")}", Color.Info)
+      log(tr"The \"extra cells\" area now has a capacity of ${amountOf(game.extraCellCapacity, "cell")}", Color.Info)
 
       val delta = game.extraCellsAvailable - priorGameState.extraCellsAvailable
       if (delta > 0)
-        log(s"Add ${amountOf(delta, "out of play cell")} to the right of the Ample Funding Box", Color.MapPieces)
+        log(tr"Add ${amountOf(delta, "out of play cell")} to the right of the Ample Funding Box", Color.MapPieces)
       else if (delta < 0)
         log(
-          s"Remove the ${amountOf(delta.abs, "cell")} from the \"extra cells\" area to out of play",
+          tr"Remove the ${amountOf(delta.abs, "cell")} from the \"extra cells\" area to out of play",
           Color.MapPieces)
     }
   }
@@ -7047,7 +7060,7 @@ object LabyrinthAwakening {
     if (!orig.civilWar) {
       evaluateCaliphateChanges {
         testCountry(name)
-        log(s"Add civil war marker to $name", Color.MapPieces)
+        log(tr"Add civil war marker to $name", Color.MapPieces)
         if (orig.isGood)
           worsenGovernance(name, levels = 1, canShiftToIR = true)
         else if (orig.isIslamistRule)
@@ -7055,17 +7068,17 @@ object LabyrinthAwakening {
         val m = game.getMuslim(name)
         game = game.updateCountry(m.copy(civilWar = true, regimeChange = NoRegimeChange))
         if (m.inRegimeChange)
-          log(s"Remove regime change marker from $name", Color.MapPieces)
+          log(tr"Remove regime change marker from $name", Color.MapPieces)
         if (m.awakening > 0) {
           game.militiaAvailable match {
             case 0 =>
-              log("There are no militia available to replace awakening markers", Color.Info)
+              log(tr"There are no militia available to replace awakening markers", Color.Info)
             case 1 =>
-              log("There is only 1 militia available to replace an awakening marker", Color.Info)
+              log(tr"There is only 1 militia available to replace an awakening marker", Color.Info)
             case n if n < m.reaction =>
-              log(s"There are only $n militia available to replace awakening markers.", Color.Info)
+              log(tr"There are only $n militia available to replace awakening markers.", Color.Info)
             case _ =>
-              log(s"${amountOf(m.awakening, "awakening marker")} replaced by militia", Color.Info)
+              log(tr"${amountOf(m.awakening, "awakening marker")} replaced by militia", Color.Info)
           }
           removeAwakeningMarker(name, m.awakening)
           addMilitiaToCountry(name, m.awakening min game.militiaAvailable)
@@ -7073,13 +7086,13 @@ object LabyrinthAwakening {
         if (m.reaction > 0) {
           game.cellsAvailable match {
             case 0 =>
-              log("There are no cells available to replace reaction markers", Color.Info)
+              log(tr"There are no cells available to replace reaction markers", Color.Info)
             case 1 =>
-              log("There is only 1 cells available to replace a reaction marker", Color.Info)
+              log(tr"There is only 1 cells available to replace a reaction marker", Color.Info)
             case n if n < m.reaction =>
-              log(s"There are only $n cells available to replace reaction markers.", Color.Info)
+              log(tr"There are only $n cells available to replace reaction markers.", Color.Info)
             case _ =>
-              log(s"${amountOf(m.reaction, "reaction marker")} replaced by cells", Color.Info)
+              log(tr"${amountOf(m.reaction, "reaction marker")} replaced by cells", Color.Info)
             }
           removeReactionMarker(name, m.reaction)
           addSleeperCellsToCountry(name, m.reaction min game.cellsAvailable)
@@ -7096,7 +7109,7 @@ object LabyrinthAwakening {
       val m = game.getMuslim(name)
       if (m.civilWar) {
         game = game.updateCountry(m.copy(civilWar = false))
-        log(s"Remove civil war marker from $name", Color.MapPieces)
+        log(tr"Remove civil war marker from $name", Color.MapPieces)
         removeMilitiaFromCountry(name, m.pieces.militia)
         removeEventMarkersFromCountry(name, UNSCR_1973)
         removeAllAdvisorsFromCountry(name)
@@ -7108,7 +7121,7 @@ object LabyrinthAwakening {
     val m = game.getMuslim(name)
     if (m.inRegimeChange) {
       game = game.updateCountry(m.copy(regimeChange = NoRegimeChange))
-      log(s"Remove regime change marker from $name", Color.MapPieces)
+      log(tr"Remove regime change marker from $name", Color.MapPieces)
     }
   }
 
@@ -7121,8 +7134,8 @@ object LabyrinthAwakening {
       assert(source != dest, "The source and destination for moveTroops() cannot be the same.")
       val movers = Pieces(usTroops = num)
       val startingCommitment = game.troopCommitment
-      def disp(name: String) = if (name == "track") "the troops track" else name
-      log(s"Move ${amountOf(num, "troop")} from ${disp(source)} to ${disp(dest)}", Color.MapPieces)
+      def disp(name: String) = if (name == "track") tr"the troops track" else name
+      log(tr"Move ${amountOf(num, "troop")} from ${disp(source)} to ${disp(dest)}", Color.MapPieces)
       if (source == "track")
         assert(game.troopsAvailable >= num, "moveTroop(): Not enough troops available on track")
       else {
@@ -7145,7 +7158,7 @@ object LabyrinthAwakening {
         removeAllAdvisorsFromCountry(dest)
       }
       if (game.troopCommitment != startingCommitment)
-        log(s"Move the troop commitment marker from ${startingCommitment} to ${game.troopCommitment}", Color.MapMarker)
+        log(tr"Move the troop commitment marker from ${startingCommitment} to ${game.troopCommitment}", Color.MapMarker)
     }
   }
 
@@ -7176,9 +7189,9 @@ object LabyrinthAwakening {
   def putTroopsInOffMapBox(source: String, num: Int): Unit = {
     if (num > 0) {
       val startingCommitment = game.troopCommitment
-      def disp(name: String) = if (name == "track") "the troops track" else name
+      def disp(name: String) = if (name == "track") tr"the troops track" else name
 
-      log(s"Move ${amountOf(num, "troop")} from ${disp(source)} to the off-map box", Color.MapPieces)
+      log(tr"Move ${amountOf(num, "troop")} from ${disp(source)} to the off-map box", Color.MapPieces)
       // Note: No need to "remove" them from the track as the number on the track is
       // calculated based on those on the map and in the off map box.
       if (source == "track")
@@ -7191,7 +7204,7 @@ object LabyrinthAwakening {
       game = game.copy(offMapTroops = game.offMapTroops + num)
 
       if (game.troopCommitment != startingCommitment)
-        log(s"Move the troop commitment marker from ${startingCommitment} to ${game.troopCommitment}", Color.MapMarker)
+        log(tr"Move the troop commitment marker from ${startingCommitment} to ${game.troopCommitment}", Color.MapMarker)
     }
   }
 
@@ -7200,13 +7213,13 @@ object LabyrinthAwakening {
       assert(game.offMapTroops >= num, "moveOfMapTroopsToTrack() num too high")
       val startingCommitment = game.troopCommitment
 
-      log(s"Move ${amountOf(num, "troop")} from the off-map box to the troops track", Color.MapPieces)
+      log(tr"Move ${amountOf(num, "troop")} from the off-map box to the troops track", Color.MapPieces)
       // Note: No need to "add" them from the track as the number on the track is
       // calculated based on those on the map and in the off-map box.
       game = game.copy(offMapTroops = game.offMapTroops - num)
 
       if (game.troopCommitment != startingCommitment)
-        log(s"Move the troop commitment marker from ${startingCommitment} to ${game.troopCommitment}", Color.MapMarker)
+        log(tr"Move the troop commitment marker from ${startingCommitment} to ${game.troopCommitment}", Color.MapMarker)
     }
   }
 
@@ -7216,7 +7229,7 @@ object LabyrinthAwakening {
       assert(game.militiaAvailable >= num, "addMilitiaToCountry(): Not enough militia available on track")
       val m = game.getMuslim(name)
       game = game.updateCountry(m.addPieces(Pieces(militia = num)))
-      log(s"Add $num militia to $name from the track", Color.MapPieces)
+      log(tr"Add $num militia to $name from the track", Color.MapPieces)
     }
   }
 
@@ -7226,7 +7239,7 @@ object LabyrinthAwakening {
       val m = game.getMuslim(name)
       assert(m.pieces.militia >= num, s"removeMilitiaFromCountry(): Not enough militia in $name")
       game = game.updateCountry(m.copy(pieces = m.pieces.remove(num, Militia)))
-      log(s"Remove $num militia from $name to the track", Color.MapPieces)
+      log(tr"Remove $num militia from $name to the track", Color.MapPieces)
     }
   }
 
@@ -7264,11 +7277,11 @@ object LabyrinthAwakening {
         removeCadresFromCountry(name, 1)
       if (fromTrack > 0)
         log(
-          "%sAdd %s to %s from the funding track".format(logPrefix, cellsToAdd, name),
+          tr"%sAdd %s to %s from the funding track".format(logPrefix, cellsToAdd, name),
           Color.MapPieces)
       if (fromCamp > 0)
         log(
-          "%sAdd %s to %s from the \"extra cells\" available area".format(logPrefix, cellsToAdd, name),
+          tr"%sAdd %s to %s from the \"extra cells\" available area".format(logPrefix, cellsToAdd, name),
           Color.MapPieces)
     }
   }
@@ -7316,15 +7329,15 @@ object LabyrinthAwakening {
         game = game.updateCountry(updated)
         if (toOutOfPlay > 0)
           log(
-            "%sRemove %s from %s to out of play".format(logPrefix, amtPiece(toOutOfPlay, cellType), name),
+            tr"%sRemove %s from %s to out of play".format(logPrefix, amtPiece(toOutOfPlay, cellType), name),
             Color.MapPieces)
         if (toExtra > 0)
           log(
-            "%sRemove %s from %s to the \"extra cells\" area".format(logPrefix, amtPiece(toExtra, cellType), name),
+            tr"%sRemove %s from %s to the \"extra cells\" area".format(logPrefix, amtPiece(toExtra, cellType), name),
             Color.MapPieces)
         if (toTrack > 0)
           log(
-            "%sRemove %s from %s to the funding track".format(logPrefix, amtPiece(toTrack, cellType), name),
+            tr"%sRemove %s from %s to the funding track".format(logPrefix, amtPiece(toTrack, cellType), name),
             Color.MapPieces)
       }
 
@@ -7359,17 +7372,14 @@ object LabyrinthAwakening {
         Pieces(activeCells = num)
       else
         Pieces(sleeperCells = num)
-      val (travel, become) = if (num == 1)
-        ("travels", "becomes")
-      else
-         ("travel", "become")
 
       assert(from.pieces.contains(movers), s"moveCellsBetweenCountries(): $fromName does not contain: $movers")
 
       if (fromName == toName)
-        log(s"$movers in $fromName $travel in place and $become $arrivers", Color.MapPieces)
+        log(if (num == 1) tr"$movers in $fromName travels in place and becomes $arrivers"
+            else tr"$movers in $fromName travel in place and become $arrivers", Color.MapPieces)
       else
-        log(s"Move $movers from $fromName to $toName as $arrivers", Color.MapPieces)
+        log(tr"Move $movers from $fromName to $toName as $arrivers", Color.MapPieces)
 
       from match {
         case m: MuslimCountry =>
@@ -7396,7 +7406,7 @@ object LabyrinthAwakening {
     if (num > 0) {
       val c = game.getCountry(name)
       assert(c.pieces.sleeperCells >= num, s"Cannot flip $num sleepers cells in $name, only ${c.pieces.sleeperCells} present")
-      log(s"Flip ${amtPiece(num, SleeperCells)} in $name to active", Color.FlipPieces)
+      log(tr"Flip ${amtPiece(num, SleeperCells)} in $name to active", Color.FlipPieces)
       val updated = c match {
         case m: MuslimCountry =>
           m.removePieces(Pieces(sleeperCells = num)).addPieces(Pieces(activeCells = num))
@@ -7411,7 +7421,7 @@ object LabyrinthAwakening {
     val c = game.getCountry(name)
     val num = c.pieces.sleeperCells
     if (num > 0) {
-      log(s"Flip all sleeper cells in $name to active", Color.FlipPieces)
+      log(tr"Flip all sleeper cells in $name to active", Color.FlipPieces)
       val updated = c match {
         case m: MuslimCountry => 
           m.removePieces(Pieces(sleeperCells = num)).addPieces(Pieces(activeCells = num))
@@ -7427,7 +7437,7 @@ object LabyrinthAwakening {
     if (num > 0) {
       val c = game.getCountry(name)
       assert(c.pieces.activeCells >= num, s"Cannot hide $num active cells in $name, only ${c.pieces.activeCells} present")
-      log(s"Flip ${amtPiece(num, ActiveCells)} in $name to hidden", Color.FlipPieces)
+      log(tr"Flip ${amtPiece(num, ActiveCells)} in $name to hidden", Color.FlipPieces)
       val updated = c match {
         case m: MuslimCountry =>
           m.addPieces(Pieces(sleeperCells = num)).removePieces(Pieces(activeCells = num))
@@ -7441,7 +7451,7 @@ object LabyrinthAwakening {
   def addCadreToCountry(name: String): Unit = {
     testCountry(name)
     val c = game.getCountry(name)
-    log(s"Add cadre marker to $name.", Color.MapPieces)
+    log(tr"Add cadre marker to $name.", Color.MapPieces)
     c match {
       case m: MuslimCountry =>
         game = game.updateCountry(m.copy(cadres = m.cadres + 1))
@@ -7455,7 +7465,7 @@ object LabyrinthAwakening {
     val c = game.getCountry(name)
     val numToRemove = num min c.cadres
     if (numToRemove > 0) {
-      log(s"Remove ${amountOf(numToRemove, "cadre marker")} from $name.", Color.MapPieces)
+      log(tr"Remove ${amountOf(numToRemove, "cadre marker")} from $name.", Color.MapPieces)
       c match {
         case m: MuslimCountry    =>
           game = game.updateCountry(m.copy(cadres = m.cadres - numToRemove))
@@ -7469,9 +7479,9 @@ object LabyrinthAwakening {
   def addBesiegedRegimeMarker(name: String): Unit = {
     val m = game.getMuslim(name)
     if (m.besiegedRegime)
-      log(s"$name already has a besieged regime marker")
+      log(tr"$name already has a besieged regime marker")
     else {
-      log(s"Add a besieged regime marker to $name", Color.MapPieces)
+      log(tr"Add a besieged regime marker to $name", Color.MapPieces)
       game = game.updateCountry(m.copy(besiegedRegime = true))
     }
   }
@@ -7479,7 +7489,7 @@ object LabyrinthAwakening {
   def removeBesiegedRegimeMarker(name: String): Unit = {
     val m = game.getMuslim(name)
     if (m.besiegedRegime) {
-      log(s"Remove besieged regime marker from $name", Color.MapPieces)
+      log(tr"Remove besieged regime marker from $name", Color.MapPieces)
       game = game.updateCountry(m.copy(besiegedRegime = false))
     }
   }
@@ -7489,10 +7499,10 @@ object LabyrinthAwakening {
       val m = game.getMuslim(target)
       if (m.canTakeAidMarker) {
         game = game.updateCountry(m.copy(aidMarkers = m.aidMarkers + num))
-        log(s"Add ${amountOf(num, "aid marker")} to $target", Color.MapPieces)
+        log(tr"Add ${amountOf(num, "aid marker")} to $target", Color.MapPieces)
       }
       else
-        log(s"$target cannot take an aid marker")
+        log(tr"$target cannot take an aid marker")
     }
   }
 
@@ -7501,7 +7511,7 @@ object LabyrinthAwakening {
       val m = game.getMuslim(target)
       assert(m.aidMarkers >= num, "removeAidMarker() not enough markers")
       game = game.updateCountry(m.copy(aidMarkers = m.aidMarkers - num))
-      log(s"Remove ${amountOf(num, "aid marker")} from $target", Color.MapPieces)
+      log(tr"Remove ${amountOf(num, "aid marker")} from $target", Color.MapPieces)
     }
   }
 
@@ -7512,7 +7522,7 @@ object LabyrinthAwakening {
       game.getCountry(target) match {
         case m: MuslimCountry =>
           if (lapsingEventInPlay(ArabWinter))
-            log(s"\nAwakening markers cannot be placed in $target because \"Arab Winter\" is in effect", Color.Event)
+            log(tr"\nAwakening markers cannot be placed in $target because \"Arab Winter\" is in effect", Color.Event)
           else if (m.canTakeAwakeningOrReactionMarker && numAvail > 0) {
             testCountry(target)
             // Need a fresh copy after testing the country.
@@ -7520,26 +7530,26 @@ object LabyrinthAwakening {
             game = game.updateCountry(fresh.copy(awakening = fresh.awakening + numToAdd))
             if (numToAdd < num)
               if (numToAdd == 1)
-                log(s"There is only 1 available awakening marker", Color.Info)
+                log(tr"There is only 1 available awakening marker", Color.Info)
               else
-                log(s"There are only ${amountOf(numToAdd, "available awakening marker")}", Color.Info)
-            log(s"Add ${amountOf(numToAdd, "awakening marker")} to $target", Color.MapPieces)
+                log(tr"There are only ${amountOf(numToAdd, "available awakening marker")}", Color.Info)
+            log(tr"Add ${amountOf(numToAdd, "awakening marker")} to $target", Color.MapPieces)
           }
           else {
             val reason = if (underTruce(target))
-              "it is under TRUCE"
+              tr"it is under TRUCE"
             else if (m.isGood)
-              "it has Good governance"
+              tr"it has Good governance"
             else if (m.civilWar)
-              "it is in Civil War"
+              tr"it is in Civil War"
             else if (numAvail == 0)
-              "there are no available Awakening markers"
+              tr"there are no available Awakening markers"
             else
-              "it is under Islamist Rule"
-            log(s"\n$target cannot take an awakening marker because $reason.", Color.Event)
+              tr"it is under Islamist Rule"
+            log(tr"\n$target cannot take an awakening marker because $reason.", Color.Event)
           }
         case _ =>
-            log(s"$target cannot take an awakening marker because it is Non-Muslim.", Color.Event)
+            log(tr"$target cannot take an awakening marker because it is Non-Muslim.", Color.Event)
       }
     }
   }
@@ -7549,7 +7559,7 @@ object LabyrinthAwakening {
       val m = game.getMuslim(target)
       assert(m.awakening >= num, "removeAwakeningMarker() not enough markers")
       game = game.updateCountry(m.copy(awakening = m.awakening - num))
-      log(s"Remove ${amountOf(num, "awakening marker")} from $target", Color.MapPieces)
+      log(tr"Remove ${amountOf(num, "awakening marker")} from $target", Color.MapPieces)
     }
   }
 
@@ -7560,7 +7570,7 @@ object LabyrinthAwakening {
       game.getCountry(target) match {
         case m: MuslimCountry =>
           if (lapsingEventInPlay(ArabWinter))
-            log(s"\nReaction markers cannot be placed in $target because \"Arab Winter\" is in effect", Color.Event)
+            log(tr"\nReaction markers cannot be placed in $target because \"Arab Winter\" is in effect", Color.Event)
           else if (m.canTakeAwakeningOrReactionMarker && numAvail > 0) {
             testCountry(target)
             // Need a fresh copy after testing the country.
@@ -7568,28 +7578,28 @@ object LabyrinthAwakening {
             game = game.updateCountry(fresh.copy(reaction = fresh.reaction + numToAdd))
             if (numToAdd < num)
               if (numToAdd == 1)
-                log(s"There is only 1 available reaction marker", Color.Info)
+                log(tr"There is only 1 available reaction marker", Color.Info)
               else
-                log(s"There are only ${amountOf(numToAdd, "available reaction marker")}", Color.Info)
+                log(tr"There are only ${amountOf(numToAdd, "available reaction marker")}", Color.Info)
 
-            log(s"Add ${amountOf(numToAdd, "reaction marker")} to $target", Color.MapPieces)
+            log(tr"Add ${amountOf(numToAdd, "reaction marker")} to $target", Color.MapPieces)
           }
           else {
             val reason = if (underTruce(target))
-              "it is under TRUCE"
+              tr"it is under TRUCE"
             else if (m.isGood)
-              "it has Good governance"
+              tr"it has Good governance"
             else if (m.civilWar)
-              "it is in Civil War"
+              tr"it is in Civil War"
             else if (numAvail == 0)
-              "there are no available Reaction markers"
+              tr"there are no available Reaction markers"
             else
-              "it is under Islamist Rule"
-            log(s"\n$target cannot take a reaction marker because $reason.", Color.Event)
+              tr"it is under Islamist Rule"
+            log(tr"\n$target cannot take a reaction marker because $reason.", Color.Event)
           }
 
         case _ =>
-            log(s"$target cannot take a reaction marker because it is Non-Muslim.", Color.Event)
+            log(tr"$target cannot take a reaction marker because it is Non-Muslim.", Color.Event)
       }
     }
   }
@@ -7599,7 +7609,7 @@ object LabyrinthAwakening {
       val m = game.getMuslim(target)
       assert(m.reaction >= num, "removeReactionMarker() not enough markers")
       game = game.updateCountry(m.copy(reaction = m.reaction - num))
-      log(s"Remove ${amountOf(num, "reaction marker")} from $target", Color.MapPieces)
+      log(tr"Remove ${amountOf(num, "reaction marker")} from $target", Color.MapPieces)
     }
   }
 
@@ -7612,7 +7622,7 @@ object LabyrinthAwakening {
         case m: MuslimCountry    => game = game.updateCountry(m.copy(wmdCache = newCache))
         case n: NonMuslimCountry => game = game.updateCountry(n.copy(wmdCache = newCache))
       }
-      log(s"Move ${amountOf(num, "unavailable WMD Plot")} from $name to the available plots box", Color.MapPieces)
+      log(tr"Move ${amountOf(num, "unavailable WMD Plot")} from $name to the available plots box", Color.MapPieces)
       val updatedPlots = game.plotData.copy(availablePlots = List.fill(num)(PlotWMD) ::: game.availablePlots)
       game = game.copy(plotData = updatedPlots)
     }
@@ -7632,7 +7642,7 @@ object LabyrinthAwakening {
         case m: MuslimCountry    => game = game.updateCountry(m.copy(wmdCache = m.wmdCache + num))
         case n: NonMuslimCountry => game = game.updateCountry(n.copy(wmdCache = n.wmdCache + num))
       }
-      log(s"Add ${amountOf(num, "out of play WMD plot")} to the cache in $name", Color.MapPieces)
+      log(tr"Add ${amountOf(num, "out of play WMD plot")} to the cache in $name", Color.MapPieces)
     }
   }
 
@@ -7647,9 +7657,9 @@ object LabyrinthAwakening {
       game = game.copy(
         plotData = game.plotData.copy(removedPlots = List.fill(num)(PlotWMD) ::: game.removedPlots)
       )
-      log(s"Remove ${amountOf(num, "WMD plot")} from the cache in $name", Color.MapPieces)
+      log(tr"Remove ${amountOf(num, "WMD plot")} from the cache in $name", Color.MapPieces)
       if (bumpPrestige) {
-        log(s"Increase prestige for removing WMD plots")
+        log(tr"Increase prestige for removing WMD plots")
         increasePrestige(num)
       }
     }
@@ -7660,7 +7670,7 @@ object LabyrinthAwakening {
       val c = game.getCountry(name)
       val wmd = c.plots.count(_.plot == PlotWMD)
       assert(wmd >= num, s"removePlacedWMD($name, $num): not enough WMD in $name")
-      log(s"Remove ${amountOf(num, "placed WMD plot")} from $name", Color.MapPieces)
+      log(tr"Remove ${amountOf(num, "placed WMD plot")} from $name", Color.MapPieces)
 
       c match {
         case m: MuslimCountry    => game = game.updateCountry(m.copy(plots = m.plots.sorted.drop(num)))
@@ -7671,7 +7681,7 @@ object LabyrinthAwakening {
       )
 
       if (bumpPrestige) {
-        log(s"Increase prestige for removing WMD plots")
+        log(tr"Increase prestige for removing WMD plots")
         increasePrestige(num)
       }
     }
@@ -7688,7 +7698,7 @@ object LabyrinthAwakening {
         case m: MuslimCountry    => game = game.updateCountry(m.copy(wmdCache = m.wmdCache + num))
         case n: NonMuslimCountry => game = game.updateCountry(n.copy(wmdCache = n.wmdCache + num))
       }
-      log(s"Add ${amountOf(num, "out of play WMD plot")} to the cache in $name", Color.MapPieces)
+      log(tr"Add ${amountOf(num, "out of play WMD plot")} to the cache in $name", Color.MapPieces)
     }
   }
 
@@ -7701,7 +7711,7 @@ object LabyrinthAwakening {
           availablePlots = List.fill(num)(PlotWMD) ::: game.plotData.availablePlots
         )
       )
-      log(s"Add ${amountOf(num, "out of play WMD plot")} to the available box", Color.MapPieces)
+      log(tr"Add ${amountOf(num, "out of play WMD plot")} to the available box", Color.MapPieces)
     }
   }
 
@@ -7713,9 +7723,9 @@ object LabyrinthAwakening {
         removedPlots   = List.fill(num)(PlotWMD) ::: game.removedPlots
       )
       game = game.copy(plotData = updatedPlots)
-      log(s"Remove ${amountOf(num, "WMD plot")} from the available plots box", Color.MapPieces)
+      log(tr"Remove ${amountOf(num, "WMD plot")} from the available plots box", Color.MapPieces)
       if (bumpPrestige) {
-        log(s"Increase prestige for removing WMD plots")
+        log(tr"Increase prestige for removing WMD plots")
         increasePrestige(num)
       }
     }
@@ -7724,36 +7734,36 @@ object LabyrinthAwakening {
   def increaseFunding(amount: Int): Unit = {
     if (amount > 0) {
       val newValue = (game.funding + amount) min MaxFunding
-      val prefix = if (newValue == game.funding) s"remains" else s"now"
+      val prefix = if (newValue == game.funding) tr"remains" else tr"now"
       game = game.copy(funding = newValue)
-      log(s"+$amount to funding ($prefix $newValue)", Color.MapMarker)
+      log(tr"+$amount to funding ($prefix $newValue)", Color.MapMarker)
     }
   }
 
   def decreaseFunding(amount: Int): Unit = {
     if (amount > 0) {
       val newValue = (game.funding - amount) max 1
-      val prefix = if (newValue == game.funding) s"remains" else s"now"
+      val prefix = if (newValue == game.funding) tr"remains" else tr"now"
       game = game.copy(funding = newValue)
-      log(s"-$amount to funding ($prefix $newValue)", Color.MapMarker)
+      log(tr"-$amount to funding ($prefix $newValue)", Color.MapMarker)
     }
   }
 
   def increasePrestige(amount: Int): Unit = {
     if (amount > 0) {
       val newValue = (game.prestige + amount) min MaxPrestige
-      val prefix = if (newValue == game.prestige) s"remains" else s"now"
+      val prefix = if (newValue == game.prestige) tr"remains" else tr"now"
       game = game.copy(prestige = newValue)
-      log(s"+$amount to prestige ($prefix $newValue)", Color.MapMarker)
+      log(tr"+$amount to prestige ($prefix $newValue)", Color.MapMarker)
     }
   }
 
   def decreasePrestige(amount: Int): Unit = {
     if (amount > 0) {
       val newValue = (game.prestige - amount) max 1
-      val prefix = if (newValue == game.prestige) s"remains" else s"now"
+      val prefix = if (newValue == game.prestige) tr"remains" else tr"now"
       game = game.copy(prestige = newValue)
-      log(s"-$amount to prestige ($prefix $newValue)", Color.MapMarker)
+      log(tr"-$amount to prestige ($prefix $newValue)", Color.MapMarker)
     }
   }
 
@@ -7761,7 +7771,7 @@ object LabyrinthAwakening {
     if (game.isMuslim(Nigeria) &&
         game.getMuslim(Nigeria).isAlly &&
         game.getMuslim(Nigeria).totalCells == 0) {
-      log("Nigeria is an Ally with no cells, so it becomes a non-Muslim country")
+      log(tr"Nigeria is an Ally with no cells, so it becomes a non-Muslim country")
       endCivilWar(Nigeria)
       endRegimeChange(Nigeria)
       val m = game.getMuslim(Nigeria)
@@ -7780,9 +7790,9 @@ object LabyrinthAwakening {
         removePlotFromCountry(Nigeria, plotOnMap, toAvailable = true)
       for (marker <- m.markers)
         removeEventMarkersFromCountry(Nigeria, m.markers: _*)
-      log("Flip Nigeria over to its non-Muslim side", Color.Event)
+      log(tr"Flip Nigeria over to its non-Muslim side", Color.Event)
       if (m.governance != Poor)
-        log(s"Place a ${govToString(m.governance)} governance marker in Nigeria", Color.MapPieces)
+        log(tr"Place a ${govToString(m.governance)} governance marker in Nigeria", Color.MapPieces)
 
       game = game.updateCountry(DefaultNigeria.copy(governance = m.governance))
     }
@@ -7791,7 +7801,6 @@ object LabyrinthAwakening {
   // Returns the number of unblock plots that are resolved
   def resolvePlots(): Int = {
     case class Unblocked(name: String, isMuslim: Boolean, mapPlot: PlotOnMap)
-    def chng(amt: Int) = if (amt > 0) "Increase" else "Decrease"
 
     // Order plots so that backlashed plots are resolved first
     // This will ensure that beneficial plots do not increase
@@ -7828,31 +7837,31 @@ object LabyrinthAwakening {
     if (wmdInUS && !game.ignoreVictory) {
       // If there is a WMD in the United States resolve it first as it will end the game.
       log(separator())
-      log("An unblocked WMD plot was resolved in the United States", Color.Info)
-      log("Game Over - Jihadist automatic victory!", Color.Info)
+      log(tr"An unblocked WMD plot was resolved in the United States", Color.Info)
+      log(tr"Game Over - Jihadist automatic victory!", Color.Info)
 
       if (askExitAfterWin()) {
-        saveGameState(Some("Game Over - Jihadist automatic victory!"))
+        saveGameState(Some(tr"Game Over - Jihadist automatic victory!"))
         throw QuitGame
       }
       else {
-        log("Ignoring instant victory conditions.", Color.Info)
+        log(tr"Ignoring instant victory conditions.", Color.Info)
         game = game.copy(ignoreVictory = true)
       }
     }
 
     log()
     log(separator(char='='), Color.Info)
-    log("Resolve plots", Color.Info)
+    log(tr"Resolve plots", Color.Info)
     if (unblocked.isEmpty) {
       log()
-      log("There are no unblocked plots on the map", Color.Info)
+      log(tr"There are no unblocked plots on the map", Color.Info)
     }
     else {
       for (Unblocked(name, _, mapPlot) <- unblocked.sorted) {
         val country = game.getCountry(name)
         log(separator())
-        log(s"Unblocked $mapPlot in $name", Color.Info)
+        log(tr"Unblocked $mapPlot in $name", Color.Info)
         if (name == Israel)
           removeGlobalEventMarker(Abbas)
         if (name == India)
@@ -7865,30 +7874,32 @@ object LabyrinthAwakening {
             // Funding
             if (mapPlot.plot == PlotWMD && mapPlot.backlashed) {
               game = game.copy(funding = 1)
-              log(s"Set funding to 1 (WMD Plot that was backlashed)", Color.MapMarker)
+              log(tr"Set funding to 1 (WMD Plot that was backlashed)", Color.MapMarker)
             }
             else if (m.isGood) {
               val delta = if (mapPlot.backlashed) -2 else 2
-              log(s"${chng(delta)} funding by ${delta.abs} (Muslim country at Good governance)")
+              log(if (delta > 0) tr"Increase funding by ${delta.abs} (Muslim country at Good governance)"
+                  else tr"Decrease funding by ${delta.abs} (Muslim country at Good governance)")
               adjustFundingByDelta(delta)
             }
             else {
               val delta = if (mapPlot.backlashed) -1 else 1
-              log(s"${chng(delta)} funding by ${delta.abs} (Muslim country at worse than Good governance)")
+              log(if (delta > 0) tr"Increase funding by ${delta.abs} (Muslim country at worse than Good governance)"
+                  else tr"Decrease funding by ${delta.abs} (Muslim country at worse than Good governance)")
               adjustFundingByDelta(delta)
             }
             // Prestige
             if (m.totalTroopsThatAffectPrestige > 0 && mapPlot.plot == PlotWMD) {
               game = game.copy(prestige = 1)
-              log(s"Set prestige to 1 (Troops present with WMD)", Color.MapMarker)
+              log(tr"Set prestige to 1 (Troops present with WMD)", Color.MapMarker)
             }
             else if (m.totalTroopsThatAffectPrestige > 0) {
-              log(s"Decrease prestige by -1 (Troops present)")
+              log(tr"Decrease prestige by -1 (Troops present)")
               decreasePrestige(1)
             }
             // Sequestration
             if (mapPlot.plot == PlotWMD && globalEventInPlay(Sequestration)) {
-              log("\nWMD plot resolved while Sequestration in effect", Color.Event)
+              log(tr"\nWMD plot resolved while Sequestration in effect", Color.Event)
               removeGlobalEventMarker(Sequestration)
             }
 
@@ -7902,7 +7913,7 @@ object LabyrinthAwakening {
                 // First WMD in civil war, remove a militia.
                 wmdsInCivilWars += m.name
                 if (m.pieces.militia > 0) {
-                  log("A WMD plot in a civil war country removes a militia", Color.Event)
+                  log(tr"A WMD plot in a civil war country removes a militia", Color.Event)
                   removeMilitiaFromCountry(m.name, 1)
                 }
               }
@@ -7917,10 +7928,10 @@ object LabyrinthAwakening {
                 // place the plot with one card, then do Major Jihad with the second
                 def isSuccess(die: Int) = m.isIslamistRule || die <= m.governance
                 // roll plot dice
-                val dice = List.fill(mapPlot.plot.number)(getDieRoll(s"Enter die roll plot placement: "))
+                val dice = List.fill(mapPlot.plot.number)(getDieRoll(tr"Enter die roll plot placement: "))
                 val successes = dice.count(isSuccess)
-                val diceStr = dice.map(d => s"$d (${if (isSuccess(d)) "success" else "failure"})")
-                log(s"Dice rolls to degrade governance: ${diceStr.mkString(", ")}")
+                val diceStr = dice.map(d => if (isSuccess(d)) tr"$d (success)" else tr"$d (failure)")
+                log(tr"Dice rolls to degrade governance: ${diceStr.mkString(", ")}")
                 // Remove 1 aid marker for each successful die roll
                 removeAidMarker(name, successes min m.aidMarkers)
                 if (!m.isIslamistRule)
@@ -7935,33 +7946,33 @@ object LabyrinthAwakening {
               // Special case where the user has opted to continue playing after a Win
               // we will treat this as any other plot resolved in the US.
               log(separator())
-              log("An unblocked WMD plot was resolved in the United States", Color.Info)
-              log("This results in a Jihadist automatic victory!", Color.Info)
-              log("But since you have opted to continue playing after Victory has been achieved", Color.Info)
-              log("the plot will be treated as a normal WMD plot resolved in a NonMuslim country.\n", Color.Info)
+              log(tr"An unblocked WMD plot was resolved in the United States", Color.Info)
+              log(tr"This results in a Jihadist automatic victory!", Color.Info)
+              log(tr"But since you have opted to continue playing after Victory has been achieved", Color.Info)
+              log(tr"the plot will be treated as a normal WMD plot resolved in a NonMuslim country.\n", Color.Info)
             }
 
             // Funding
             if (n.iranSpecialCase) {
-              log(s"Increase funding by 1 (Iran at Fair governance)")
+              log(tr"Increase funding by 1 (Iran at Fair governance)")
               increaseFunding(1)
             }
             else if (name == UnitedStates) {
               game = game.copy(funding = MaxFunding)
-              log(s"Set funding to $MaxFunding.  (Plot in the United States)", Color.MapMarker)
+              log(tr"Set funding to $MaxFunding.  (Plot in the United States)", Color.MapMarker)
             }
             else if (mapPlot.plot == PlotWMD) {
               game = game.copy(funding = MaxFunding)
-              log(s"Set funding to $MaxFunding.  (WMD plot in a non-Muslim country)", Color.MapMarker)
+              log(tr"Set funding to $MaxFunding.  (WMD plot in a non-Muslim country)", Color.MapMarker)
             }
             else if (n.isGood) {
               val delta = mapPlot.plot.number * 2
-              log(s"Increase funding by $delta (Plot number times 2, non-Muslim Good country)")
+              log(tr"Increase funding by $delta (Plot number times 2, non-Muslim Good country)")
               increaseFunding(delta)
             }
             else {
               val delta = mapPlot.plot.number
-              log(s"Increase funding by $delta (Plot number, non-Muslim country)")
+              log(tr"Increase funding by $delta (Plot number, non-Muslim country)")
               increaseFunding(delta)
             }
 
@@ -7977,8 +7988,8 @@ object LabyrinthAwakening {
                 markers      = n.markers,
                 wmdCache     = n.wmdCache,
               ))
-              log("Flip Nigeria over to its Muslim side", Color.Event)
-              log("Nigeria is now a Poor Neutral Muslim country", Color.Event)
+              log(tr"Flip Nigeria over to its Muslim side", Color.Event)
+              log(tr"Nigeria is now a Poor Neutral Muslim country", Color.Event)
               logWorldPosture()
             }
             else if (n.canChangePosture) {
@@ -7988,15 +7999,15 @@ object LabyrinthAwakening {
                   val omit = Set(n.name)
                   val s1 = JihadistBot.posturePriority(Schengen.filterNot(_ == n.name)).get
                   val s2 = JihadistBot.posturePriority(Schengen.filterNot(x => x == n.name || x == s1)).get
-                  log(s"Jihadist selects two other Schengen countries: $s1 and $s2")
+                  log(tr"Jihadist selects two other Schengen countries: $s1 and $s2")
                   rollCountryPosture(s1)
                   rollCountryPosture(s2)
                 }
                 else {
-                  println("Select two other Schengen countries for posture rolls")
-                  val s1 = askCountry("First Schengen country: ", Schengen, allowAbort = false)
-                  val s2 = askCountry("Second Schengen country: ", Schengen.filterNot(_ == s1), allowAbort = false)
-                  log(s"Jihadist selects two other Schengen countries: $s1 and $s2")
+                  println(tr"Select two other Schengen countries for posture rolls")
+                  val s1 = askCountry(tr"First Schengen country: ", Schengen, allowAbort = false)
+                  val s2 = askCountry(tr"Second Schengen country: ", Schengen.filterNot(_ == s1), allowAbort = false)
+                  log(tr"Jihadist selects two other Schengen countries: $s1 and $s2")
                   rollCountryPosture(s1)
                   rollCountryPosture(s2)
                 }
@@ -8004,7 +8015,7 @@ object LabyrinthAwakening {
 
             // Sequestration
             if (mapPlot.plot == PlotWMD && globalEventInPlay(Sequestration)) {
-              log("\nWMD plot resolved while Sequestration in effect", Color.Event)
+              log(tr"\nWMD plot resolved while Sequestration in effect", Color.Event)
               removeGlobalEventMarker(Sequestration)
             }
             // Prestige
@@ -8018,16 +8029,16 @@ object LabyrinthAwakening {
       val wmdCount   = game.countries.foldLeft(0) { (num, c) => num + (c.plots count (_.plot == PlotWMD)) }
       val otherCount = game.countries.foldLeft(0) { (num, c) => num + (c.plots count (_.plot != PlotWMD)) }
       if (wmdCount > 0)
-        displayLine(s"Remove the ${amountOf(wmdCount, "resolved WMD plot")} from the game", Color.MapPieces)
+        displayLine(tr"Remove the ${amountOf(wmdCount, "resolved WMD plot")} from the game", Color.MapPieces)
 
       if (otherCount > 0)
         if (game.useExpansionRules)
           displayLine(
-            s"Put the ${amountOf(otherCount, "resolved non-WMD plot")} in the resolved plots box",
+            tr"Put the ${amountOf(otherCount, "resolved non-WMD plot")} in the resolved plots box",
             Color.MapPieces)
         else
           displayLine(
-            s"Put the ${amountOf(otherCount, "resolved non-WMD plot")} in the available plots box",
+            tr"Put the ${amountOf(otherCount, "resolved non-WMD plot")} in the available plots box",
             Color.MapPieces)
 
       (game.countries.filter(_.hasPlots)) foreach {
@@ -8088,9 +8099,9 @@ object LabyrinthAwakening {
     val jihadistCards = new ListBuffer[(String, Int)]()
     val usCards = new ListBuffer[(String, Int)]()
 
-    jihadistCards.append((s"Funding level is ${game.fundingLevel}", JihadistCardDraw(game.fundingLevel)))
+    jihadistCards.append((tr"Funding level is ${game.fundingLevel}", JihadistCardDraw(game.fundingLevel)))
 
-    usCards.append((s"Troop commitment is ${game.troopCommitment}", USCardDraw(game.troopCommitment)))
+    usCards.append((tr"Troop commitment is ${game.troopCommitment}", USCardDraw(game.troopCommitment)))
 
     // The number of cards drawn by the US player
     // can be affected by several events.
@@ -8111,12 +8122,12 @@ object LabyrinthAwakening {
     val totalCards = jihadistNum + usNum
 
     log()
-    log("Draw Cards", Color.Info)
+    log(tr"Draw Cards", Color.Info)
     log(separator(char = '='), Color.Info)
 
     // Check to see if we have reached the end of the current draw pile
     if (numCardsInDrawPile() < totalCards) {
-      log("There are not enough cards in the draw pile to fill both hands.", Color.Info)
+      log(tr"There are not enough cards in the draw pile to fill both hands.", Color.Info)
       handleEmptyDrawPile(atEndOfTurn = true)
       log()
     }
@@ -8132,8 +8143,8 @@ object LabyrinthAwakening {
     for ((name, amt) <- usCards)
       log(f"$amt%2d - $name")
 
-    log(s"\nDraw cards alternately into the $Jihadist and $US hands", Color.Info)
-    log(s"drawing $jihadistNum cards and $usNum cards respectively.", Color.Info)
+    log(tr"\nDraw cards alternately into the $Jihadist and $US hands", Color.Info)
+    log(tr"drawing $jihadistNum cards and $usNum cards respectively.", Color.Info)
 
     increaseCardsInHand(Jihadist, jihadistNum)
     increaseCardsInHand(US, usNum)
@@ -8145,14 +8156,14 @@ object LabyrinthAwakening {
     game.firstPlotEntry foreach {
       case LapsingEntry(num, discarded) =>
         needPause = true
-        log("\nFirst Plot")
+        log(tr"\nFirst Plot")
         log(separator())
         if (discarded) {
-          log(s"Remove first plot marker", Color.Event)
+          log(tr"Remove first plot marker", Color.Event)
           game = game.copy(firstPlotEntry = None)
         }
         else  {
-          log(s"Discard ${cardNumAndName(num)}", Color.Event)
+          log(tr"Discard ${cardNumAndName(num)}", Color.Event)
           game = game.copy(firstPlotEntry = None, cardsDiscarded = num :: game.cardsDiscarded)
         }
     }
@@ -8161,7 +8172,7 @@ object LabyrinthAwakening {
       needPause = true
       val truceRemoved = game.eventsLapsing.exists(_.cardNumber == Truce)
       log()
-      log("Lapsing Events")
+      log(tr"Lapsing Events")
       log(separator())
       removeLapsingEvents(game.eventsLapsing.map(_.cardNumber), endOfTurn = true)
       if (truceRemoved)
@@ -8177,14 +8188,14 @@ object LabyrinthAwakening {
     val muslim = game.getMuslim(muslimName)
 
     game = game.updateCountry(muslim.copy(truce = true))
-    log(s"\nPlace Truce marker in ${muslim.name}", Color.Event)
+    log(tr"\nPlace Truce marker in ${muslim.name}", Color.Event)
   }
 
   def removeTruceMarker(muslimName: String): Unit = {
     val muslim = game.getMuslim(muslimName)
 
     game = game.updateCountry(muslim.copy(truce = false))
-    log(s"\nRemove Truce marker from ${muslim.name}", Color.Event)
+    log(tr"\nRemove Truce marker from ${muslim.name}", Color.Event)
   }
 
   def underTruce(name: String) = game.getCountry(name).truce
@@ -8202,7 +8213,7 @@ object LabyrinthAwakening {
           availablePlots = game.availablePlots ::: game.resolvedPlots)
         game = game.copy(plotData = updatedPlots)
         log()
-        log(s"Return ${amountOf(num, "resolved plot")} to the available plots box", Color.MapPieces)
+        log(tr"Return ${amountOf(num, "resolved plot")} to the available plots box", Color.MapPieces)
         pause()
       }
     }
@@ -8211,7 +8222,7 @@ object LabyrinthAwakening {
       var needPause = false
       for (rc <- game.muslims if rc.regimeChange == GreenRegimeChange) {
         game = game.updateCountry(rc.copy(regimeChange = TanRegimeChange))
-        log(s"\nFlip green regime change marker in ${rc.name} to its tan side", Color.FlipPieces)
+        log(tr"\nFlip green regime change marker in ${rc.name} to its tan side", Color.FlipPieces)
         needPause = true
       }
       if (needPause)
@@ -8230,14 +8241,14 @@ object LabyrinthAwakening {
           .find(m => m.resourceValue >= 3 && m.isIslamistRule)
           .map(_.name)
           .foreach { name =>
-            log(s"\nThere is a 3 Resource Muslim country at Islamist Rule ($name)", Color.Event)
+            log(tr"\nThere is a 3 Resource Muslim country at Islamist Rule ($name)", Color.Event)
             removeGlobalEventMarker(Sequestration)
             needPause = true
           }
       }
 
       if (globalEventInPlay(SouthChinaSeaCrisis) && game.usPosture == game.getNonMuslim(China).posture) {
-        log("\nChina and the US have the same Posture", Color.Event)
+        log(tr"\nChina and the US have the same Posture", Color.Event)
         removeGlobalEventMarker(SouthChinaSeaCrisis)
         needPause = true
       }
@@ -8249,32 +8260,32 @@ object LabyrinthAwakening {
     val awakeningOrder = game.useExpansionRules
 
     log()
-    log(s"End of turn ${game.turn}", Color.Info)
+    log(s"End of turn ${game.turn}", Color.Info)  // Not translated: used to find the start of a turn in the history
     log(separator(char='='), Color.Info)
 
     if ((globalEventInPlay(Pirates1) && pirates1ConditionsInEffect) ||
         (globalEventInPlay(Pirates2) && pirates2ConditionsInEffect)) {
-      log("No funding drop because Pirates is in effect")
+      log(tr"No funding drop because Pirates is in effect")
     }
     else {
-      log("Jihadist funding drops by 1")
+      log(tr"Jihadist funding drops by 1")
       decreaseFunding(1)
     }
     if (globalEventInPlay(Fracking)) {
-      log(s"Jihadist funding drops by 1 because Fracking is in effect")
+      log(tr"Jihadist funding drops by 1 because Fracking is in effect")
       decreaseFunding(1)
     }
     if (game.numIslamistRule > 0) {
-      log(s"US prestige drops by 1 (At least 1 country is under Islamist Rule)")
+      log(tr"US prestige drops by 1 (At least 1 country is under Islamist Rule)")
       decreasePrestige(1)
     }
     else
-      log(s"US prestige stays at ${game.prestige} (No countries under Islamist Rule)", Color.MapMarker)
+      log(tr"US prestige stays at ${game.prestige} (No countries under Islamist Rule)", Color.MapMarker)
 
     val (worldPosture, level) = game.gwot
     if (game.usPosture == worldPosture && level == 3) {
-      log(s"World posture is $worldPosture $level and US posture is ${game.usPosture}")
-      log(s"US prestige increases by 1")
+      log(tr"World posture is $worldPosture $level and US posture is ${game.usPosture}")
+      log(tr"US prestige increases by 1")
       increasePrestige(1)
     }
 
@@ -8325,11 +8336,11 @@ object LabyrinthAwakening {
         .sortBy(_.country)
 
       if (numFromTrack == 0)
-        println("\nThere are no troops on the troop track to remove to out of play")
+        println(tr"\nThere are no troops on the troop track to remove to out of play")
       else
-        println(s"\n${amountOf(numFromTrack, "troop")} will be removed from the troops track to out of play")
+        println(tr"\n${amountOf(numFromTrack, "troop")} will be removed from the troops track to out of play")
 
-      println(s"\nSelect ${amountOf(numFromMap, "troop")} from the map to remove to the out of play box")
+      println(tr"\nSelect ${amountOf(numFromMap, "troop")} from the map to remove to the out of play box")
       items ++= askMapItems(candidates, numFromMap, "troop")
     }
 
@@ -8340,13 +8351,13 @@ object LabyrinthAwakening {
   def returnOffMapTroopsForLapsingCard(lapsingCard: Int): Unit = {
     lapsingCard match {
       case EbolaScare =>
-        log(s"\nEbola Scare ends", Color.Event)
+        log(tr"\nEbola Scare ends", Color.Event)
         moveOfMapTroopsToTrack(1)
       case KoreanCrisis =>
-        log(s"\nKorean Crisis ends", Color.Event)
+        log(tr"\nKorean Crisis ends", Color.Event)
         moveOfMapTroopsToTrack(2)
       case USBorderCrisis =>
-        log(s"\nUS Border Crisis ends", Color.Event)
+        log(tr"\nUS Border Crisis ends", Color.Event)
         moveOfMapTroopsToTrack(1)
       case _ =>
     }
@@ -8370,17 +8381,17 @@ object LabyrinthAwakening {
       .map(e => cardNumAndName(e.cardNumber))
 
     if (remove.nonEmpty)
-      wrap(s"Remove lapsing cards from the game: ", remove)
+      wrap(tr"Remove lapsing cards from the game: ", remove)
         .foreach(line => log(line, Color.Event))
 
     if (discards.nonEmpty) {
       val (markers, cards) = discards.partition(_.discarded)
       if (cards.nonEmpty)
-        wrap(s"Discard lapsing cards: ", cards)
+        wrap(tr"Discard lapsing cards: ", cards)
           .foreach(line => log(line, Color.Event))
 
       if (markers.nonEmpty)
-        wrap(s"Remove lapsing markers: ", markers)
+        wrap(tr"Remove lapsing markers: ", markers)
           .foreach(line => log(line, Color.Event))
     }
 
@@ -8388,9 +8399,9 @@ object LabyrinthAwakening {
       cardNum match {
         case TheDoorOfItjihad if !endOfTurn =>
           if (isHuman(Jihadist))
-            log(s"\nThe $Jihadist player no longer plays cards at random.", Color.Event)
+            log(tr"\nThe $Jihadist player no longer plays cards at random.", Color.Event)
           else
-            log(s"\nThe $Jihadist Bot may again play Non-US associated events.", Color.Event)
+            log(tr"\nThe $Jihadist Bot may again play Non-US associated events.", Color.Event)
 
         case Truce =>
           // Find and remove the Truce marker from the map
@@ -8436,19 +8447,19 @@ object LabyrinthAwakening {
 
   def askScenarioName(): Option[String] = {
     val gameChoices = List(
-      Some(LabyrinthMode)  -> "Labyrinth: The War on Terror, 2001 - ?",
-      Some(AwakeningMode)  -> "Labyrinth The Awakening, 2010 - ?",
-      Some(ForeverWarMode) -> "Labyrinth The Forever War, 2015 - ?",
-      None                 -> "Cancel"
+      Some(LabyrinthMode)  -> tr"Labyrinth: The War on Terror, 2001 - ?",
+      Some(AwakeningMode)  -> tr"Labyrinth The Awakening, 2010 - ?",
+      Some(ForeverWarMode) -> tr"Labyrinth The Forever War, 2015 - ?",
+      None                 -> tr("Cancel")
     )
 
-    askMenu("Play a scenario from which game:", gameChoices, allowAbort = false).head.flatMap { mode =>
+    askMenu(tr"Play a scenario from which game:", gameChoices, allowAbort = false).head.flatMap { mode =>
       val scenarioChoices = scenarios.toList
         .filter(_._2.startingMode == mode)
         .map { case (key, scenario) => Some(key) -> scenario.name }
-      val choices = scenarioChoices :+ (None -> "Cancel")
+      val choices = scenarioChoices :+ (None -> tr("Cancel"))
 
-      askMenu("Choose a scenario:", choices, allowAbort = false).head
+      askMenu(tr"Choose a scenario:", choices, allowAbort = false).head
     }
   }
   // Case sensitive
@@ -8457,9 +8468,9 @@ object LabyrinthAwakening {
   // Returns (gameLength, campaign)
   def askGameStyle(scenario: Scenario): Option[(Int, Boolean)] = {
     val singleChoices: List[(Option[(Int, Boolean)], String)] = List(
-      Some(1 -> false) -> "Single scenario (1 deck)",
-      Some(2 -> false) -> "Single scenario (2 decks)",
-      Some(3 -> false) -> "Single scenario (3 decks)",
+      Some(1 -> false) -> tr"Single scenario (1 deck)",
+      Some(2 -> false) -> tr"Single scenario (2 decks)",
+      Some(3 -> false) -> tr"Single scenario (3 decks)",
     )
     val campLengths = (scenario.allowsCampaign, scenario.startingMode) match {
       case (true, LabyrinthMode) => List(2, 3)
@@ -8475,44 +8486,44 @@ object LabyrinthAwakening {
           .take(len)
           .map(_.toString)
           .mkString("/")
-        Some(len -> true) -> s"Campaign game   ($len decks, $modes)"
+        Some(len -> true) -> tr"Campaign game   ($len decks, $modes)"
       }
 
-    val choices = singleChoices:::campChoices:::(None, "Cancel")::Nil
+    val choices = singleChoices:::campChoices:::(None, tr("Cancel"))::Nil
 
-    askMenu("Choose game style:", choices, allowAbort = false).head
+    askMenu(tr"Choose game style:", choices, allowAbort = false).head
   }
 
   // ask which side the user wishes to play
   def askHumanSide(): Option[Role] = {
     val choices = List(
-      Some(US)       -> "Play as US",
-      Some(Jihadist) -> "Play as Jihadist",
-      None           -> "Cancel")
-    askMenu("Choose a side:", choices, allowAbort = false).head
+      Some(US)       -> tr"Play as US",
+      Some(Jihadist) -> tr"Play as Jihadist",
+      None           -> tr("Cancel"))
+    askMenu(tr"Choose a side:", choices, allowAbort = false).head
   }
 
   // ask which side the user wishes to play
   def askEnhBotDifficulty(bot: Role): EnhBotDifficulty = {
     val human = bot.opponent
     val easyDesc = Seq(
-      s"$human associated events are triggered during the $bot turn when the",
-      s"event conditions are met.  When an event triggers, the # of Ops",
-      s"on the $human associated card are added to $bot reserves.")
+      tr"$human associated events are triggered during the $bot turn when the",
+      tr"event conditions are met.  When an event triggers, the # of Ops",
+      tr"on the $human associated card are added to $bot reserves.")
     val mediumDesc = Seq(
-      s"When $bot reserves = 0 $human associated events are triggered during the $bot turn",
-      s"when the event conditions are met.  When an event triggers, the # of Ops",
-      s"on the $human associated card are added to $bot reserves.",
-      s"When $bot reserves > 0 $human associated events are NOT triggered during the $bot turn.",
-      s"Instead the # of Ops on the $human associated card are subtracted from $bot reserves.")
+      tr"When $bot reserves = 0 $human associated events are triggered during the $bot turn",
+      tr"when the event conditions are met.  When an event triggers, the # of Ops",
+      tr"on the $human associated card are added to $bot reserves.",
+      tr"When $bot reserves > 0 $human associated events are NOT triggered during the $bot turn.",
+      tr"Instead the # of Ops on the $human associated card are subtracted from $bot reserves.")
     val hardDesc = Seq(
-      s"$human associated events are never triggered during the $bot turn.")
+      tr"$human associated events are never triggered during the $bot turn.")
     val choices = List(
       EnhBotNormal   -> ("Normal", hardDesc),
       EnhBotEasier -> ("Easier", mediumDesc),
       EnhBotEasiest   -> ("Easiest", easyDesc),
     )
-    askMenuWithWrap(s"\nSelect enhanced $bot Bot difficulty level:", choices, delim = "  ", sameLine = false, allowAbort = false)
+    askMenuWithWrap(tr"\nSelect enhanced $bot Bot difficulty level:", choices, delim = "  ", sameLine = false, allowAbort = false)
   }
 
 
@@ -8529,7 +8540,7 @@ object LabyrinthAwakening {
             .dropWhile(_ == "")
           Some(name) -> (name, summary)
         }
-      choices :+ (None -> ("Cancel", Seq.empty))
+      choices :+ (None -> (tr("Cancel"), Seq.empty))
     }
     val games = savedGames()
     sealed trait MenuChoice
@@ -8539,19 +8550,19 @@ object LabyrinthAwakening {
     case object Exit extends MenuChoice
 
     val choices = List(
-      choice(true, New, "Start a new game"),
-      choice(games.nonEmpty, Resume, "Resume a saved game"),
-      choice(games.nonEmpty, Delete, "Delete a saved game"),
-      choice(true, Exit, "Exit the program"),
+      choice(true, New, tr"Start a new game"),
+      choice(games.nonEmpty, Resume, tr"Resume a saved game"),
+      choice(games.nonEmpty, Delete, tr"Delete a saved game"),
+      choice(true, Exit, tr"Exit the program"),
     ).flatten
 
-    askMenu("Game Menu", choices, allowAbort = false).head match {
+    askMenu(tr"Game Menu", choices, allowAbort = false).head match {
       case New =>
         startNewGame(params)
         programMainMenu(params)
 
       case Resume =>
-        askMenuWithWrap("Resume which game:", gameChoices(), sameLine = false, allowAbort = false)
+        askMenuWithWrap(tr"Resume which game:", gameChoices(), sameLine = false, allowAbort = false)
           .foreach { name =>
             game = loadMostRecent(name)
             printSummary(game.actionSummary)
@@ -8560,9 +8571,9 @@ object LabyrinthAwakening {
         programMainMenu(params)
 
       case Delete =>
-        askMenuWithWrap("Delete which game:", gameChoices(), sameLine = false, allowAbort = false)
+        askMenuWithWrap(tr"Delete which game:", gameChoices(), sameLine = false, allowAbort = false)
           .foreach { name =>
-            if (askYorN(s"\nReally delete game [$name]? (y/n) "))
+            if (askYorN(tr"\nReally delete game [$name]? (y/n) "))
               (gamesDir/name).rmtree()
           }
         programMainMenu(params)
@@ -8574,11 +8585,11 @@ object LabyrinthAwakening {
 
   def askEnhancedBot(): Option[Boolean] = {
     val choices = List(
-      Some(false) -> "Standard Awakening Jihadist Bot",
-      Some(true)  -> "Enhanced Jihadist Bot",
-      None        -> "Cancel"
+      Some(false) -> tr"Standard Awakening Jihadist Bot",
+      Some(true)  -> tr"Enhanced Jihadist Bot",
+      None        -> tr("Cancel")
     )
-    askMenu("\nChoose Bot opponent:", choices).head
+    askMenu(tr"\nChoose Bot opponent:", choices).head
   }
 
   // Prompt user for needed info and begin a new game.
@@ -8603,10 +8614,10 @@ object LabyrinthAwakening {
         false  // No enhanced US Bot so don't bother asking
 
       if (enhancedBot) {
-        log("\nNote:", Color.Info)
+        log(tr"\nNote:", Color.Info)
         log(separator(), Color.Info)
-        log("The victory conditions when playing against the Enhanced Jihadist Bot")
-        log("are identical to those when playing against the Standard Jihadist Bot.")
+        log(tr"The victory conditions when playing against the Enhanced Jihadist Bot")
+        log(tr"are identical to those when playing against the Standard Jihadist Bot.")
       }
       val difficulties = (humanRole, enhancedBot) match {
         case (US, true) =>
@@ -8633,9 +8644,9 @@ object LabyrinthAwakening {
       }
 
       val humanAutoRoll = params.autoDice
-        .getOrElse(!askYorN("\nDo you wish to roll your own dice? (y/n) "))
+        .getOrElse(!askYorN(tr"\nDo you wish to roll your own dice? (y/n) "))
 
-      val saveName = askGameName("\nEnter a name for your new game (blank to cancel): ")
+      val saveName = askGameName(tr"\nEnter a name for your new game (blank to cancel): ")
         .getOrElse(throw CancelNewGame)
 
       val showColor = params.showColor
@@ -8657,16 +8668,16 @@ object LabyrinthAwakening {
       printSummary(game.scoringSummary)
 
       if (campaign && scenario.startingMode == LabyrinthMode) {
-        log("\nNote:", Color.Info)
+        log(tr"\nNote:", Color.Info)
         log(separator(), Color.Info)
-        log("In a campaign game, both Mali and Nigeria begin the game as active countries.")
-        log("Place their respective country mats on the board in the lapsing boxes")
-        log("as instructed in rules 11.3.3.2 and 11.3.3.3")
+        log(tr"In a campaign game, both Mali and Nigeria begin the game as active countries.")
+        log(tr"Place their respective country mats on the board in the lapsing boxes")
+        log(tr"as instructed in rules 11.3.3.2 and 11.3.3.3")
       }
 
       if (scenario.cardsRemoved.nonEmpty) {
         log()
-        log("The following cards are removed for this scenario")
+        log(tr"The following cards are removed for this scenario")
         log(separator())
         scenario
           .cardsRemoved
@@ -8678,7 +8689,7 @@ object LabyrinthAwakening {
 
       game = game.copy(turn = 1)
       drawCardsForTurn()  // Display and save card draw for first turn
-      saveGameState(Some("Beginning of game"))
+      saveGameState(Some(tr"Beginning of game"))
       playGame()
     }
     catch {
@@ -8692,8 +8703,8 @@ object LabyrinthAwakening {
   case object AbortAction extends Exception
   case object CancelledByFerguson extends Exception
 
-  def versionString = s"Labyrinth Awakening: Bot Software (version $SOFTWARE_VERSION)"
-  def displayVersion() = displayLine(s"\n$versionString", Color.Info)
+  def versionString = tr"Labyrinth Awakening: Bot Software (version $SOFTWARE_VERSION)"
+  def displayVersion() = displayLine(tr"\n$versionString", Color.Info)
 
   // def doWarOfIdeas(country: Country)
   def main(args: Array[String]): Unit = {
@@ -8702,9 +8713,11 @@ object LabyrinthAwakening {
       gamesDir.mkpath()  // Make sure the /games directory exists
       displayVersion()
 
+      initialLanguage(args.toIndexedSeq) foreach I18n.setLanguage
       var cmdLineParams = parseCommandLine(args.toIndexedSeq)
       var configParams  = loadParamsFile(UserParams(), cmdLineParams.showConfigLoc)
       val finalParams   = configParams.overrideWith(cmdLineParams)
+      finalParams.language foreach I18n.setLanguage
       if (cmdLineParams.showConfigLoc)
         throw ExitProgram(0)
 
@@ -8712,9 +8725,9 @@ object LabyrinthAwakening {
         // List the saved games to the console and exit
         val saved = savedGames()
         if (saved.isEmpty)
-          println("You do not have any saved games")
+          println(tr"You do not have any saved games")
         else {
-          val fmt = "%%-%ds - %%s".format(longestString(saved))
+          val fmt = tr"%%-%ds - %%s".format(longestString(saved))
           for (s <- saved)
             println(fmt.format(s, loadGameDescription(s)))
         }
@@ -8742,7 +8755,7 @@ object LabyrinthAwakening {
 
       case t: Throwable =>
         System.err.println(t.stackTrace)
-        pause(Some("Press Enter to exit the program..."))
+        pause(Some(tr"Press Enter to exit the program..."))
     }
   }
 
@@ -8750,8 +8763,8 @@ object LabyrinthAwakening {
     import org.sellmerfud.optparse._
     def diffHelp(diffs: Seq[BotDifficulty]): Seq[String] = {
       val maxLen = longestString(diffs.map(_.name))
-      val fmt = "%%-%ds - %%s".format(maxLen)
-      diffs.map(d => fmt.format(d.name, d.description))
+      val fmt = tr"%%-%ds - %%s".format(maxLen)
+      diffs.map(d => fmt.format(d.name, tr(d.description)))
     }
     case class JihadDiff(diff: BotDifficulty)
     case class USDiff(diff: BotDifficulty)
@@ -8761,91 +8774,96 @@ object LabyrinthAwakening {
           if (isValidIdeology(arg))
             JihadDiff(BotDifficulty(arg))
           else
-            throw new InvalidArgumentException(s"  Invalid Jihadist ideology value '$arg'")
+            throw new InvalidArgumentException(tr"  Invalid Jihadist ideology value '$arg'")
         }
         addArgumentParser[USDiff] { arg =>
           if (isValidUsResolve(arg))
             USDiff(BotDifficulty(arg))
           else
-            throw new InvalidArgumentException(s"  Invalid US resolve value '$arg'")
+            throw new InvalidArgumentException(tr"  Invalid US resolve value '$arg'")
         }
-        banner = "usage: awakening [options]"
+        banner = tr"usage: awakening [options]"
         this.separator("")
         this.separator("Options:")
         val saved = savedGames()
 
-        reqd[String]("-g", "--game=name", "Resume a game in progress") { 
+        reqd[String]("-g", "--game=name", tr"Resume a game in progress") { 
           case (v, c) if saved.isEmpty =>
-            throw new InvalidArgumentException("  You do not have any saved games")
+            throw new InvalidArgumentException(tr"  You do not have any saved games")
           case (v, c) =>
             c.copy(resumeName = Some(v))
         }
 
-        flag("-l", "--list", "Display a list of saved games") {
+        flag("-l", "--list", tr"Display a list of saved games") {
           (c) => c.copy(listGames = true)
         }
 
-        reqd[String]("", "--history=name", "Display game history") {
+        reqd[String]("", "--history=name", tr"Display game history") {
           case (v, c) if (saved.isEmpty) =>
-            throw new InvalidArgumentException("  You do not have any saved games")
+            throw new InvalidArgumentException(tr"  You do not have any saved games")
           case (v, c) =>
             c.copy(historyName = Some(v))
         }
 
-        reqd[String]("", "--delete=name", "Delete a game in progress") {
+        reqd[String]("", "--delete=name", tr"Delete a game in progress") {
           case (v, c) if (saved.isEmpty) =>
-            throw new InvalidArgumentException("  You do not have any saved games")
+            throw new InvalidArgumentException(tr"  You do not have any saved games")
           case (v, c) =>
             c.copy(deleteName = Some(v))
         }
 
-        val scenarioHelp = "Select a scenario" +: scenarios.keys.toSeq
+        val scenarioHelp = tr"Select a scenario" +: scenarios.keys.toSeq
         reqd[String]("", "--scenario=name", scenarios.keys.toSeq, scenarioHelp: _*) {
           (v, c) => c.copy(scenarioName = Some(v))
         }
 
-        reqd[String]("", "--side=us|jihadist", Seq("us","jihadist"), "Select a side to play") {
+        reqd[String]("", "--side=us|jihadist", Seq("us","jihadist"), tr"Select a side to play") {
           (v, c) => c.copy(side = Some(if (v == "us") US else Jihadist))
         }
 
-        reqd[Int]("", "--level=n", Seq.range(1, 7), "Select difficulty level (1 - 6)") {
+        reqd[Int]("", "--level=n", Seq.range(1, 7), tr"Select difficulty level (1 - 6)") {
           (v, c) => c.copy(level = Some(v))
         }
 
-        reqd[String]("", "--dice=auto|human", Seq("auto", "human"), "How to roll the human player's dice",
-                                                             "auto  - the program rolls them automatically",
-                                                             "human - you enter your dice rolls manually") {
+        reqd[String]("", "--dice=auto|human", Seq("auto", "human"), tr"How to roll the human player's dice",
+                                                             tr"auto  - the program rolls them automatically",
+                                                             tr"human - you enter your dice rolls manually") {
           (v, c) => c.copy(autoDice = Some(v == "auto"))
         }
 
         list[JihadDiff]("", "--ideology=x,y,z",
-                       ("Comma separated list of Jihadist ideology values" +: diffHelp(AllJihadistLevels)): _*) {
+                       (tr"Comma separated list of Jihadist ideology values" +: diffHelp(AllJihadistLevels)): _*) {
           (v, c) =>
             val values = v.map { case JihadDiff(diff) => diff }.sorted.distinct
             c.copy(ideology = values)
         }
 
         list[USDiff]("", "--us-resolve=x,y,z",
-                     ("Comma separated list of US resolve values" +: diffHelp(AllUSLevels)): _*) {
+                     (tr"Comma separated list of US resolve values" +: diffHelp(AllUSLevels)): _*) {
           (v, c) =>
             val values = v.map { case USDiff(diff) => diff }.sorted.distinct
             c.copy(usResolve = values)
         }
         val enhBotDiffValues = EnhBotDifficulty.All.map(d => d.name -> d).toMap
-        reqd[EnhBotDifficulty]("", "--enh-bot-difficulty", enhBotDiffValues, "Enhanced Bot difficulty level") {
+        reqd[EnhBotDifficulty]("", "--enh-bot-difficulty", enhBotDiffValues, tr"Enhanced Bot difficulty level") {
           (v, c) => c.copy(enhBotDifficulty = Some(v))
         }
-        bool("", "--color", "Show colored log messages") {
+        reqd[String]("", "--language=" + I18n.LanguageCodes.mkString("|"), I18n.LanguageCodes,
+                     (tr"Select the language used by the program" +:
+                      I18n.AllLanguages.map(l => s"${l.code} - ${l.name}")): _*) {
+          (v, c) => c.copy(language = Some(v))
+        }
+        bool("", "--color", tr"Show colored log messages") {
           (v, c) => c.copy(showColor = Some(v))
         }
-        bool("", "--enhanced-bot", "Use enhanced Bot (Jihadist Bot only)") {
+        bool("", "--enhanced-bot", tr"Use enhanced Bot (Jihadist Bot only)") {
           (v, c) => c.copy(enhancedBot = Some(v))
         }
-        flag("-s", "--show-config-loc", "Display the location of the configuration file and exit.") {
+        flag("-s", "--show-config-loc", tr"Display the location of the configuration file and exit.") {
           (c) =>
             c.copy(showConfigLoc = true)
         }
-        flag("-v", "--version", "Display program version and exit") {
+        flag("-v", "--version", tr"Display program version and exit") {
           (c) =>
             // The version is displayed when the program runs
             // So we just exit
@@ -8877,6 +8895,7 @@ object LabyrinthAwakening {
     val showColor: Option[Boolean] = None,
     val enhancedBot: Option[Boolean] = None,
     val showConfigLoc: Boolean = false,
+    val language: Option[String] = None,
   ) {
 
     def jihadistBotDifficulties: Option[List[BotDifficulty]] = ideology match {
@@ -8907,8 +8926,46 @@ object LabyrinthAwakening {
         other.enhBotDifficulty.orElse(enhBotDifficulty),
         other.showColor.orElse(showColor),
         other.enhancedBot.orElse(enhancedBot),
+        language = other.language.orElse(language),
       )
     }
+  }
+
+  // Return the first config file that exists in the list of locations
+  // where we look for it.
+  def findConfigFile(): Option[Pathname] = {
+    import scala.util.Properties.userHome
+    val xdg_config = sys.env.get("XDG_CONFIG_HOME")
+      .map(s => Pathname(s))
+      .getOrElse(Pathname(userHome)  / ".config")
+    List(
+      Pathname(".") / "test_config",
+      Pathname(".") / "awakening_config",
+      Pathname(userHome) / "awakening_config",
+      Pathname(userHome) / ".awakening_config",
+      xdg_config / "awakening" / "awakening_config")
+      .find(path => path.exists && path.isReadable)
+  }
+
+  // Determine the language to use before the command line is parsed
+  // so that the help text and any error messages are translated.
+  // A --language option on the command line takes precedence over the
+  // language setting in the awakening_config file.
+  def initialLanguage(args: Seq[String]): Option[String] = {
+    import java.util.Properties
+    val fromArgs = args.zipWithIndex.collectFirst {
+      case (arg, _) if arg.startsWith("--language=") => arg.drop("--language=".length)
+      case ("--language", i) if i + 1 < args.size    => args(i + 1)
+    }
+    def fromConfig = findConfigFile().flatMap { path =>
+      try {
+        val props = new Properties()
+        path.reader { r => props.load(r) }
+        Option(props.getProperty("language")).map(_.trim)
+      }
+      catch { case _: Throwable => None }
+    }
+    fromArgs.orElse(fromConfig).map(_.toLowerCase).filter(I18n.isValidLanguage)
   }
 
   def loadParamsFile(initialParams: UserParams, showConfigLoc: Boolean): UserParams = {
@@ -8930,14 +8987,14 @@ object LabyrinthAwakening {
           if (isValidScenario(value))
             params = params.copy(scenarioName = Some(value))
           else
-            println(s"Ignoring invalid scenario name ($value) in awakening_config file")
+            println(tr"Ignoring invalid scenario name ($value) in awakening_config file")
         }
 
         propValue("side") foreach { value =>
           value.toLowerCase match {
             case "jihadist" => params = params.copy(side = Some(Jihadist))
             case "us"       => params = params.copy(side = Some(US))
-            case _ => println(s"Ignoring invalid side name ($value) in awakening_config file")
+            case _ => println(tr"Ignoring invalid side name ($value) in awakening_config file")
           }
         }
 
@@ -8945,14 +9002,14 @@ object LabyrinthAwakening {
           if (List("1","2","3","4","5","6") contains value)
             params = params.copy(level = Some(value.toInt))
           else
-            println(s"Ignoring invalid level ($value) in awakening_config file")
+            println(tr"Ignoring invalid level ($value) in awakening_config file")
         }
 
         propValue("dice") foreach { value =>
           value.toLowerCase match {
             case "auto"  => params = params.copy(autoDice = Some(true))
             case "human" => params = params.copy(autoDice = Some(false))
-            case _ => println(s"Ignoring invalid dice value ($value) in awakening_config file")
+            case _ => println(tr"Ignoring invalid dice value ($value) in awakening_config file")
           }
         }
 
@@ -8964,7 +9021,7 @@ object LabyrinthAwakening {
           if (tokens forall isValidIdeology)
             params = params.copy(ideology = tokens.distinct.map(BotDifficulty.apply).sorted)
           else
-            println(s"Ignoring invalid ideology value ($value) in awakening_config file")
+            println(tr"Ignoring invalid ideology value ($value) in awakening_config file")
         }
 
         propValue("us-resolve") foreach { value =>
@@ -8975,14 +9032,14 @@ object LabyrinthAwakening {
           if (tokens forall isValidUsResolve)
             params = params.copy(usResolve = tokens.distinct.map(BotDifficulty.apply).sorted)
           else
-            println(s"Ignoring invalid us-resolve value ($value) in awakening_config file")
+            println(tr"Ignoring invalid us-resolve value ($value) in awakening_config file")
         }
 
         propValue("color") foreach { value =>
           value.toLowerCase match {
             case "yes" => params = params.copy(showColor = Some(true))
             case "no"  => params = params.copy(showColor = Some(false))
-            case _ => println(s"Ignoring invalid color value ($value) in awakening_config file")
+            case _ => println(tr"Ignoring invalid color value ($value) in awakening_config file")
           }
         }
 
@@ -8990,14 +9047,21 @@ object LabyrinthAwakening {
           value.toLowerCase match {
             case "yes" => params = params.copy(enhancedBot = Some(true))
             case "no"  => params = params.copy(enhancedBot = Some(false))
-            case _ => println(s"Ignoring invalid enhanced-bot value ($value) in awakening_config file")
+            case _ => println(tr"Ignoring invalid enhanced-bot value ($value) in awakening_config file")
           }
+        }
+
+        propValue("language") foreach { value =>
+          if (I18n.isValidLanguage(value))
+            params = params.copy(language = Some(value.toLowerCase))
+          else
+            println(tr"Ignoring invalid language value ($value) in awakening_config file")
         }
 
         propValue("enhanced-bot-difficulty") foreach { value =>
           EnhBotDifficulty.fromStringOpt(value.toLowerCase) match {
             case Some(difficulty) => params = params.copy(enhBotDifficulty = Some(difficulty))
-            case None =>println(s"Ignoring invalid enhanced-bot value ($value) in awakening_config file")
+            case None =>println(tr"Ignoring invalid enhanced-bot value ($value) in awakening_config file")
           }
         }
 
@@ -9005,32 +9069,23 @@ object LabyrinthAwakening {
       }
       catch {
         case e: Throwable =>
-          println(s"Error reading $path: ${e.getMessage}")
+          println(tr"Error reading $path: ${e.getMessage}")
           initialParams
       }
     }
 
     // Use the first config file that we find or return the
     // initial params there isn't any.
-    val xdg_config = sys.env.get("XDG_CONFIG_HOME")
-      .map(s => Pathname(s))
-      .getOrElse(Pathname(userHome)  / ".config")
-    List(
-      Pathname(".") / "test_config",
-      Pathname(".") / "awakening_config",
-      Pathname(userHome) / "awakening_config",
-      Pathname(userHome) / ".awakening_config",
-      xdg_config / "awakening" / "awakening_config")
-      .find(path => path.exists && path.isReadable)
+    findConfigFile()
       .map { path =>
         configPath = Some(path)
         if (showConfigLoc)
-          displayLine(s"\nUsing configuration file: [$path]", Some(Color.Yellow))
+          displayLine(tr"\nUsing configuration file: [$path]", Some(Color.Yellow))
         readConfig(path)
       }
       .getOrElse {
         if (showConfigLoc)
-          displayLine(s"\nNo configuration file found", Some(Color.Red))
+          displayLine(tr"\nNo configuration file found", Some(Color.Red))
         initialParams
       }
   }
@@ -9062,12 +9117,12 @@ object LabyrinthAwakening {
       (prev, levels) match {
         case (_, Nil) => Nil
         case (None, (d@BotDifficulty(_, name, desc)) :: rest) =>
-          (num.toString -> s"${fmt.format(name)}: $desc") :: nextChoice(num+1, Some(d), rest)
+          (num.toString -> tr"${fmt.format(name)}: ${tr(desc)}") :: nextChoice(num+1, Some(d), rest)
         case (Some(BotDifficulty(_, pname, _)), (d@BotDifficulty(_, name, desc)) :: rest) =>
-          (num.toString -> s"${fmt.format(name)}: $pname plus $desc") :: nextChoice(num+1, Some(d), rest)
+          (num.toString -> tr"${fmt.format(name)}: $pname plus ${tr(desc)}") :: nextChoice(num+1, Some(d), rest)
       }
 
-    levels.take(askMenu("Choose a difficulty level:", nextChoice(1, None, levels), allowAbort = false).head.toInt)
+    levels.take(askMenu(tr"Choose a difficulty level:", nextChoice(1, None, levels), allowAbort = false).head.toInt)
   }
 
   def isValidIdeology(name: String) =
@@ -9083,7 +9138,7 @@ object LabyrinthAwakening {
   // Note: The WMD resolved in United States condition is checked by resolvePlots()
   def checkAutomaticVictory(oilPriceRole: Option[Role] = None): Unit = {
     def gameOver(victor: Role, reason: String): Unit = {
-      val summary = s"Victory condition met - $victor automatic victory!"
+      val summary = tr"Victory condition met - $victor automatic victory!"
       log()
       log(separator())
       log(summary, Color.Info)
@@ -9096,7 +9151,7 @@ object LabyrinthAwakening {
       }
       else {
         game = game.copy(ignoreVictory = true)
-        log(s"\nIgnoring $victor automatic victory.", Color.Info)
+        log(tr"\nIgnoring $victor automatic victory.", Color.Info)
       }
     }
 
@@ -9107,33 +9162,33 @@ object LabyrinthAwakening {
       val jihadistVictoryMet = game.islamistResources >= 6 && (game.islamistAdjacency || isBot(Jihadist))
       val usHasMoreThanTwice = game.goodResources > game.islamistResources * 2
       val jihadistWinMsg = if (isBot(Jihadist))
-        s"${game.islamistResources} resources controlled by countries with Islamist Rule governance."
+        tr"${game.islamistResources} resources controlled by countries with Islamist Rule governance."
       else
-        s"${game.islamistResources} resources controlled by countries with Islamist Rule governance\n" +
-          "and at least two of the countries are adjacent."
+        tr"${game.islamistResources} resources controlled by countries with Islamist Rule governance\n" +
+          tr"and at least two of the countries are adjacent."
 
       if (oilPriceRole == Some(US) && usVictoryMet)
-        gameOver(US, s"${game.goodResources} resources controlled by countries with Good governance.")
+        gameOver(US, tr"${game.goodResources} resources controlled by countries with Good governance.")
       else if (oilPriceRole == Some(Jihadist) && jihadistVictoryMet) {
         gameOver(Jihadist, jihadistWinMsg)
       }
       else if (usVictoryMet && (!jihadistVictoryMet || usHasMoreThanTwice)) {
         val msg = if (jihadistVictoryMet)
-          s"${game.goodResources} resources controlled by countries with Good governance and this more\n" +
-          "than twice the resources controlled by countries with Islamist Rule."
+          tr"${game.goodResources} resources controlled by countries with Good governance and this more\n" +
+          tr"than twice the resources controlled by countries with Islamist Rule."
         else
-          s"${game.goodResources} resources controlled by countries with Good governance."
+          tr"${game.goodResources} resources controlled by countries with Good governance."
         gameOver(US, msg)
       }
       else if (jihadistVictoryMet)
         gameOver(Jihadist, jihadistWinMsg)
       else if (game.numGoodOrFair >= 15)
-        gameOver(US, s"${game.numGoodOrFair} Muslim countries have Fair or Good governance.")
+        gameOver(US, tr"${game.numGoodOrFair} Muslim countries have Fair or Good governance.")
       else if (game.totalCellsOnMap == 0 && isHuman(Jihadist))
-        gameOver(US, s"There are no cells on the map.")
+        gameOver(US, tr"There are no cells on the map.")
       else if (game.numPoorOrIslamic >= 15 && game.prestige == 1) {
-        val reason = s"${game.numPoorOrIslamic} Muslim countries have Poor or Islamist rule governance " +
-                      "and US prestige is 1."
+        val reason = tr"${game.numPoorOrIslamic} Muslim countries have Poor or Islamist rule governance " +
+                      tr"and US prestige is 1."
         gameOver(Jihadist, reason)
       }
     }
@@ -9157,19 +9212,19 @@ object LabyrinthAwakening {
   // This action is only take by the Human US player
   case object DiscardLast extends UserAction {
     override def perform(param: Option[String]): Unit = {
-      askCardNumber(FromRole(US)::Nil, "Card # to discard (blank to cancel): ", param, allowAbort = false)
+      askCardNumber(FromRole(US)::Nil, tr"Card # to discard (blank to cancel): ", param, allowAbort = false)
         .foreach { cardNumber =>
           val card = deck(cardNumber)
           decreaseCardsInHand(US, 1)
           // Auto-trigger events will trigger
           if (card.autoTrigger) {
-            log(s"\n\"${card.cardName}\" is being discarded, so the event triggers", Color.Event)
+            log(tr"\n\"${card.cardName}\" is being discarded, so the event triggers", Color.Event)
             log(separator())
             card.executeEvent(US)  // Role does not matter
           }
           addCardToDiscardPile(cardNumber)
           game = game.copy(turnActions = USDiscardedLastCard(cardNumber)::game.turnActions)
-          saveGameState(Some(s"US player discards last card [${cardNumAndName(cardNumber)}]"))
+          saveGameState(Some(tr"US player discards last card [${cardNumAndName(cardNumber)}]"))
       }
     }
   }
@@ -9180,12 +9235,12 @@ object LabyrinthAwakening {
       val phaseNum = actionPhaseCount(activeRole) + 1
       val bothHandsEmpty = numCardsInHand(US) == 0 && numCardsInHand(Jihadist) == 0
       val holdMsg = if (holdLastCard)
-        ", holding last card"
+        tr", holding last card"
       else
         ""
-      val endMsg = s"End of ${ordinal(phaseNum)} $activeRole action phase$holdMsg"
+      val endMsg = tr"End of ${ordinal(phaseNum)} $activeRole action phase$holdMsg"
 
-      log(s"\n$endMsg", Color.Info)
+      log(tr"\n$endMsg", Color.Info)
       // We resolve plots at the end of Jihadist action phase
       // only if both players have no cards left
       val numPlots = if (activeRole == US || bothHandsEmpty)
@@ -9254,7 +9309,7 @@ object LabyrinthAwakening {
 
   case object Help extends UserAction {
     override def perform(param: Option[String]): Unit = {
-      val help = """|
+      val help = tr"""|
         |Action prompt help
         |-----------------------------------------------------------------------------
         |This prompt shows the actions that can be taken during the current
@@ -9321,6 +9376,7 @@ object LabyrinthAwakening {
   // This is the main prompt for taking an action during
   // the game.
   def actionPhasePrompt(): (UserAction, Option[String]) = {
+    // The action names are typed by the user, so they are not translated.
     val PlayCardName = "Play card"
     def getResponse(prompt: String, options: Seq[String], allowInt: Boolean, allow2Ints: Boolean): Option[(String, Option[String])] = {
       val HELP = raw"(?i)(?:\?|he|hel|help)".r
@@ -9330,12 +9386,12 @@ object LabyrinthAwakening {
         case TWO_INTS(i, j) if allow2Ints =>
           Some((PlayCardName, Some(s"$i $j")))
         case TWO_INTS(_, _) =>
-          println("You cannot play 2 cards at this time.")
+          println(tr"You cannot play 2 cards at this time.")
           getResponse(prompt, options, allowInt, allow2Ints)
         case INTEGER(i) if allowInt =>
           Some((PlayCardName, Some(i)))
         case INTEGER(_) =>
-          println("You cannot play a card at this time.")
+          println(tr"You cannot play a card at this time.")
           getResponse(prompt, options, allowInt, allow2Ints)
         case input =>
           val (cmd::param) = input.trim.split(" ", 2).toList
@@ -9394,22 +9450,24 @@ object LabyrinthAwakening {
 
     val options = (mainChoices.keysIterator ++ otherChoices.keysIterator).toSeq
     val reserves = if (activeRole == Jihadist)
-      s"${amountOf(game.reserves.jihadist, "Op")} in reserve"
+      tr"${amountOf(game.reserves.jihadist, "Op")} in reserve"
     else
-        s"${amountOf(game.reserves.us, "Op")} in reserve"
+        tr"${amountOf(game.reserves.us, "Op")} in reserve"
     val phaseNum = actionPhaseCount(activeRole) + 1
-    val roleType = if (isHuman(activeRole)) "Player's" else "Bot's"
-    val phase = s"$activeRole $roleType ${ordinal(phaseNum)} action phase"
-    val turn = s"Turn ${game.turn}"
-    val played = s"${amountOf(numCardsPlayed, "Card")} played"
-    val drawPile = s"${numCardsInDrawPile()} in draw pile"
-    val inHand = s"$numInHand in hand"
+    val phase = if (isHuman(activeRole))
+      tr"$activeRole Player's ${ordinal(phaseNum)} action phase"
+    else
+      tr"$activeRole Bot's ${ordinal(phaseNum)} action phase"
+    val turn = tr"Turn ${game.turn}"
+    val played = if (numCardsPlayed == 1) tr"$numCardsPlayed Card played" else tr"$numCardsPlayed Cards played"
+    val drawPile = tr"${numCardsInDrawPile()} in draw pile"
+    val inHand = tr"$numInHand in hand"
     val lineLen = 56
 
     def formatLine(left: String, right: String): String = {
       val padLen = lineLen - 4 - left.length - right.length
       val pad = " " * padLen
-      s"| $left$pad$right |"
+      tr"| $left$pad$right |"
 
     }
 
@@ -9425,7 +9483,7 @@ object LabyrinthAwakening {
     displayLine(separator(lineLen), Color.Info)
     displayLine(otherChoices.keysIterator.mkString(" | "))
     displayLine(separator(lineLen, char = '='), Color.Info)
-    getResponse("Action: ", options, canPlay, canPlay2) match {
+    getResponse(tr"Action: ", options, canPlay, canPlay2) match {
       case Some((actionName, param)) =>
         val action = mainChoices.getOrElse(actionName, otherChoices(actionName))
         (action, param)
@@ -9442,9 +9500,9 @@ object LabyrinthAwakening {
           case US => (game.prestige >= cost, "prestige")
           case Jihadist => (game.funding >= cost, "funding")
         }
-        val prompt = s"\nDo you wish to decrease $resourceName by $cost to end the TRUCE in $name? (y/n) "
+        val prompt = tr"\nDo you wish to decrease $resourceName by $cost to end the TRUCE in $name? (y/n) "
         if (hasResources && askYorN(prompt)) {
-            log(s"\nThe $US chooses to end the TRUCE in $name.")
+            log(tr"\nThe $US chooses to end the TRUCE in $name.")
             if (isHuman(Jihadist))
               decreaseFunding(cost)
             else
@@ -9496,9 +9554,9 @@ object LabyrinthAwakening {
       val numCardsPlayed = numCardsPlayedInCurrentPhase()
       val numInHand = numCardsInHand(activeRole)
       val owner = if (isHuman(activeRole))
-        "your"
+        tr"your"
       else
-        s"$activeRole Bot's"
+        tr"$activeRole Bot's"
       val isUSHuman = activeRole == US && isHuman(US)
       val canEndPhase = numCardsPlayed == 2 || numInHand == 0
       val promptCanFollowAction =
@@ -9507,11 +9565,11 @@ object LabyrinthAwakening {
         lastAction == Some(EndPhase(false))
 
       val promptLine1 = if (numCardsPlayed == 2)
-        "Two cards have been played."
+        tr"Two cards have been played."
       else
-        s"No cards remaining in $owner hand."
+        tr"No cards remaining in $owner hand."
       val endPrompt =
-        s"""|
+        tr"""|
             |$promptLine1
             |End the current $activeRole action phase? (y/n) """.stripMargin
 
@@ -9546,15 +9604,15 @@ object LabyrinthAwakening {
         case class Target(name: String) extends Choice
         case object Cancel extends Choice
         val choices = candidates.map(n => Target(n) -> n) :+
-          (Cancel -> "Finished removing cadres")
-        askMenu(s"Remove cadre in which country: ", choices, allowAbort = false).head match {
+          (Cancel -> tr"Finished removing cadres")
+        askMenu(tr"Remove cadre in which country: ", choices, allowAbort = false).head match {
           case Cancel =>
             0
           case Target(target) =>
-            val num = askInt(s"\nRemove how many cadres from $target:", 0, game.getCountry(target).cadres)
+            val num = askInt(tr"\nRemove how many cadres from $target:", 0, game.getCountry(target).cadres)
             if (num > 0) {
               if (firstOne) {
-                log(s"\n$Jihadist voluntary cadre removal", Color.Info)
+                log(tr"\n$Jihadist voluntary cadre removal", Color.Info)
                 log(separator(), Color.Info)
               }
               firstOne = false
@@ -9570,7 +9628,7 @@ object LabyrinthAwakening {
     if (game.hasCountry(_.hasCadre))
       nextCadre()
     else {
-      displayLine("\nThere are no cadres on the map.", Color.Info)
+      displayLine(tr"\nThere are no cadres on the map.", Color.Info)
       pause()
       0
     }
@@ -9581,7 +9639,7 @@ object LabyrinthAwakening {
   // until the user exits the menu with no action.
   def showCommand(param: Option[String]): Unit = {
     def displayHelp(): Unit = {
-      val help = """|
+      val help = tr"""|
         |Show command help
         |-----------------------------------------------------------------------------
         |If you enter the 'show' command with no arguments you will see a menu.
@@ -9616,17 +9674,17 @@ object LabyrinthAwakening {
       "targets", "draw pile", "discarded", "removed", "help"
     ) ::: countryNames(game.countries)
     val menuChoices = List(
-      choice(true, Some("summary"),    "Game summary and score"),
+      choice(true, Some("summary"),    tr"Game summary and score"),
       choice(true, Some("country"),    "Countries"),
-      choice(true, Some("actions"),    "Actions this turn"),
-      choice(true, Some("scenario"),   "Scenario information"),
-      choice(true, Some("caliphate"),  "Calipate countries"),
-      choice(true, Some("civil war"),  "Countries in Civil War"),
-      choice(true, Some("targets"),    "Countries targeted this/last action phase"),
-      choice(true, Some("draw pile"),  "Cards in draw pile (or hands)"),
-      choice(true, Some("discarded"),  "Cards in discard pile"),
-      choice(true, Some("removed"),    "Cards removed from the game"),
-      choice(true, Some("all"),        "Entire game state"),
+      choice(true, Some("actions"),    tr"Actions this turn"),
+      choice(true, Some("scenario"),   tr"Scenario information"),
+      choice(true, Some("caliphate"),  tr"Calipate countries"),
+      choice(true, Some("civil war"),  tr"Countries in Civil War"),
+      choice(true, Some("targets"),    tr"Countries targeted this/last action phase"),
+      choice(true, Some("draw pile"),  tr"Cards in draw pile (or hands)"),
+      choice(true, Some("discarded"),  tr"Cards in discard pile"),
+      choice(true, Some("removed"),    tr"Cards removed from the game"),
+      choice(true, Some("all"),        tr"Entire game state"),
       choice(true, None,               "Finished"),
     ).flatten
 
@@ -9649,7 +9707,7 @@ object LabyrinthAwakening {
     }
 
     def showCountries(): Unit = {
-      val prompt = "\nShow which country (blank to cancel): "
+      val prompt = tr"\nShow which country (blank to cancel): "
       val candidates = countryNames(game.countries)
       askOneOf(prompt, candidates, None, true, false, CountryAbbreviations)
         .foreach { name =>
@@ -9660,7 +9718,7 @@ object LabyrinthAwakening {
 
 
     def showMenu(): Unit = {
-      askMenu("Show Game Information", menuChoices, allowAbort = false).head match {
+      askMenu(tr"Show Game Information", menuChoices, allowAbort = false).head match {
         case Some("country") =>
           showCountries()
           showMenu()
@@ -9682,7 +9740,7 @@ object LabyrinthAwakening {
       case Some(param) if param.contains(",") =>
         param.split(raw"\s*,\s*").filter(_ != "").toList match {
           case Nil =>
-            displayLine("Invalid input.")
+            displayLine(tr"Invalid input.")
           case paramEntries =>
             paramEntries
               .foreach { possibleName =>
@@ -9693,14 +9751,14 @@ object LabyrinthAwakening {
                     displayLine()
                     displayLine(msg)
                     if (ambiguous.nonEmpty) {
-                      displayLine(s"Can be one of: ${ambiguous.mkString(", ")}")
+                      displayLine(tr"Can be one of: ${ambiguous.mkString(", ")}")
                     }
                 }
               }
         }
 
       case Some(param) if param != "" =>
-        askOneOf("Show: ", options, Some(param), true, false, CountryAbbreviations)
+        askOneOf(tr"Show: ", options, Some(param), true, false, CountryAbbreviations)
           .foreach(showEntity)
 
       case _ =>
@@ -9715,24 +9773,24 @@ object LabyrinthAwakening {
       displayLine(title, Color.Info)
       displayLine(separator(char = '='), Color.Info)
       if (countries.isEmpty)
-        println("none")
+        println(tr"none")
       else
         for (name <- countries; SummaryEntry(text, color) <- game.countrySummary(name).entries)
           displayLine(text, color)
     }
 
     printSummary(game.scenarioSummary)
-    printCountries("Muslim Countries with Good Governance",  countryNames(game.muslims.filter(_.isGood)))
-    printCountries("Muslim Countries with Fair Governance",  countryNames(game.muslims.filter(_.isFair)))
-    printCountries("Muslim Countries with Poor Governance",  countryNames(game.muslims.filter(_.isPoor)))
-    printCountries("Muslim Countries under Islamic Rule",    countryNames(game.muslims.filter(_.isIslamistRule)))
-    printCountries("Untested Muslim Countries",    countryNames(game.muslims.filter(_.isUntested)))
-    printCountries("Non-Muslim Countries with Hard Posture", countryNames(game.nonMuslims.filter(_.isHard)))
-    printCountries("Non-Muslim Countries with Soft Posture", countryNames(game.nonMuslims.filter(_.isSoft)))
-    printCountries("Untested Non-Muslim Countries", countryNames(game.nonMuslims.filter(_.isUntested)))
+    printCountries(tr"Muslim Countries with Good Governance",  countryNames(game.muslims.filter(_.isGood)))
+    printCountries(tr"Muslim Countries with Fair Governance",  countryNames(game.muslims.filter(_.isFair)))
+    printCountries(tr"Muslim Countries with Poor Governance",  countryNames(game.muslims.filter(_.isPoor)))
+    printCountries(tr"Muslim Countries under Islamic Rule",    countryNames(game.muslims.filter(_.isIslamistRule)))
+    printCountries(tr"Untested Muslim Countries",    countryNames(game.muslims.filter(_.isUntested)))
+    printCountries(tr"Non-Muslim Countries with Hard Posture", countryNames(game.nonMuslims.filter(_.isHard)))
+    printCountries(tr"Non-Muslim Countries with Soft Posture", countryNames(game.nonMuslims.filter(_.isSoft)))
+    printCountries(tr"Untested Non-Muslim Countries", countryNames(game.nonMuslims.filter(_.isUntested)))
     val iranSpecial = game.nonMuslims.find(_.iranSpecialCase).map(_.name)
     if (iranSpecial.nonEmpty)
-      printCountries("Iran Special Case", iranSpecial.toList)
+      printCountries(tr"Iran Special Case", iranSpecial.toList)
     printSummary(game.scoringSummary)
     printSummary(game.statusSummary)
     printSummary(game.targetSummary)
@@ -9756,7 +9814,7 @@ object LabyrinthAwakening {
         case US       => USBot.performTriggeredEvent(card)
       }
     else
-      log("\n%s event \"%s\" has no effect".format(card.association, card.cardName), Color.Event)
+      log(tr"\n%s event \"%s\" has no effect".format(card.association, card.cardName), Color.Event)
     pause()
   }
 
@@ -9764,7 +9822,7 @@ object LabyrinthAwakening {
   // the action phase.  Hence the `additional` parameter.
   def usCardPlay(param: Option[String], additional: Boolean = false): Unit = {
 
-    askCardNumber(FromRole(US)::Nil, "US Card # ", param, allowAbort = false) foreach { cardNumber =>
+    askCardNumber(FromRole(US)::Nil, tr"US Card # ", param, allowAbort = false) foreach { cardNumber =>
       val card = deck(cardNumber)
       val savedState = game
 
@@ -9781,14 +9839,14 @@ object LabyrinthAwakening {
         def cancelForFerguson = if (isBot(Jihadist))
           JihadistBot.willCancelUSEventForFerguson(card)
         else
-          askYorN("Do you wish to cancel the play of this US associated card? (y/n) ")
+          askYorN(tr"Do you wish to cancel the play of this US associated card? (y/n) ")
 
         // When the Ferguson event is in effect, the Jihadist player
         // may cancel the play of any US associated card.
         // If the JihadistBot is playing it will cancel the next one played by the US.
         if (lapsingEventInPlay(Ferguson) && card.association == US && cancelForFerguson) {
-          log(s"\nThe Jihadist chooses to use Ferguson to cancel ${card.numAndName}.", Color.Info)
-          log(s"It is discarded without effect.", Color.Info)
+          log(tr"\nThe Jihadist chooses to use Ferguson to cancel ${card.numAndName}.", Color.Info)
+          log(tr"It is discarded without effect.", Color.Info)
           addCardToDiscardPile(card.number)
           removeLapsingEvent(Ferguson)
         }
@@ -9840,7 +9898,7 @@ object LabyrinthAwakening {
       catch {
         case AbortAction if additional => throw AbortAction // Abort back to the original card.
         case AbortAction =>
-          println("\n>>>> Aborting the current card play <<<<")
+          println(tr"\n>>>> Aborting the current card play <<<<")
           println(separator())
           displayGameStateDifferences(game, savedState)
           game = savedState
@@ -9854,19 +9912,19 @@ object LabyrinthAwakening {
   // We will then roll back to the game state as it was before the card play.
   def humanUsCardPlay(card: Card, ignoreEvent: Boolean): Unit = {
     val maxOps        = (card.ops + game.reserves.us) min 3
-    val ExecuteEvent  = "Execute event"
+    val ExecuteEvent  = tr"Execute event"
     val WarOfIdeas    = "War of ideas"
     val Deploy        = "Deploy"
     val RegimeChg     = "Regime change"
-    val RegimeChgDisp = if (card.ops == 3) RegimeChg else s"$RegimeChg (using reserves)"
+    val RegimeChgDisp = if (card.ops == 3) RegimeChg else tr"$RegimeChg (using reserves)"
     val Withdraw      = "Withdraw"
-    val WithdrawDisp = if (card.ops == 3) Withdraw else s"$Withdraw (using reserves)"
+    val WithdrawDisp = if (card.ops == 3) Withdraw else tr"$Withdraw (using reserves)"
     val Disrupt       = "Disrupt"
     val Alert         = "Alert"
-    val AlertDisp     = if (card.ops == 3) Alert else s"$Alert (using reserves)"
+    val AlertDisp     = if (card.ops == 3) Alert else tr"$Alert (using reserves)"
     val Reassess      = "Reassessment"
-    val AddReserves   = "Add to reserves"
-    val AbortCard     = "Abort card"
+    val AddReserves   = tr"Add to reserves"
+    val AbortCard     = tr"Abort card"
 
     var reservesUsed  = 0
     var secondCard: Option[Card] = None  // For reassessment only
@@ -9874,28 +9932,28 @@ object LabyrinthAwakening {
 
 
     def promptForSecondCard(): Card = {
-      println("\nYou must play a second 3 Ops card.")
-      askCardNumber(FromRole(US)::Nil, "Enter # of second 3 Ops card: ", allowNone = true, opsRequired = Set(3)) match {
+      println(tr"\nYou must play a second 3 Ops card.")
+      askCardNumber(FromRole(US)::Nil, tr"Enter # of second 3 Ops card: ", allowNone = true, opsRequired = Set(3)) match {
         case None =>
           throw AbortAction
         case Some(cardNum) =>
           val card2 = deck(cardNum)
           if (lapsingEventInPlay(Ferguson) && card2.association == US) {
-            displayLine("\nFerguson is in effect, so the Jihadist will cancel any US associated card.", Color.Info)
+            displayLine(tr"\nFerguson is in effect, so the Jihadist will cancel any US associated card.", Color.Info)
             sealed trait Choice
             case object Another extends Choice
             case object Abort extends Choice
             case object Proceed extends Choice
             val choices = List(
-              Another -> "Choose another 3 Ops card",
-              Abort   -> "Abort the Reassessment action",
-              Proceed -> "Play this card anyway")
-            askMenu("What do you wish to do:", choices).head match {
+              Another -> tr"Choose another 3 Ops card",
+              Abort   -> tr"Abort the Reassessment action",
+              Proceed -> tr"Play this card anyway")
+            askMenu(tr"What do you wish to do:", choices).head match {
               case Another => promptForSecondCard()
               case Abort   => throw AbortAction
               case Proceed =>
-                log(s"${card2.numAndName} is discarded without effect due to Ferguson being in effect", Color.Event)
-                log(s"The reassessment action is cancelled", Color.Event)
+                log(tr"${card2.numAndName} is discarded without effect due to Ferguson being in effect", Color.Event)
+                log(tr"The reassessment action is cancelled", Color.Event)
                 addPlayedCard(US, cardNum)
                 addCardToDiscardPile(cardNum)
                 removeLapsingEvent(Ferguson)
@@ -9936,10 +9994,10 @@ object LabyrinthAwakening {
         choice(true,             AbortCard, AbortCard),
       ).flatten
 
-      println(s"\nYou have ${opsString(opsAvailable)} available and ${opsString(game.reserves.us)} in reserve")
-      askMenu(s"$US action: ", actions).head match {
+      println(tr"\nYou have ${opsString(opsAvailable)} available and ${opsString(game.reserves.us)} in reserve")
+      askMenu(tr"$US action: ", actions).head match {
         case AbortCard =>
-          if (askYorN("Really abort? (y/n) "))
+          if (askYorN(tr"Really abort? (y/n) "))
             throw AbortAction
           else
             getCardActivity()
@@ -9976,14 +10034,14 @@ object LabyrinthAwakening {
         case Deploy =>
           doit(
             game.deployPossible(opsAvailable),
-            s"\nA deploy operation is not currently possible with ${opsString(opsAvailable)}."
+            tr"\nA deploy operation is not currently possible with ${opsString(opsAvailable)}."
           ) {
             humanDeploy(opsAvailable)
           }
         case Disrupt =>
           doit(
             game.disruptTargets(opsAvailable).nonEmpty,
-            s"\nA disrupt operation is not currently possible with ${opsString(opsAvailable)}."
+            tr"\nA disrupt operation is not currently possible with ${opsString(opsAvailable)}."
           ) {
             humanDisrupt(opsAvailable)
           }
@@ -9993,21 +10051,21 @@ object LabyrinthAwakening {
         case RegimeChg =>
           doit(
             game.regimeChangePossible(opsAvailable),
-            "\nA regime change operation is not currently possible."
+            tr"\nA regime change operation is not currently possible."
           ) {
             humanRegimeChange()
           }
         case Withdraw =>
           doit(
             game.withdrawPossible(opsAvailable),
-            "\nA withdraw operation is not currently possible."
+            tr"\nA withdraw operation is not currently possible."
           ) {
             humanWithdraw()
           }
         case Alert =>
           doit(
             game.alertPossible(opsAvailable),
-            s"\nAn alert operation is not currently possible with ${opsString(opsAvailable)}."
+            tr"\nAn alert operation is not currently possible with ${opsString(opsAvailable)}."
           ) {
             humanAlert()
           }
@@ -10025,25 +10083,25 @@ object LabyrinthAwakening {
     case class PerformCardActivity(action: String) extends PerformOption {
       override def isPrimary = true
       override def menuText = if (action == ExecuteEvent)
-        s"Execute the ${card.cardName} event"
+        tr"Execute the ${card.cardName} event"
       else
-        s"Perform $action operation with ${opsString(opsAvailable)}"
+        tr"Perform $action operation with ${opsString(opsAvailable)}"
     }
     case object UseReserves extends PerformOption {
       override def isPrimary = true
-      override def menuText = s"Expend reserves (${opsString(game.reserves.us)})"
+      override def menuText = tr"Expend reserves (${opsString(game.reserves.us)})"
     }
     case class TriggerCardEvent(card: Card) extends PerformOption {
       override def isPrimary = true
       override def menuText = if (card.association == Jihadist)
-        s"Trigger $Jihadist event [${card.cardName}]"
+        tr"Trigger $Jihadist event [${card.cardName}]"
       else
-        s"Trigger automatic event [${card.cardName}]"
+        tr"Trigger automatic event [${card.cardName}]"
 
     }
     case object AbortOption extends PerformOption {
       override def isPrimary = false
-      override def menuText = s"Abort card"
+      override def menuText = tr"Abort card"
     }
 
     def processOptions(options: List[PerformOption]): Unit = {
@@ -10057,7 +10115,7 @@ object LabyrinthAwakening {
           options.map(o => o -> o.menuText)
       }
       // Ask what happens next
-      val option = askMenu("What happens next:", choices).head
+      val option = askMenu(tr"What happens next:", choices).head
 
       val updatedOptions = option match {
         case PerformCardActivity(activity) =>
@@ -10078,12 +10136,12 @@ object LabyrinthAwakening {
 
         case UseReserves =>
           reservesUsed = game.reserves.us
-          log(s"\n$US player expends their reserves of ${opsString(reservesUsed)}", Color.Info)
+          log(tr"\n$US player expends their reserves of ${opsString(reservesUsed)}", Color.Info)
           game = game.copy(reserves = game.reserves.copy(us = 0))
           options.filterNot(_ == option)
 
         case AbortOption =>
-          if (askYorN("Really abort? (y/n) "))
+          if (askYorN(tr"Really abort? (y/n) "))
             throw AbortAction
           options
       }
@@ -10100,9 +10158,9 @@ object LabyrinthAwakening {
     // and have the player expend the reserves as a convenience.
 
     if ((activity == RegimeChg || activity == Alert || activity == Withdraw) && card.ops < 3) {
-      displayLine(s"\nThe $activity operation requires 3 Ops.", Color.Info)
+      displayLine(tr"\nThe $activity operation requires 3 Ops.", Color.Info)
       reservesUsed = game.reserves.us
-      log(s"$US player expends their reserves of ${opsString(reservesUsed)}", Color.Info)
+      log(tr"$US player expends their reserves of ${opsString(reservesUsed)}", Color.Info)
       game = game.copy(reserves = game.reserves.copy(us = 0))
     }
 
@@ -10137,7 +10195,7 @@ object LabyrinthAwakening {
     val Withdraw     = "Withdraw"
     val Disrupt      = "Disrupt"
     val Alert        = "Alert"
-    val Reserves     = "Add 1 OP to reserves"
+    val Reserves     = tr"Add 1 OP to reserves"
     val actions = List(
       choice(true,                              WarOfIdeas, WarOfIdeas),
       choice(game.deployPossible(ops),          Deploy, Deploy),
@@ -10147,7 +10205,7 @@ object LabyrinthAwakening {
       choice(game.alertPossible(ops),           Alert, Alert),
       choice(game.reserves.us < 2,              Reserves, Reserves)
     ).flatten
-    askMenu(s"$US action:", actions).head match {
+    askMenu(tr"$US action:", actions).head match {
       case WarOfIdeas => humanWarOfIdeas(ops)
       case Deploy     => humanDeploy(ops)
       case RegimeChg  => humanRegimeChange()
@@ -10160,8 +10218,8 @@ object LabyrinthAwakening {
 
   def humanWarOfIdeas(ops: Int): Unit = {
     log()
-    log(s"$US attempts War of Ideas operation with ${opsString(ops)}")
-    val target = askCountry("War of Ideas in which country: ", game.warOfIdeasTargets(ops))
+    log(tr"$US attempts War of Ideas operation with ${opsString(ops)}")
+    val target = askCountry(tr"War of Ideas in which country: ", game.warOfIdeasTargets(ops))
     addOpsTarget(target)
     performWarOfIdeas(target, ops)
   }
@@ -10170,11 +10228,11 @@ object LabyrinthAwakening {
 
   def humanDeploy(ops: Int): Unit = {
     log()
-    log(s"\n$US performs a Deploy operation")
+    log(tr"\n$US performs a Deploy operation")
     log(separator())
     // If the only
     val (from, to) = game.deployTargets(ops).get
-    val source     = askCountry("Deploy troops from: ", from)
+    val source     = askCountry(tr"Deploy troops from: ", from)
     val (maxCanLeave, troopCubesPresent) = if (source == "track")
       (game.troopsAvailable, game.troopsAvailable)
     else
@@ -10204,8 +10262,8 @@ object LabyrinthAwakening {
       if (combos.isEmpty)
         (Nil, 0)
       else {
-        val choices = ("none" -> "Do not deploy any markers") :: combos.toList
-        val markerNames = askMenu(s"Which troop markers will deploy out of $source", choices).head match {
+        val choices = ("none" -> tr"Do not deploy any markers") :: combos.toList
+        val markerNames = askMenu(tr"Which troop markers will deploy out of $source", choices).head match {
           case "none" => Nil
           case str    => str.split(",").toList
         }
@@ -10219,10 +10277,10 @@ object LabyrinthAwakening {
 
     val maxTroops  = (maxCanLeave - markersValue) min troopCubesPresent
     val minTroops  = if (markersRemoved.isEmpty) 1 min maxTroops else 0
-    val numTroops  = askInt("Deploy how many troops: ", minTroops, maxTroops)
+    val numTroops  = askInt(tr"Deploy how many troops: ", minTroops, maxTroops)
 
     if (numTroops > 0) {
-      val dest = askCountry("Deploy troops to: ", to.filterNot(_ == source))
+      val dest = askCountry(tr"Deploy troops to: ", to.filterNot(_ == source))
       addOpsTarget(dest)
       moveTroops(source, dest, numTroops)
     }
@@ -10231,31 +10289,31 @@ object LabyrinthAwakening {
   }
 
   def humanRegimeChange(): Unit = {
-    log(s"\n$US performs a Regime Change operation")
+    log(tr"\n$US performs a Regime Change operation")
     log(separator())
-    val dest      = askCountry("Regime change in which country: ", game.regimeChangeTargets)
-    val source    = askCountry("Deploy troops from: ", game.regimeChangeSourcesFor(dest))
+    val dest      = askCountry(tr"Regime change in which country: ", game.regimeChangeTargets)
+    val source    = askCountry(tr"Deploy troops from: ", game.regimeChangeSourcesFor(dest))
     val maxTroops = if (source == "track") game.troopsAvailable
                     else game.getCountry(source).maxDeployFrom
-    val numTroops = askInt("How many troops: ", 6, maxTroops)
+    val numTroops = askInt(tr"How many troops: ", 6, maxTroops)
     addOpsTarget(dest)
     performRegimeChange(source, dest, numTroops)
   }
 
   def humanWithdraw(): Unit = {
-    log(s"\n$US performs a Withdraw operation")
+    log(tr"\n$US performs a Withdraw operation")
     log(separator())
-    val source = askCountry("Withdraw troops from which country: ", game.withdrawFromTargets)
-    val dest   = askCountry("Deploy withdrawn troops to: ", game.withdrawToTargets.filter(_ != source))
-    val numTroops = askInt("How many troops: ", 1, game.getCountry(source).pieces.usTroops)
+    val source = askCountry(tr"Withdraw troops from which country: ", game.withdrawFromTargets)
+    val dest   = askCountry(tr"Deploy withdrawn troops to: ", game.withdrawToTargets.filter(_ != source))
+    val numTroops = askInt(tr"How many troops: ", 1, game.getCountry(source).pieces.usTroops)
     addOpsTarget(source)
     performWithdraw(source, dest, numTroops)
   }
 
   def humanDisrupt(ops: Int): Unit = {
-    log(s"\n$US performs a Disrupt operation")
+    log(tr"\n$US performs a Disrupt operation")
     log(separator())
-    val target = askCountry("Disrupt in which country: ", game.disruptTargets(ops))
+    val target = askCountry(tr"Disrupt in which country: ", game.disruptTargets(ops))
     addOpsTarget(target)
     performDisrupt(target)
   }
@@ -10272,15 +10330,15 @@ object LabyrinthAwakening {
   }
 
   def humanAlert(): Unit = {
-    log(s"\n$US performs an Alert operation")
+    log(tr"\n$US performs an Alert operation")
     log(separator())
-    val name = askCountry("Alert plot in which country: ", game.alertTargets)
+    val name = askCountry(tr"Alert plot in which country: ", game.alertTargets)
     addOpsTarget(name)
     performAlert(name, humanPickPlotToAlert(name))
   }
 
   def humanReassess(): Unit = {
-    log(s"\n$US performs a Reassessment operation")
+    log(tr"\n$US performs a Reassessment operation")
     log(separator())
 
     setUSPosture(oppositePosture(game.usPosture))
@@ -10306,11 +10364,11 @@ object LabyrinthAwakening {
       case _ => (None, None)
     }
 
-    askCardNumber(FromRole(Jihadist)::Nil, "1st Jihadist Card # ", firstParam, allowAbort = false) match {
+    askCardNumber(FromRole(Jihadist)::Nil, tr"1st Jihadist Card # ", firstParam, allowAbort = false) match {
       case None =>
         Nil
       case Some(firstNumber) =>
-        askCardNumber(FromRole(Jihadist)::Nil, "2nd Jihadist Card # ", secondParam, except = Set(firstNumber), allowAbort = false) match {
+        askCardNumber(FromRole(Jihadist)::Nil, tr"2nd Jihadist Card # ", secondParam, except = Set(firstNumber), allowAbort = false) match {
           case None =>
             Nil
           case Some(secondNumber) =>
@@ -10343,7 +10401,7 @@ object LabyrinthAwakening {
     if (isBot(Jihadist) && game.botEnhancements)
       getEnhJihadistBotHasSecondCard() match {
         case Some(JihadistBot.CardWithUsage(num, _)) =>
-          displayLine(s"\nShuffle ${cardNumAndName(num)} back into the Jihadist Bot's hand", Color.Info)
+          displayLine(tr"\nShuffle ${cardNumAndName(num)} back into the Jihadist Bot's hand", Color.Info)
           clearEnhJihadistBotSecondCard()
         case _ =>
       }
@@ -10373,8 +10431,8 @@ object LabyrinthAwakening {
       if (lapsingEventInPlay(Ferguson) &&
           card.association == US       &&
           isHuman(Jihadist)            &&
-          askYorN("Do you wish to cancel the play of this US associated card? (y/n) ")) {
-        log(s"${card.numAndName} is discarded without effect due to Ferguson being in effect", Color.Event)
+          askYorN(tr"Do you wish to cancel the play of this US associated card? (y/n) ")) {
+        log(tr"${card.numAndName} is discarded without effect due to Ferguson being in effect", Color.Event)
         removeLapsingEvent(Ferguson)
       }
       else
@@ -10418,7 +10476,7 @@ object LabyrinthAwakening {
     }
     catch {
       case AbortAction =>
-        println("\n>>>> Aborting the current card play <<<<")
+        println(tr"\n>>>> Aborting the current card play <<<<")
         println(separator())
         displayGameStateDifferences(game, savedState)
         game = savedState
@@ -10436,7 +10494,7 @@ object LabyrinthAwakening {
     val cards = if (enhBot2Cards)
       enhancedJihadistBotCardDraw(param)
     else
-      askCardNumber(FromRole(Jihadist)::Nil, "Jihadist Card # ", param, allowAbort = false).toList
+      askCardNumber(FromRole(Jihadist)::Nil, tr"Jihadist Card # ", param, allowAbort = false).toList
 
     clearEnhJihadistBotSecondCard()
 
@@ -10462,14 +10520,14 @@ object LabyrinthAwakening {
   // We will then roll back to the game state as it was before the card play.
   def humanJihadistCardPlay(card: Card, ignoreEvent: Boolean): Unit = {
     val maxOps       = (card.ops + game.reserves.jihadist) min 3
-    val ExecuteEvent = "Execute event"
+    val ExecuteEvent = tr"Execute event"
     val Recruit      = "Recruit"
     val Travel       = "Travel"
     val Jihad        = "Jihad"
     val PlotAction   = "Plot"
-    val AddReserves  = "Add to reserves"
-    val RemoveCadre  = "Remove cadre"
-    val AbortCard    = "Abort Card"
+    val AddReserves  = tr"Add to reserves"
+    val RemoveCadre  = tr"Remove cadre"
+    val AbortCard    = tr"Abort Card"
     var reservesUsed = 0
     var firstPlotUsed = false
     def opsAvailable = (card.ops + reservesUsed) min 3
@@ -10497,10 +10555,10 @@ object LabyrinthAwakening {
         choice(true,            AbortCard, AbortCard),
       ).flatten
 
-      println(s"\nYou have ${opsString(opsAvailable)} available and ${opsString(game.reserves.jihadist)} in reserve")
-      askMenu(s"$Jihadist action: ", actions).head match {
+      println(tr"\nYou have ${opsString(opsAvailable)} available and ${opsString(game.reserves.jihadist)} in reserve")
+      askMenu(tr"$Jihadist action: ", actions).head match {
         case AbortCard =>
-            if (askYorN("Really abort? (y/n) "))
+            if (askYorN(tr"Really abort? (y/n) "))
               throw AbortAction
             else
               getCardActivity()
@@ -10534,14 +10592,14 @@ object LabyrinthAwakening {
         case Recruit =>
           doit(
             game.recruitPossible,
-            s"A recruit operation is not currently possible."
+            tr"A recruit operation is not currently possible."
           ) {
             humanRecruit(opsAvailable)
           }
         case Travel =>
           doit(
             game.travelSources.nonEmpty,
-            s"A travel operation is not currently possible."
+            tr"A travel operation is not currently possible."
           ) {
             humanTravel(opsAvailable)
           }
@@ -10549,21 +10607,21 @@ object LabyrinthAwakening {
         case Jihad =>
           doit(
             game.jihadPossible,
-            s"A jihad operation is not currently possible."
+            tr"A jihad operation is not currently possible."
           ) {
             humanJihad(opsAvailable)
           }
         case PlotAction =>
           doit(
             game.plotPossible(maxOps),
-            s"A plot operation is not currently possible with ${opsString(opsAvailable)}."
+            tr"A plot operation is not currently possible with ${opsString(opsAvailable)}."
           ) {
             humanPlot(opsAvailable)
             // The first plot used in a turn is placed in the 1st plot box
             // The Ruthless US bot resolve does not allow this.
             if (game.firstPlotEntry.isEmpty && !game.usResolve(Ruthless)) {
               firstPlotUsed = true
-              log(s"\nPlace the $card card in the first plot box", Color.Info)
+              log(tr"\nPlace the $card card in the first plot box", Color.Info)
               game = game.copy(firstPlotEntry = Some(LapsingEntry(card.number)))
             }
           }
@@ -10581,32 +10639,32 @@ object LabyrinthAwakening {
     case class PerformCardActivity(action: String) extends PerformOption {
       override def isPrimary = true
       override def menuText = if (action == ExecuteEvent)
-        s"Execute the ${card.cardName} event"
+        tr"Execute the ${card.cardName} event"
       else
-        s"Perform $action operation with ${opsString(opsAvailable)}"
+        tr"Perform $action operation with ${opsString(opsAvailable)}"
     }
     case object UseReserves extends PerformOption {
       override def isPrimary = true
-      override def menuText = s"Expend reserves (${opsString(game.reserves.jihadist)})"
+      override def menuText = tr"Expend reserves (${opsString(game.reserves.jihadist)})"
     }
     case class TriggerCardEvent(card: Card) extends PerformOption {
       override def isPrimary = true
       override def menuText = if (card.association == US)
-        s"Trigger $US event [${card.cardName}]"
+        tr"Trigger $US event [${card.cardName}]"
       else
-        s"Trigger automatic event [${card.cardName}]"
+        tr"Trigger automatic event [${card.cardName}]"
     }
     case object CadreOption extends PerformOption {
       override def isPrimary = true
-      override def menuText = s"Remove cadre"
+      override def menuText = tr"Remove cadre"
     }
     case object FinishedOption extends PerformOption {
       override def isPrimary = true
-      override def menuText = s"Finished with card"
+      override def menuText = tr"Finished with card"
     }
     case object AbortOption extends PerformOption {
       override def isPrimary = false
-      override def menuText = s"Abort card"
+      override def menuText = tr"Abort card"
     }
 
     // If there is only one option in the list then it is the AbortOption
@@ -10621,7 +10679,7 @@ object LabyrinthAwakening {
         else
           options.map(o => o -> o.menuText)
       }
-      val option = askMenu("What happens next:", choices).head
+      val option = askMenu(tr"What happens next:", choices).head
 
       val updatedOptions = option match {
         case PerformCardActivity(activity) =>
@@ -10645,14 +10703,14 @@ object LabyrinthAwakening {
 
         case TriggerCardEvent(c) =>
           if (firstPlotUsed)
-            log(s"\nThe First plot option prevents the US associated \"${card.cardName}\" event from triggering", Color.Info)
+            log(tr"\nThe First plot option prevents the US associated \"${card.cardName}\" event from triggering", Color.Info)
           else
             performTriggeredEvent(US, card)
           options.filterNot(_ == option)
 
         case UseReserves =>
           reservesUsed = game.reserves.jihadist
-          log(s"$Jihadist player expends their reserves of ${opsString(reservesUsed)}", Color.Info)
+          log(tr"$Jihadist player expends their reserves of ${opsString(reservesUsed)}", Color.Info)
           game = game.copy(reserves = game.reserves.copy(jihadist = 0))
           options.filterNot(_ == option)
 
@@ -10660,7 +10718,7 @@ object LabyrinthAwakening {
           Nil
 
         case AbortOption =>
-          if (askYorN("Really abort? (y/n) "))
+          if (askYorN(tr"Really abort? (y/n) "))
             throw AbortAction
           options
       }
@@ -10696,16 +10754,16 @@ object LabyrinthAwakening {
 
   def humanRecruit(ops: Int, ignoreFunding: Boolean = false, madrassas: Boolean = false): Unit = {
     val recruitCells = if (ignoreFunding) game.cellsAvailable else game.cellsToRecruit
-    log(s"\n$Jihadist performs a Recruit operation with ${opsString(ops)}")
+    log(tr"\n$Jihadist performs a Recruit operation with ${opsString(ops)}")
     log(separator())
     if (recruitCells == 1)
-      log(s"There is 1 cell available for recruitment")
+      log(tr"There is 1 cell available for recruitment")
     else
-      log(s"There are $recruitCells cells available for recruitment")
+      log(tr"There are $recruitCells cells available for recruitment")
     // All of the target destinations must be declared before rolling any dice.
     val targets = for (i <- 1 to ops) yield {
       val ord  = ordinal(i)
-      val dest = askCountry(s"$ord Recruit destination: ", game.recruitTargets(madrassas))
+      val dest = askCountry(tr"$ord Recruit destination: ", game.recruitTargets(madrassas))
       (ord, dest)
     }
 
@@ -10714,21 +10772,21 @@ object LabyrinthAwakening {
       addOpsTarget(dest)
       val c = game.getCountry(dest)
       if (c.autoRecruit) {
-        log(s"$ord Recruit automatically succeeds in $dest")
+        log(tr"$ord Recruit automatically succeeds in $dest")
         (dest, true)
       }
       else {
         if (game.usResolve(Vigilant) && (game isMuslim dest)) {
           val m = game getMuslim dest
           if (m.civilWar)
-            log(s"$US Bot with Vigilant prevents auto recruit in Civil War country", Color.Event)
+            log(tr"$US Bot with Vigilant prevents auto recruit in Civil War country", Color.Event)
           else if (m.inRegimeChange)
-            log(s"$US Bot with Vigilant prevents auto recruit in Regime Change country", Color.Event)
+            log(tr"$US Bot with Vigilant prevents auto recruit in Regime Change country", Color.Event)
         }
-        val die     = getDieRoll(s"Enter $ord recruit die roll in $dest: ", Some(Jihadist))
+        val die     = getDieRoll(tr"Enter $ord recruit die roll in $dest: ", Some(Jihadist))
         val success = c.recruitSucceeds(die)
-        val result  = if (success) "succeeds" else "fails"
-        log(s"$ord Recruit $result in $dest with a roll of $die")
+        val result  = if (success) tr"succeeds" else tr"fails"
+        log(tr"$ord Recruit $result in $dest with a roll of $die")
         (dest, success)
       }
     }
@@ -10746,9 +10804,9 @@ object LabyrinthAwakening {
       if (allTheSame(successes))
         addSleeperCellsToCountry(successes.head, recruitCells)
       else {
-        log(s"${successes.size} successful recruits, but only $recruitCells available cells")
-        println("Specify where to put the cells:")
-        def ask(dest: String) = askOneOf(s"1 cell in $dest (place or skip): ", Seq("place", "skip")).get
+        log(tr"${successes.size} successful recruits, but only $recruitCells available cells")
+        println(tr"Specify where to put the cells:")
+        def ask(dest: String) = askOneOf(tr"1 cell in $dest (place or skip): ", Seq("place", "skip")).get
         // Keep asking until all of the available cells have been placed or until
         // the remaining target destination are all the same.
         @tailrec def placeNext(dests: List[String], skipped: List[String], cellsLeft: Int): Unit =
@@ -10784,11 +10842,11 @@ object LabyrinthAwakening {
   }
 
   def humanTravel(ops: Int): Unit = {
-    log(s"\n$Jihadist performs a Travel operation with ${opsString(ops)}")
+    log(tr"\n$Jihadist performs a Travel operation with ${opsString(ops)}")
     log(separator())
-    log(s"There are ${{amountOf(game.cellsOnMap, "cell")}} on the map")
+    log(tr"There are ${{amountOf(game.cellsOnMap, "cell")}} on the map")
     val maxRolls    = ops min game.cellsOnMap
-    val numAttempts = askInt("How many attempts do you wish to make?", 1, maxRolls, Some(maxRolls))
+    val numAttempts = askInt(tr"How many attempts do you wish to make?", 1, maxRolls, Some(maxRolls))
     // Keep track of where cells have been selected. They can only be selected once!
     case class Source(name: String, sleepers: Int, actives: Int)
     var sourceCountries = game.travelSources
@@ -10800,11 +10858,11 @@ object LabyrinthAwakening {
       println()
       val ord        = ordinal(i)
       val candidates = sourceCountries.keys.toList.sorted
-      val src        = sourceCountries(askCountry(s"$ord Travel from which country: ", candidates))
+      val src        = sourceCountries(askCountry(tr"$ord Travel from which country: ", candidates))
       val active     = if (src.sleepers > 0 && src.actives > 0)
         askCellsNotSadr(src.name, 1, sleeperFocus = false).has(ActiveCells)
       else {
-        println(s"Travel cell will be ${if (src.actives > 0) "an active cell" else "a sleeper cell"}")
+        println(tr"Travel cell will be ${if (src.actives > 0) tr"an active cell" else tr"a sleeper cell"}")
         src.actives > 0
       }
 
@@ -10824,7 +10882,7 @@ object LabyrinthAwakening {
         names.filter(!underTruce(_))
       }
 
-      val dest = askCountry(s"$ord Travel to which destination country: ", destCandidates.sorted)
+      val dest = askCountry(tr"$ord Travel to which destination country: ", destCandidates.sorted)
       // Remove the selected cell so that it cannot be selected twice.
       if (src.sleepers + src.actives == 1)
         sourceCountries -= src.name
@@ -10849,7 +10907,7 @@ object LabyrinthAwakening {
     val maxCountries = totalDice min candidates.size
     val countryDisp = (name: String) => {
       val numCells = game.getCountry(name).totalCells
-      s"$name (${amountOf(numCells, "cell")})"
+      tr"$name (${amountOf(numCells, "cell")})"
     }
     val targetCountries = if (candidates.size > 1) {
       // Ask which countries will be targeted.  They must select at least one and can
@@ -10863,11 +10921,11 @@ object LabyrinthAwakening {
           val choices = if (targets.isEmpty)
             countryChoices
           else
-            countryChoices :+ (None -> "Finished selecting countries")
+            countryChoices :+ (None -> tr"Finished selecting countries")
           val prompt = if (totalDice == 1)
-            "Select Jihad target:"
+            tr"Select Jihad target:"
           else
-            "Select next Jihad target:"
+            tr"Select next Jihad target:"
           askMenu(prompt, choices).head match {
             case None =>
               targets.toList
@@ -10905,7 +10963,7 @@ object LabyrinthAwakening {
         multi.map(TargetRolls(_, 2))
       else {
         val choices = multi.map(c => c -> c.name)
-        val two = askMenu("Roll two dice in which country:", choices).head
+        val two = askMenu(tr"Roll two dice in which country:", choices).head
         multi.map(c => if (c.name == two.name) TargetRolls(c, 2) else TargetRolls(c, 1))
       }
       singles ::: multis
@@ -10913,7 +10971,7 @@ object LabyrinthAwakening {
 
     for (TargetRolls(country, numRolls) <- targetRolls) yield {
       val name = country.name
-      val major = country.majorJihadOK(numRolls) && askYorN(s"\nConduct Major Jihad in $name? (y/n) ")
+      val major = country.majorJihadOK(numRolls) && askYorN(tr"\nConduct Major Jihad in $name? (y/n) ")
       val (cells, sadr) = if (major)
         (Pieces(activeCells = numRolls), country.hasSadr)  // All sleeping will be active
       else if (country.totalCells == numRolls)
@@ -10935,7 +10993,7 @@ object LabyrinthAwakening {
   // ask the user if they want to do Major Jihad.
   def humanJihad(ops: Int): Unit = {
     val Active  = true
-    log(s"\n$Jihadist performs a Jihad operation with ${opsString(ops)}")
+    log(tr"\n$Jihadist performs a Jihad operation with ${opsString(ops)}")
     log(separator())
     val jihadCountries = game.getMuslims(game.jihadTargets)
     val maxDice = ops min jihadCountries.map(_.totalCells).sum
@@ -10952,15 +11010,15 @@ object LabyrinthAwakening {
     val numPlots = game.plotsAvailableWith(ops).size
     val maxCells = game.plotTargets.map(name => game.getCountry(name).totalCells).sum
     val maxRolls = ops min maxCells
-    log(s"\n$Jihadist performs a Plot operation with ${opsString(ops)}")
+    log(tr"\n$Jihadist performs a Plot operation with ${opsString(ops)}")
     log(separator())
-    val cellDisp = if (maxCells == 1) "There is one cell on the map that can plot"
-                   else              s"There are $maxCells cells on the map that can plot"
-    val plotDisp = if (numPlots == 1) s"There is 1 plot available for this operation"
-    else                              s"There are $numPlots plots available for this operation"
+    val cellDisp = if (maxCells == 1) tr"There is one cell on the map that can plot"
+                   else              tr"There are $maxCells cells on the map that can plot"
+    val plotDisp = if (numPlots == 1) tr"There is 1 plot available for this operation"
+    else                              tr"There are $numPlots plots available for this operation"
     println(cellDisp)
     println(plotDisp)
-    val numAttempts = askInt("How many attempts do you wish to make?", 1, maxRolls, Some(maxRolls))
+    val numAttempts = askInt(tr"How many attempts do you wish to make?", 1, maxRolls, Some(maxRolls))
     // Keep track of where cells have been selected. They can only be selected once!
     case class Target(name: String, actives: Int, sleepers: Int)
     var targetCountries = (for (name <- game.plotTargets; c = game.getCountry(name))
@@ -10970,7 +11028,7 @@ object LabyrinthAwakening {
       println()
       val ord        = ordinal(i)
       val candidates = targetCountries.keys.toList.sorted
-      val target     = targetCountries(askCountry(s"$ord Plot attempt in which country: ", candidates))
+      val target     = targetCountries(askCountry(tr"$ord Plot attempt in which country: ", candidates))
       val active     = if (target.sleepers > 0 && target.actives > 0) {
         askCells(target.name, 1, sleeperFocus = false) match {
           case (_, true) => true  // Sadr treated as an active cell
@@ -10978,7 +11036,7 @@ object LabyrinthAwakening {
         }
       }
       else {
-        println(s"$ord Plot cell will be ${if (target.actives > 0) "an active cell" else "a sleeper cell"}")
+        println(tr"$ord Plot cell will be ${if (target.actives > 0) tr"an active cell" else tr"a sleeper cell"}")
         target.actives > 0
       }
       // Remove the selected cell so that it cannot be selected twice.
@@ -11010,14 +11068,14 @@ object LabyrinthAwakening {
     if (isHuman(Jihadist) ||
        visible ||
        (name == UnitedStates && (game getCountry UnitedStates).hasMarker(NEST)))
-      log(s"Add $plot to $name", Color.MapPieces)
+      log(tr"Add $plot to $name", Color.MapPieces)
     else
-      log(s"Add a hidden plot to $name", Color.MapPieces)
+      log(tr"Add a hidden plot to $name", Color.MapPieces)
 
     if (!ignoreAbuSayyaf && name == Philippines && countryEventInPlay(Philippines, AbuSayyaf)) {
       val p = game getNonMuslim Philippines
       if (p.totalCells >= p.totalTroops) {
-        log(s"Decrease prestige by 1 because Abu Sayyaf is in effect", Color.Event)
+        log(tr"Decrease prestige by 1 because Abu Sayyaf is in effect", Color.Event)
         decreasePrestige(1)
       }
     }
@@ -11038,9 +11096,9 @@ object LabyrinthAwakening {
     }
     if (isHuman(Jihadist) ||
        (name == UnitedStates && (game getCountry UnitedStates).hasMarker(NEST)))
-      log(s"Add $plot to $name", Color.MapPieces)
+      log(tr"Add $plot to $name", Color.MapPieces)
     else
-      log(s"Add a $plot to $name (hidden)", Color.MapPieces)
+      log(tr"Add a $plot to $name (hidden)", Color.MapPieces)
   }
 
   // For adjustment only
@@ -11058,9 +11116,9 @@ object LabyrinthAwakening {
     }
     if (isHuman(Jihadist) ||
        (name == UnitedStates && (game getCountry UnitedStates).hasMarker(NEST)))
-      log(s"Add $plot to $name", Color.MapPieces)
+      log(tr"Add $plot to $name", Color.MapPieces)
     else
-      log(s"Add a $plot to $name (hidden)", Color.MapPieces)
+      log(tr"Add a $plot to $name (hidden)", Color.MapPieces)
   }
   // The plot will be moved to the resolved plots box unless toAvailable is true
   def removePlotFromCountry(name: String, mapPlot: PlotOnMap, toAvailable: Boolean = false): Unit = {
@@ -11075,12 +11133,12 @@ object LabyrinthAwakening {
     if (toAvailable) {
       val updatedPlots = game.plotData.copy(availablePlots = mapPlot.plot :: game.availablePlots)
       game = game.copy(plotData = updatedPlots)
-      log(s"Move $mapPlot from $name to the available plots box", Color.MapPieces)
+      log(tr"Move $mapPlot from $name to the available plots box", Color.MapPieces)
     }
     else {
       val updatedPlots = game.plotData.copy(resolvedPlots = mapPlot.plot :: game.resolvedPlots)
       game = game.copy(plotData = updatedPlots)
-      log(s"Move $mapPlot from $name to the resolved plots box", Color.MapPieces)
+      log(tr"Move $mapPlot from $name to the resolved plots box", Color.MapPieces)
     }
   }
 
@@ -11097,7 +11155,7 @@ object LabyrinthAwakening {
 
     val updatedPlots = game.plotData.copy(removedPlots = mapPlot.plot :: game.removedPlots)
     game = game.copy(plotData = updatedPlots)
-    log(s"Move $mapPlot from $name to out of play", Color.MapPieces)
+    log(tr"Move $mapPlot from $name to out of play", Color.MapPieces)
   }
 
   def jihadistChoosesToDeclareCaliphate(countryName: String, numCells: Int): Boolean =
@@ -11117,7 +11175,7 @@ object LabyrinthAwakening {
 
   def adjustCommand(param: Option[String]): Unit = {
     def displayHelp(): Unit = {
-      val help = """|
+      val help = tr"""|
         |Adjust command help
         |-----------------------------------------------------------------------------
         |There is no menu for the adjust command.
@@ -11193,7 +11251,7 @@ object LabyrinthAwakening {
       }
     }
 
-    val prompt = "[Adjust] (h for help, blank to cancel): "
+    val prompt = tr"[Adjust] (h for help, blank to cancel): "
     val HELP  = """(?:\?|--help|-h)""".r
     param.map(_.trim) match {
       case Some(param) if HELP.matches(param) =>
@@ -11206,69 +11264,69 @@ object LabyrinthAwakening {
   }
 
   def adjustInt(name: String, current: Int, range: Range): Option[Int] = {
-    val prompt = s"$name is $current.  Enter new value (${range.min} - ${range.max}) "
+    val prompt = tr"$name is $current.  Enter new value (${range.min} - ${range.max}) "
     @tailrec def getResponse(): Option[Int] =
       readLine(prompt) match {
         case null | "" => None
         case INTEGER(x) if range contains x.toInt => Some(x.toInt)
         case input =>
-          println(s"$input is not valid")
+          println(tr"$input is not valid")
           getResponse()
       }
     getResponse()
   }
 
   def adjustPrestige(): Unit = {
-    adjustInt("Prestige", game.prestige, 1 to MaxPrestige) foreach { value =>
-      logAdjustment("Prestige", game.prestige, value)
+    adjustInt(tr"Prestige", game.prestige, 1 to MaxPrestige) foreach { value =>
+      logAdjustment(tr"Prestige", game.prestige, value)
       game = game.copy(prestige = value)
-      saveAdjustment("Prestige")
+      saveAdjustment(tr"Prestige")
     }
   }
 
   def adjustUsPosture(): Unit = {
     val newValue = oppositePosture(game.usPosture)
-    logAdjustment("US posture", game.usPosture, newValue)
+    logAdjustment(tr"US posture", game.usPosture, newValue)
     game = game.copy(usPosture = newValue)
-    saveAdjustment("US posture")
+    saveAdjustment(tr"US posture")
   }
 
   def adjustFunding(): Unit = {
-    adjustInt("Funding", game.funding, 1 to MaxFunding) foreach { value =>
-      logAdjustment("Funding", game.funding, value)
+    adjustInt(tr"Funding", game.funding, 1 to MaxFunding) foreach { value =>
+      logAdjustment(tr"Funding", game.funding, value)
       game = game.copy(funding = value)
-      saveAdjustment("Funding")
+      saveAdjustment(tr"Funding")
     }
   }
 
   def adjustOffmapTroops(): Unit = {
-    adjustInt("Offmap troops", game.offMapTroops, 0 to (game.offMapTroops + game.troopsAvailable)) foreach { value =>
-      logAdjustment("Offmap troops", game.offMapTroops, value)
+    adjustInt(tr"Offmap troops", game.offMapTroops, 0 to (game.offMapTroops + game.troopsAvailable)) foreach { value =>
+      logAdjustment(tr"Offmap troops", game.offMapTroops, value)
       game = game.copy(offMapTroops = value)
-      saveAdjustment("Offmap troops")
+      saveAdjustment(tr"Offmap troops")
     }
   }
 
   def adjustAutoRoll(): Unit = {
-    logAdjustment("Human auto roll", game.humanAutoRoll, !game.humanAutoRoll)
+    logAdjustment(tr"Human auto roll", game.humanAutoRoll, !game.humanAutoRoll)
     game = game.copy(humanAutoRoll = !game.humanAutoRoll)
-    saveAdjustment("Human auto roll")
+    saveAdjustment(tr"Human auto roll")
   }
 
   def adjustReserves(): Unit = {
     val choices = List(US.toString, Jihadist.toString)
     for {
-      roleName <- askOneOf(s"Which side (${orList(choices)}): ", choices, allowNone = true, allowAbort = false)
+      roleName <- askOneOf(tr"Which side (${orList(choices)}): ", choices, allowNone = true, allowAbort = false)
       role     = Role(roleName)
       current  = if (role == US) game.reserves.us else game.reserves.jihadist
-      value    <- adjustInt(s"$role reserves", current, 0 to 2)
+      value    <- adjustInt(tr"$role reserves", current, 0 to 2)
     } {
-      logAdjustment(s"$role reserves", current, value)
+      logAdjustment(tr"$role reserves", current, value)
       role match {
         case US       => game = game.copy(reserves = game.reserves.copy(us = value))
         case Jihadist => game = game.copy(reserves = game.reserves.copy(jihadist = value))
       }
-      saveAdjustment(s"$role reserves")
+      saveAdjustment(tr"$role reserves")
     }
   }
 
@@ -11278,24 +11336,24 @@ object LabyrinthAwakening {
     val AllNames = AllLevels.map(_.name)
     var inEffect = game.botDifficulties.map(_.name)
 
-    val label = if (isBot(US)) "US resolve" else "Jihadist ideology"
+    val label = if (isBot(US)) tr"US resolve" else tr"Jihadist ideology"
     val standard = for (num <- 1 to AllNames.size; included = AllNames.take(num))
-      yield s"$num) ${included.mkString(", ")}"
+      yield tr"$num) ${included.mkString(", ")}"
     // Don't allow the first name as a choice, as it represents the base
     // line difficulty and cannot be removed.
     val choices = List.range(1, 7) ::: AllNames.drop(1)
 
     @tailrec def getNextResponse(): Unit = {
-      val current = s"Current $label: ${inEffect.mkString(", ")}"
+      val current = tr"Current $label: ${inEffect.mkString(", ")}"
       val help1 = "" :: current :: separator(current.length) ::
-                  s"Select a number for standard $label combinations" :: standard.toList
+                  tr"Select a number for standard $label combinations" :: standard.toList
 
-      val help2 = "" :: s"Or enter the name of a $label to toggle its inclusion" ::
+      val help2 = "" :: tr"Or enter the name of a $label to toggle its inclusion" ::
                      AllLevels.map(_.toString)
 
       help1 foreach println
       help2 foreach println
-      askOneOf(s"$label: ", choices, allowNone = true, allowAbort = false) match {
+      askOneOf(tr"$label: ", choices, allowNone = true, allowAbort = false) match {
         case None =>
         case Some(INTEGER(x)) =>
           inEffect = AllNames.take(x.toInt)
@@ -11311,55 +11369,55 @@ object LabyrinthAwakening {
     getNextResponse()
     val updated = inEffect.map(BotDifficulty.apply)
     if (updated != game.botDifficulties) {
-      logAdjustment(s"$label", game.botDifficulties.map(_.name), updated.map(_.name))
+      logAdjustment(tr"$label", game.botDifficulties.map(_.name), updated.map(_.name))
       game = game.copy(botDifficulties = updated)
-      saveAdjustment("Bot difficulty")
+      saveAdjustment(tr"Bot difficulty")
     }
   }
 
   def adjustGameLength(): Unit = {
-    adjustInt("Game length", game.gameLength, game.deckNumber to 3) foreach { value =>
-      logAdjustment("Game length", game.gameLength, value)
+    adjustInt(tr"Game length", game.gameLength, game.deckNumber to 3) foreach { value =>
+      logAdjustment(tr"Game length", game.gameLength, value)
       game = game.copy(gameLength = value)
-      saveAdjustment("Game length")
+      saveAdjustment(tr"Game length")
     }
   }
 
   //  Whether or not to log dice rolls in Trung decisions
   def adjustShowColor(): Unit = {
     val newValue = !game.showColor
-    logAdjustment("Show color", game.showColor, newValue)
+    logAdjustment(tr"Show color", game.showColor, newValue)
     game = game.copy(showColor = newValue)
-    saveAdjustment("Show Color")
+    saveAdjustment(tr"Show Color")
   }
 
   def adjustBotLogging(): Unit = {
     val newValue = !game.botLogging
-    logAdjustment("Bot logging", game.botLogging, newValue)
+    logAdjustment(tr"Bot logging", game.botLogging, newValue)
     game = game.copy(botLogging = newValue)
-    saveAdjustment("Bot logging")
+    saveAdjustment(tr"Bot logging")
   }
 
   def adjustBotEnhancements(): Unit = {
     val newValue = !game.botEnhancements
-    logAdjustment("Bot enhancements", game.botEnhancements, newValue)
+    logAdjustment(tr"Bot enhancements", game.botEnhancements, newValue)
     game = game.copy(botEnhancements = newValue)
-    saveAdjustment("Bot enhancements")
+    saveAdjustment(tr"Bot enhancements")
   }
 
   def adjustEnhBotDifficulty(): Unit = {
     val choices = EnhBotDifficulty.All.map(d => d -> d.name)
-    val newValue = askMenu("Enhanced Bot difficulty level:", choices).head
-    logAdjustment("Enh Bot difficulty", game.enhBotDifficulty, newValue)
+    val newValue = askMenu(tr"Enhanced Bot difficulty level:", choices).head
+    logAdjustment(tr"Enh Bot difficulty", game.enhBotDifficulty, newValue)
     game = game.copy(enhBotDifficulty = newValue)
-    saveAdjustment("Enh Bot difficulty")
+    saveAdjustment(tr"Enh Bot difficulty")
   }
 
   def adjustBotManualDieRolls(): Unit = {
     val newValue = !game.manualDieRolls
-    logAdjustment("Manual die rolls", game.manualDieRolls, newValue)
+    logAdjustment(tr"Manual die rolls", game.manualDieRolls, newValue)
     game = game.copy(manualDieRolls = newValue)
-    saveAdjustment("Manual die rolls")
+    saveAdjustment(tr"Manual die rolls")
   }
 
   // This is a helper function for adjustCardLocations()
@@ -11379,14 +11437,14 @@ object LabyrinthAwakening {
           case 1 => candidates.headOption
           case n if n < 25 =>
             val choices = candidates.sorted.map(n => Some(n) -> cardNumAndName(n)) :+
-              (None -> "Do not select a card.")
-            askMenu(s"Select which card in the ${source.name}:", choices).head
+              (None -> tr"Do not select a card.")
+            askMenu(tr"Select which card in the ${source.name}:", choices).head
           case _ =>
-            println(s"\nThese cards are in the ${source.name}:")
+            println(tr"\nThese cards are in the ${source.name}:")
             println(separator())
-            wrapInColumns("", candidates.sorted.map(cardNumAndName))
+            wrapInColumns(tr"", candidates.sorted.map(cardNumAndName))
               .foreach(println)
-            askCardNumber(source::Nil, s"Enter # of card in the ${source.name} (blank for none): ", allowAbort = false)
+            askCardNumber(source::Nil, tr"Enter # of card in the ${source.name} (blank for none): ", allowAbort = false)
         }
     }
   }
@@ -11412,17 +11470,17 @@ object LabyrinthAwakening {
 
     def nextAdjustment(): Unit = {
       val choices = List(
-        choice(cardsInSource(FromDrawPile).nonEmpty, Some(Left(FromDrawPile)), "Move card from the draw pile"),
-        choice(cardsInSource(FromDiscard).nonEmpty,  Some(Left(FromDiscard)),  "Move card from the discard pile"),
-        choice(cardsInSource(FromLapsing).nonEmpty,  Some(Left(FromLapsing)),  "Move card from the lapsing box"),
-        choice(cardsInSource(From1stPlot).nonEmpty,  Some(Left(From1stPlot)),  "Move card from the 1st plot box"),
-        choice(cardsInSource(FromRemoved).nonEmpty,  Some(Left(FromRemoved)),  "Move card from the removed pile"),
-        choice(true,                                 Some(Right(US)),          "Change # of cards in US hand"),
-        choice(true,                                 Some(Right(Jihadist)),    "Change # of cards in Jihadist hand"),
-        choice(true, None, "Finished moving cards"),
+        choice(cardsInSource(FromDrawPile).nonEmpty, Some(Left(FromDrawPile)), tr"Move card from the draw pile"),
+        choice(cardsInSource(FromDiscard).nonEmpty,  Some(Left(FromDiscard)),  tr"Move card from the discard pile"),
+        choice(cardsInSource(FromLapsing).nonEmpty,  Some(Left(FromLapsing)),  tr"Move card from the lapsing box"),
+        choice(cardsInSource(From1stPlot).nonEmpty,  Some(Left(From1stPlot)),  tr"Move card from the 1st plot box"),
+        choice(cardsInSource(FromRemoved).nonEmpty,  Some(Left(FromRemoved)),  tr"Move card from the removed pile"),
+        choice(true,                                 Some(Right(US)),          tr"Change # of cards in US hand"),
+        choice(true,                                 Some(Right(Jihadist)),    tr"Change # of cards in Jihadist hand"),
+        choice(true, None, tr"Finished moving cards"),
       ).flatten
 
-      askMenu("Adjust cards:", choices, allowAbort = false).head match {
+      askMenu(tr"Adjust cards:", choices, allowAbort = false).head match {
         case None => // Exit function
         case Some(Left(from)) =>
           getCardToMove(from) match {
@@ -11438,8 +11496,8 @@ object LabyrinthAwakening {
                 (s != From1stPlot || game.firstPlotEntry.isEmpty) &&
                 (s != FromRemoved || canRemove)
               }
-              .map(s => s -> s.name) :+ (from -> "Do not move the card")
-            val to = askMenu(s"Choose new location for [${cardNumAndName(cardNum)}]:", destChoices).head
+              .map(s => s -> s.name) :+ (from -> tr"Do not move the card")
+            val to = askMenu(tr"Choose new location for [${cardNumAndName(cardNum)}]:", destChoices).head
             if (from != to) {
               movedCards += cardNum
               // Remove the card from its current location
@@ -11467,7 +11525,7 @@ object LabyrinthAwakening {
                 case FromLapsing =>
                   game = game.copy(eventsLapsing = LapsingEntry(cardNum)::game.eventsLapsing)
                   if (cardNum == Truce) {
-                    val target = askCountry("\nSelect country for Truce: ", countryNames(game.muslims))
+                    val target = askCountry(tr"\nSelect country for Truce: ", countryNames(game.muslims))
                     placeTruceMarker(target)
                   }
                 case From1stPlot =>
@@ -11482,15 +11540,15 @@ object LabyrinthAwakening {
 
       case Some(Right(US)) =>
         val maximum = 20 min (numCardsInDrawPile() + game.cardsInHand.us)
-        displayLine(s"\nCards in US hand: ${game.cardsInHand.us}, Cards in Draw pile: ${numCardsInDrawPile()}")
-        val newNum = askInt("\nNew number of cards in hand: ", 0, maximum)
+        displayLine(tr"\nCards in US hand: ${game.cardsInHand.us}, Cards in Draw pile: ${numCardsInDrawPile()}")
+        val newNum = askInt(tr"\nNew number of cards in hand: ", 0, maximum)
         game = game.copy(cardsInHand = game.cardsInHand.copy(us = newNum))
         nextAdjustment()
 
       case Some(Right(Jihadist)) =>
         val maximum = 20 min (numCardsInDrawPile() + game.cardsInHand.jihadist)
-        displayLine(s"\nCards in Jihadist hand: ${game.cardsInHand.jihadist}, Cards in Draw pile: ${numCardsInDrawPile()}")
-        val newNum = askInt("\nNew number of cards in hand: ", 0, maximum)
+        displayLine(tr"\nCards in Jihadist hand: ${game.cardsInHand.jihadist}, Cards in Draw pile: ${numCardsInDrawPile()}")
+        val newNum = askInt(tr"\nNew number of cards in hand: ", 0, maximum)
         game = game.copy(cardsInHand = game.cardsInHand.copy(jihadist = newNum))
         nextAdjustment()
     }
@@ -11503,16 +11561,16 @@ object LabyrinthAwakening {
     if (moved.nonEmpty || origCardsInHand != game.cardsInHand) {
       val desc = new ListBuffer[String]
       if (moved.nonEmpty) {
-        logAdjustment(s"Location of cards [${moved.map(cardNumAndName).mkString(", ")}]")
-        desc += "card locations"
+        logAdjustment(tr"Location of cards [${moved.map(cardNumAndName).mkString(", ")}]")
+        desc += tr"card locations"
       }
       if (origCardsInHand.us != game.cardsInHand.us) {
-        logAdjustment(s"Number of cards in US hand changed from ${origCardsInHand.us} to ${game.cardsInHand.us}")
-        desc += "cards in US hand"
+        logAdjustment(tr"Number of cards in US hand changed from ${origCardsInHand.us} to ${game.cardsInHand.us}")
+        desc += tr"cards in US hand"
       }
       if (origCardsInHand.jihadist != game.cardsInHand.jihadist) {
-        logAdjustment(s"Number of cards in Jihadist hand changed from ${origCardsInHand.jihadist} to ${game.cardsInHand.jihadist}")
-        desc += "cards in Jihadist hand"
+        logAdjustment(tr"Number of cards in Jihadist hand changed from ${origCardsInHand.jihadist} to ${game.cardsInHand.jihadist}")
+        desc += tr"cards in Jihadist hand"
       }
       // Check to see if we need to move troops to/from the out of play box
       val newOopTroops = countLapsingOopTroops(game.eventsLapsing)
@@ -11555,27 +11613,27 @@ object LabyrinthAwakening {
       case object Remove1stPlot extends Choice
       case object Finished extends Choice
       val choices = List(
-        choice(notLapsing.nonEmpty, AddLapsing,     "Add lapsing marker"),
-        choice(lapsing.nonEmpty,    RemoveLapsing,  "Remove lapsing marker"),
-        choice(canAdd1stPlot,       Add1stPlot,    "Add 1st plot marker"),
-        choice(canRemove1stPlot,    Remove1stPlot, "Remove 1st plot marker"),
-        choice(true,                Finished,        "Finished adjusting lapsing/1st plot markers")
+        choice(notLapsing.nonEmpty, AddLapsing,     tr"Add lapsing marker"),
+        choice(lapsing.nonEmpty,    RemoveLapsing,  tr"Remove lapsing marker"),
+        choice(canAdd1stPlot,       Add1stPlot,    tr"Add 1st plot marker"),
+        choice(canRemove1stPlot,    Remove1stPlot, tr"Remove 1st plot marker"),
+        choice(true,                Finished,        tr"Finished adjusting lapsing/1st plot markers")
       ).flatten
 
-      askMenu("Choose one:", choices).head match {
+      askMenu(tr"Choose one:", choices).head match {
         case AddLapsing =>
           val choices = notLapsing.map(n => n -> cardNumAndName(n)) :+
-            (0 -> "Do not add a lapsing marker")
+            (0 -> tr"Do not add a lapsing marker")
 
-          askMenu("Chose the card associated with the marker to add:", choices).head match {
+          askMenu(tr"Chose the card associated with the marker to add:", choices).head match {
             case 0 =>
             case n =>
               movedLapsing += n
               val marker = LapsingEntry(n, true)
               game = game.copy(eventsLapsing = marker::game.eventsLapsing)
-              displayLine(s"\n$marker added", Color.Info)
+              displayLine(tr"\n$marker added", Color.Info)
               if (n == Truce) {
-                val target = askCountry("\nSelect country for Truce: ", countryNames(game.muslims))
+                val target = askCountry(tr"\nSelect country for Truce: ", countryNames(game.muslims))
                 placeTruceMarker(target)
               }
           }
@@ -11583,14 +11641,14 @@ object LabyrinthAwakening {
 
         case RemoveLapsing =>
           val choices = lapsing.map(n => n -> cardNumAndName(n)) :+
-            (0 -> "Do not remove a lapsing marker")
-          askMenu("Chose the card associated with the marker to remove:", choices).head match {
+            (0 -> tr"Do not remove a lapsing marker")
+          askMenu(tr"Chose the card associated with the marker to remove:", choices).head match {
             case 0 =>
             case n =>
               movedLapsing += n
               val marker = LapsingEntry(n, true)
               game = game.copy(eventsLapsing = game.eventsLapsing.filterNot(_ == marker))
-              displayLine(s"\n$marker removed", Color.Info)
+              displayLine(tr"\n$marker removed", Color.Info)
               if (n == Truce) {
                 game.countries
                   .find(_.truce)
@@ -11603,22 +11661,22 @@ object LabyrinthAwakening {
           // The card number is irrelevant
             // Card number of zero used for 1st Plot marker
             game = game.copy(firstPlotEntry = Some(LapsingEntry(0, true)))
-            displayLine(s"\nFirst plot marker added", Color.Info)
+            displayLine(tr"\nFirst plot marker added", Color.Info)
             nextAdjustment()
 
         case Remove1stPlot =>
             game = game.copy(firstPlotEntry = None)
-            displayLine(s"\nFirst plot marker removed", Color.Info)
+            displayLine(tr"\nFirst plot marker removed", Color.Info)
             nextAdjustment()
 
         case Finished =>
       }
     }
 
-    displayLine("\nAdjust which event markers are in lapsing boxes and whether or not", Color.Info)
-    displayLine("there is a marker in the 1st plot box.", Color.Info)
-    displayLine("\nIf you want to place/remove the actual cards in these boxes then", Color.Info)
-    displayLine("you should use the 'adjust cards' command.", Color.Info)
+    displayLine(tr"\nAdjust which event markers are in lapsing boxes and whether or not", Color.Info)
+    displayLine(tr"there is a marker in the 1st plot box.", Color.Info)
+    displayLine(tr"\nIf you want to place/remove the actual cards in these boxes then", Color.Info)
+    displayLine(tr"you should use the 'adjust cards' command.", Color.Info)
 
     nextAdjustment()
 
@@ -11627,9 +11685,9 @@ object LabyrinthAwakening {
 
     if (firstPlotChanged || moved.nonEmpty) {
       if (firstPlotChanged)
-        logAdjustment(s"1st plot marker")
+        logAdjustment(tr"1st plot marker")
       if (moved.nonEmpty) {
-        logAdjustment(s"Location of lapsing/1st plot markers for cards [${moved.map(cardNumAndName).mkString(", ")}]")
+        logAdjustment(tr"Location of lapsing/1st plot markers for cards [${moved.map(cardNumAndName).mkString(", ")}]")
         // Check to see if we need to move troops to/from the out of play box
         val newOopTroops = countLapsingOopTroops(game.eventsLapsing)
         val delta = newOopTroops - origOopTroops
@@ -11641,7 +11699,7 @@ object LabyrinthAwakening {
         else if (delta < 0)
           moveOfMapTroopsToTrack(delta.abs)
       }
-      saveAdjustment("lapsing/1st plot markers")
+      saveAdjustment(tr"lapsing/1st plot markers")
     }
   }
 
@@ -11661,20 +11719,20 @@ object LabyrinthAwakening {
     val priorGameState = game
     def available = AllMarkers.filterNot(inPlay.contains)
     def showColums(xs: List[GlobalMarker]): Unit = {
-      if (xs.isEmpty) println("none")
+      if (xs.isEmpty) println(tr"none")
       else columnFormat(xs.map(_.name), 4) foreach println
     }
     @tailrec def getNextResponse(): Unit = {
       println()
       println(separator())
-      println("Global markers that are currently in play:")
+      println(tr"Global markers that are currently in play:")
       showColums(inPlay)
       println()
-      println("Global markers that are out of play:")
+      println(tr"Global markers that are out of play:")
       showColums(available)
       println()
-      println("Enter a marker name to move it between in play and out of play.")
-      askOneOf("Marker: ", AllMarkers, allowNone = true, allowAbort = false) match {
+      println(tr"Enter a marker name to move it between in play and out of play.")
+      askOneOf(tr"Marker: ", AllMarkers, allowNone = true, allowAbort = false) match {
         case None =>
         case Some(name) if inPlay.contains(GlobalMarker(name)) =>
           inPlay = inPlay.filterNot(_.name == name)
@@ -11692,7 +11750,7 @@ object LabyrinthAwakening {
     getNextResponse()
     inPlay = inPlay.sorted
     if (inPlay != game.markers) {
-      logAdjustment("Global Markers", game.markers, inPlay)
+      logAdjustment(tr"Global Markers", game.markers, inPlay)
       // Check to see if we need to move troops to/from the out of play box
       val oldOop = countOopTrrops(game.markers)
       val newOop = countOopTrrops(inPlay)
@@ -11705,7 +11763,7 @@ object LabyrinthAwakening {
       }
 
       game = game.copy(markers = inPlay)
-      saveAdjustment("Global Markers")
+      saveAdjustment(tr"Global Markers")
 
       logExtraCellCapacityChange(priorGameState)
     }
@@ -11722,22 +11780,22 @@ object LabyrinthAwakening {
       case object Delete extends Choice
       case object Done extends Choice
       val choices = List(
-        choice(nonTargets.nonEmpty,  Add,    "Add a country to the resolved plot targets"),
-        choice(targetNames.nonEmpty, Delete, "Remove a country from the resolved plot targets"),
+        choice(nonTargets.nonEmpty,  Add,    tr"Add a country to the resolved plot targets"),
+        choice(targetNames.nonEmpty, Delete, tr"Remove a country from the resolved plot targets"),
         choice(true,                 Done,   "Finished")
       ).flatten
-      println("\nCountries where plots were resolved in the last plot resolution phase:")
+      println(tr"\nCountries where plots were resolved in the last plot resolution phase:")
       if (targetNames.isEmpty)
-        println("none")
+        println(tr"none")
       else
         println(targetNames.toList.sorted.mkString(", "))
-      askMenu("Choose one: ", choices, allowAbort = false).head  match {
+      askMenu(tr"Choose one: ", choices, allowAbort = false).head  match {
         case Add  =>
-          val name = askCountry("Select country to add: ", nonTargets.sorted, allowAbort = false)
+          val name = askCountry(tr"Select country to add: ", nonTargets.sorted, allowAbort = false)
           targetNames = targetNames + name
           nextAction()
         case Delete =>
-          val name = askCountry("Select country to remove: ", targetNames.toList.sorted, allowAbort = false)
+          val name = askCountry(tr"Select country to remove: ", targetNames.toList.sorted, allowAbort = false)
           targetNames = targetNames - name
           nextAction()
         case Done =>
@@ -11748,26 +11806,26 @@ object LabyrinthAwakening {
     if (targetNames != origTargetNames) {
       val targets = targetNames.map(name => PlotTarget(name, game.getCountry(name).isMuslim))
       logAdjustment(
-        "Resolved plot targets", origTargetNames.toList.sorted, targetNames.toList.sorted)
+        tr"Resolved plot targets", origTargetNames.toList.sorted, targetNames.toList.sorted)
       val updatedPlots = game.plotData.copy(resolvedTargets = targets)
       game = game.copy(plotData = updatedPlots)
-      saveAdjustment("Resolved plot targets")
+      saveAdjustment(tr"Resolved plot targets")
     }
   }
 
   def adjustPlots(): Unit = {
     class Location(val name: String, var plots: Vector[Plot])
 
-    val Avail = new Location("Available Box", game.availablePlots.toVector)
-    val Resolved = new Location("Resolved Box", game.resolvedPlots.toVector)
-    val Removed = new Location("Removed WMD", game.removedPlots.toVector)
+    val Avail = new Location(tr"Available Box", game.availablePlots.toVector)
+    val Resolved = new Location(tr"Resolved Box", game.resolvedPlots.toVector)
+    val Removed = new Location(tr"Removed WMD", game.removedPlots.toVector)
     val locations = List(Avail, Resolved, Removed)
 
     def showAll(): Unit = {
       val width = longestString(locations.map(_.name))
       println()
       for (loc <- locations)
-        println(s"${padLeft(loc.name,  width)}: ${plotsDisplay(loc.plots.toList)}")
+        println(tr"${padLeft(loc.name,  width)}: ${plotsDisplay(loc.plots.toList)}")
     }
 
     def askPlot(source: Location): Option[Plot] =
@@ -11775,8 +11833,8 @@ object LabyrinthAwakening {
         case Nil => None
         case _ =>
           val choices = source.plots.toList.sorted.map(p => Some(p) -> p.toString) :+
-            (None, "Cancel")
-          askMenu(s"Move which plot:", choices, allowAbort = false).head
+            (None, tr("Cancel"))
+          askMenu(tr"Move which plot:", choices, allowAbort = false).head
       }
 
     def moveFrom(source: Location): Unit = {
@@ -11788,8 +11846,8 @@ object LabyrinthAwakening {
           else
             List(Avail, Resolved).filter(l => l != source)
           val locChoices = dests.map(l => Some(l) -> l.name)
-          val choices = locChoices ::: List(None ->"Cancel")
-          askMenu(s"Move $plot to: ", choices, allowAbort = false).head match {
+          val choices = locChoices ::: List(None ->tr("Cancel"))
+          askMenu(tr"Move $plot to: ", choices, allowAbort = false).head match {
             case None =>
             case Some(dest) =>
               val index = source.plots.indexOf(plot)
@@ -11804,10 +11862,10 @@ object LabyrinthAwakening {
       val locChoices = locations
         .filter(_.plots.nonEmpty)
         .map(l => Some(l) -> l.name)
-      val choices = locChoices ::: List(None ->"Finished")
+      val choices = locChoices ::: List(None ->tr("Finished"))
 
       showAll()
-      askMenu("Move a plot from: ", choices, allowAbort = false).head match {
+      askMenu(tr"Move a plot from: ", choices, allowAbort = false).head match {
         case None =>
         case Some(source)  =>
           moveFrom(source)
@@ -11816,7 +11874,7 @@ object LabyrinthAwakening {
     }
 
     if (locations.map(_.plots.size).sum == 0)
-      println("Nothing to adjust, all plots are on the map")
+      println(tr"Nothing to adjust, all plots are on the map")
     else {
       nextAction()
 
@@ -11826,18 +11884,18 @@ object LabyrinthAwakening {
 
       if (availableChanged || resolvedChanged || removedChanged) {
         if (availableChanged)
-          logAdjustment("Available plots", plotsDisplay(game.availablePlots), plotsDisplay(Avail.plots.toList))
+          logAdjustment(tr"Available plots", plotsDisplay(game.availablePlots), plotsDisplay(Avail.plots.toList))
         if (resolvedChanged)
-          logAdjustment("Resolved plots", plotsDisplay(game.resolvedPlots), plotsDisplay(Resolved.plots.toList))
+          logAdjustment(tr"Resolved plots", plotsDisplay(game.resolvedPlots), plotsDisplay(Resolved.plots.toList))
         if (removedChanged)
-          logAdjustment("Removed plots", plotsDisplay(game.removedPlots), plotsDisplay(Removed.plots.toList))
+          logAdjustment(tr"Removed plots", plotsDisplay(game.removedPlots), plotsDisplay(Removed.plots.toList))
 
         val updatedPlots = game.plotData.copy(
          availablePlots = Avail.plots.toList,
          resolvedPlots  = Resolved.plots.toList,
          removedPlots   = Removed.plots.toList)
         game = game.copy(plotData = updatedPlots)
-        saveAdjustment("Available, resolved, removed plots")
+        saveAdjustment(tr"Available, resolved, removed plots")
       }
     }
   }
@@ -11898,7 +11956,7 @@ object LabyrinthAwakening {
         displayLine(text, color)
       displayLine(separator(54))
 
-      askOneOf(s"[$name attribute] (? for list): ", choices, allowNone = true, allowAbort = false) match {
+      askOneOf(tr"[$name attribute] (? for list): ", choices, allowNone = true, allowAbort = false) match {
         case None        =>
         case Some(selected) =>
           actions(selected)(name)
@@ -11916,17 +11974,17 @@ object LabyrinthAwakening {
       case _: MuslimCountry =>
         throw new IllegalArgumentException(s"Cannot set posture of Muslim country: $name")
       case n: NonMuslimCountry if n.iranSpecialCase =>
-        println("Iran is a special case that does not have a posture.")
+        println(tr"Iran is a special case that does not have a posture.")
         pause()
       case n: NonMuslimCountry if name == UnitedStates =>
         val newValue = oppositePosture(game.usPosture)
-        logAdjustment("US posture", game.usPosture, newValue)
+        logAdjustment(tr"US posture", game.usPosture, newValue)
         game = game.copy(usPosture = newValue)
-        saveAdjustment("US posture")
+        saveAdjustment(tr"US posture")
 
       case n: NonMuslimCountry =>
         val choices = (PostureUntested::Soft::Hard::Nil).filterNot(_ == n.posture)
-        val prompt = s"New posture (${orList(choices)}): "
+        val prompt = tr"New posture (${orList(choices)}): "
         askOneOf(prompt, choices, allowNone = true, allowAbort = false) foreach { newPosture =>
           logAdjustment(name, "Posture", n.posture, newPosture)
           if (name == UnitedStates)
@@ -11943,11 +12001,11 @@ object LabyrinthAwakening {
       case _: NonMuslimCountry =>
         throw new IllegalArgumentException(s"Cannot set alignment of non-Muslim country: $name")
       case m: MuslimCountry if m.isUntested =>
-        println(s"$name is untested. Set the governance first.")
+        println(tr"$name is untested. Set the governance first.")
         pause()
       case m: MuslimCountry =>
         val choices = (Ally::Neutral::Adversary::Nil).filterNot(_ == m.alignment)
-        val prompt = s"New alignment (${orList(choices)}): "
+        val prompt = tr"New alignment (${orList(choices)}): "
         askOneOf(prompt, choices, allowNone = true, allowAbort = false) foreach { newAlignment =>
           logAdjustment(name, "Alignment", m.alignment, newAlignment)
           game = game.updateCountry(m.copy(alignment = newAlignment))
@@ -11965,7 +12023,7 @@ object LabyrinthAwakening {
         val choices = List(GovernanceUntested, Good, Fair, Poor, IslamistRule)
           .filterNot(_ == m.governance)
           .map(govToString)
-        val prompt = s"New governance (${orList(choices)}): "
+        val prompt = tr"New governance (${orList(choices)}): "
         val choice = askOneOf(prompt, choices, allowNone = true, allowAbort = false)
         choice.map(govFromString).foreach { newGov =>
           // When a country becomes Good or Islamist Rule, the country cannot contain:
@@ -11985,18 +12043,18 @@ object LabyrinthAwakening {
                                 nixRegimeChange || nixAwakening || nixRegimeChange || nixTrainingCamps
           def warn(condition: Boolean, message: String): Unit = if (condition) println(message)
 
-          warn(nixAid, "The aid markers will be removed.")
-          warn(nixBesieged, "The besieged regime marker will be removed.")
-          warn(nixCivilWar, "The civil war marker will be removed.")
-          warn(nixRegimeChange, "The regime change marker will be removed.")
+          warn(nixAid, tr"The aid markers will be removed.")
+          warn(nixBesieged, tr"The besieged regime marker will be removed.")
+          warn(nixCivilWar, tr"The civil war marker will be removed.")
+          warn(nixRegimeChange, tr"The regime change marker will be removed.")
           if (nixCapital)
-            s"$name will no longer be the Caliphate Capital and the Caliphate will be removed completely."
+            tr"$name will no longer be the Caliphate Capital and the Caliphate will be removed completely."
           else if (nixMember)
-            s"$name will no longer be a member of the Caliphate."
-          warn(nixAwakening, "The awakening markers will be removed.")
-          warn(nixReaction, "The reaction markers will be removed.")
-          warn(nixTrainingCamps, "The Training Camps marker will be removed")
-          if (!anyWarnings || askYorN(s"Do you wish to continue? (y/n) ")) {
+            tr"$name will no longer be a member of the Caliphate."
+          warn(nixAwakening, tr"The awakening markers will be removed.")
+          warn(nixReaction, tr"The reaction markers will be removed.")
+          warn(nixTrainingCamps, tr"The Training Camps marker will be removed")
+          if (!anyWarnings || askYorN(tr"Do you wish to continue? (y/n) ")) {
             var updated = m
             logAdjustment(name, "Governance", govToString(updated.governance), govToString(newGov))
             updated = updated.copy(governance = newGov)
@@ -12009,23 +12067,23 @@ object LabyrinthAwakening {
               updated = updated.copy(aidMarkers = 0)
             }
             if (nixBesieged) {
-              logAdjustment(name, "Besieged regime", updated.besiegedRegime, false)
+              logAdjustment(name, tr"Besieged regime", updated.besiegedRegime, false)
               updated = updated.copy(besiegedRegime = false)
             }
             if (nixCivilWar) {
-              logAdjustment(name, "Civil War", updated.civilWar, false)
+              logAdjustment(name, tr"Civil War", updated.civilWar, false)
               endCivilWar(name)
             }
             if (nixRegimeChange) {
-              logAdjustment(name, "Regime change", updated.regimeChange, NoRegimeChange)
+              logAdjustment(name, tr"Regime change", updated.regimeChange, NoRegimeChange)
               updated = updated.copy(regimeChange = NoRegimeChange)
             }
             if (nixAwakening) {
-              logAdjustment(name, "Awakening markers", updated.awakening, 0)
+              logAdjustment(name, tr"Awakening markers", updated.awakening, 0)
               updated = updated.copy(awakening = 0)
             }
             if (nixReaction) {
-              logAdjustment(name, "Reaction markers", updated.reaction, 0)
+              logAdjustment(name, tr"Reaction markers", updated.reaction, 0)
               updated = updated.copy(reaction = 0)
             }
             evaluateCaliphateChanges {
@@ -12043,16 +12101,16 @@ object LabyrinthAwakening {
     val origActive = c.pieces.activeCells
     val maxCells = origActive + game.cellsAvailable
     if (maxCells == 0) {
-      println("There are no cells available to add to this country.")
+      println(tr"There are no cells available to add to this country.")
       pause()
     }
     else
-      adjustInt("Active cells", origActive, 0 to maxCells) foreach { value =>
+      adjustInt(tr"Active cells", origActive, 0 to maxCells) foreach { value =>
         if (value < origActive)
-          removeCellsFromCountry(name, Pieces(activeCells = origActive - value), false, addCadre = false, s"$name adjusted: ")
+          removeCellsFromCountry(name, Pieces(activeCells = origActive - value), false, addCadre = false, tr"$name adjusted: ")
         else if (value > origActive)
-          addActiveCellsToCountry(name, value - origActive, s"$name adjusted: ")
-        saveAdjustment(name, "Active cells")
+          addActiveCellsToCountry(name, value - origActive, tr"$name adjusted: ")
+        saveAdjustment(name, tr"Active cells")
       }
   }
 
@@ -12061,27 +12119,27 @@ object LabyrinthAwakening {
     val origSleepers = c.pieces.sleeperCells
     val maxCells = origSleepers + game.cellsAvailable
     if (game.isCaliphateMember(name)) {
-      println(s"$name is a Caliphate member and therefore cannot have sleeper cells.")
+      println(tr"$name is a Caliphate member and therefore cannot have sleeper cells.")
       pause()
 
     }
     else if (maxCells == 0) {
-      println("There a no cells available to add to this country.")
+      println(tr"There a no cells available to add to this country.")
       pause()
     }
     else
-      adjustInt("Sleeper cells", origSleepers, 0 to maxCells) foreach { value =>
+      adjustInt(tr"Sleeper cells", origSleepers, 0 to maxCells) foreach { value =>
         if (value < origSleepers)
-          removeCellsFromCountry(name, Pieces(sleeperCells = origSleepers - value), false, addCadre = false, s"$name adjusted: ")
+          removeCellsFromCountry(name, Pieces(sleeperCells = origSleepers - value), false, addCadre = false, tr"$name adjusted: ")
         else if (value > origSleepers)
-          addSleeperCellsToCountry(name, value - origSleepers, s"$name adjusted: ")
-        saveAdjustment(name, "Sleeper cells")
+          addSleeperCellsToCountry(name, value - origSleepers, tr"$name adjusted: ")
+        saveAdjustment(name, tr"Sleeper cells")
       }
   }
 
   def adjustCadres(name: String): Unit = {
     val c = game.getCountry(name)
-    adjustInt("Cadres", c.cadres, 0 to 5) foreach { value =>
+    adjustInt(tr"Cadres", c.cadres, 0 to 5) foreach { value =>
       logAdjustment(name, "Cadres", c.cadres, value)
       c match {
         case m: MuslimCountry    => game = game.updateCountry(m.copy(cadres = value))
@@ -12095,11 +12153,11 @@ object LabyrinthAwakening {
     val c = game.getCountry(name)
     val maxTroops = c.pieces.usTroops + game.troopsAvailable
     if (maxTroops == 0) {
-      println("There are no troops available to add to this country.")
+      println(tr"There are no troops available to add to this country.")
       pause()
     }
     else {
-      adjustInt("Troops", c.pieces.usTroops, 0 to maxTroops) foreach { value =>
+      adjustInt(tr"Troops", c.pieces.usTroops, 0 to maxTroops) foreach { value =>
         logAdjustment(name, "Troops", c.pieces.usTroops, value)
         val updated = c match {
           case m: MuslimCountry =>
@@ -12120,11 +12178,11 @@ object LabyrinthAwakening {
       case m: MuslimCountry =>
         val maxMilitia = m.pieces.militia + game.militiaAvailable
         if (maxMilitia == 0) {
-          println("There are no troops available to add to this country.")
+          println(tr"There are no troops available to add to this country.")
           pause()
         }
         else {
-          adjustInt("Militia", m.pieces.militia, 0 to maxMilitia) foreach { value =>
+          adjustInt(tr"Militia", m.pieces.militia, 0 to maxMilitia) foreach { value =>
             logAdjustment(name, "Militia", m.pieces.militia, value)
             game = game.updateCountry(
               m.removePieces(m.pieces.only(Militia)).addPieces(Pieces(militia = value))
@@ -12140,13 +12198,13 @@ object LabyrinthAwakening {
       case _: NonMuslimCountry =>
         throw new IllegalArgumentException(s"Cannot add aid to non-Muslim country: $name")
       case m: MuslimCountry if m.isGood =>
-        println("Cannot add aid to a country with Good governance")
+        println(tr"Cannot add aid to a country with Good governance")
         pause()
       case m: MuslimCountry if m.isIslamistRule =>
-        println("Cannot add aid to a country under Islamist Rule")
+        println(tr"Cannot add aid to a country under Islamist Rule")
         pause()
       case m: MuslimCountry =>
-        adjustInt("Aid", m.aidMarkers, 0 to 10) foreach { value =>
+        adjustInt(tr"Aid", m.aidMarkers, 0 to 10) foreach { value =>
           logAdjustment(name, "Aid", m.aidMarkers, value)
           game = game.updateCountry(m.copy(aidMarkers = value))
           saveAdjustment(name, "Aid")
@@ -12159,19 +12217,19 @@ object LabyrinthAwakening {
       case _: NonMuslimCountry =>
         throw new IllegalArgumentException(s"Cannot add awakening markers to non-Muslim country: $name")
       case m: MuslimCountry if m.isGood =>
-        println("Cannot add awakening markers to a country with Good governance")
+        println(tr"Cannot add awakening markers to a country with Good governance")
         pause()
       case m: MuslimCountry if m.isIslamistRule =>
-        println("Cannot add awakening markers to a country under Islamist Rule")
+        println(tr"Cannot add awakening markers to a country under Islamist Rule")
         pause()
       case m: MuslimCountry if m.civilWar =>
-        println("Cannot add awakening markers to a country in Civil War")
+        println(tr"Cannot add awakening markers to a country in Civil War")
         pause()
       case m: MuslimCountry =>
-        adjustInt("Awakening markers", m.awakening, 0 to 10) foreach { value =>
-          logAdjustment(name, "Awakening markers", m.awakening, value)
+        adjustInt(tr"Awakening markers", m.awakening, 0 to 10) foreach { value =>
+          logAdjustment(name, tr"Awakening markers", m.awakening, value)
           game = game.updateCountry(m.copy(awakening = value))
-          saveAdjustment(name, "Awakening markers")
+          saveAdjustment(name, tr"Awakening markers")
         }
     }
   }
@@ -12181,19 +12239,19 @@ object LabyrinthAwakening {
       case _: NonMuslimCountry =>
         throw new IllegalArgumentException(s"Cannot add reaction markers to non-Muslim country: $name")
       case m: MuslimCountry if m.isGood =>
-        println("Cannot add reaction markers to a country with Good governance")
+        println(tr"Cannot add reaction markers to a country with Good governance")
         pause()
       case m: MuslimCountry if m.isIslamistRule =>
-        println("Cannot add reaction markers to a country under Islamist Rule")
+        println(tr"Cannot add reaction markers to a country under Islamist Rule")
         pause()
       case m: MuslimCountry if m.civilWar =>
-        println("Cannot add reaction markers to a country in Civil War")
+        println(tr"Cannot add reaction markers to a country in Civil War")
         pause()
       case m: MuslimCountry =>
-        adjustInt("Reaction markers", m.reaction, 0 to 10) foreach { value =>
-          logAdjustment(name, "Reaction markers", m.reaction, value)
+        adjustInt(tr"Reaction markers", m.reaction, 0 to 10) foreach { value =>
+          logAdjustment(name, tr"Reaction markers", m.reaction, value)
           game = game.updateCountry(m.copy(reaction = value))
-          saveAdjustment(name, "Reaction markers")
+          saveAdjustment(name, tr"Reaction markers")
         }
     }
   }
@@ -12203,16 +12261,16 @@ object LabyrinthAwakening {
       case _: NonMuslimCountry =>
         throw new IllegalArgumentException(s"Cannot add besieged regime to non-Muslim country: $name")
       case m: MuslimCountry if m.isGood =>
-        println("Cannot add besieged regime to a country with Good governance")
+        println(tr"Cannot add besieged regime to a country with Good governance")
         pause()
       case m: MuslimCountry if m.isIslamistRule =>
-        println("Cannot add besieged regime to a country under Islamist Rule")
+        println(tr"Cannot add besieged regime to a country under Islamist Rule")
         pause()
       case m: MuslimCountry =>
         val newValue = !m.besiegedRegime
-        logAdjustment(name, "Besieged regime", m.besiegedRegime, newValue)
+        logAdjustment(name, tr"Besieged regime", m.besiegedRegime, newValue)
         game = game.updateCountry(m.copy(besiegedRegime = newValue))
-        saveAdjustment(name, "Besieged regime")
+        saveAdjustment(name, tr"Besieged regime")
     }
   }
 
@@ -12221,25 +12279,25 @@ object LabyrinthAwakening {
       case _: NonMuslimCountry =>
         throw new IllegalArgumentException(s"Cannot add Regime Change to non-Muslim country: $name")
       case m: MuslimCountry if m.isGood =>
-        println("Cannot add Regime Change to a country with Good governance")
+        println(tr"Cannot add Regime Change to a country with Good governance")
         pause()
       case m: MuslimCountry if m.isIslamistRule =>
-        println("Cannot add Regime Change to a country under Islamist Rule")
+        println(tr"Cannot add Regime Change to a country under Islamist Rule")
         pause()
       case m: MuslimCountry =>
         val choices = (NoRegimeChange::GreenRegimeChange::TanRegimeChange::Nil).filterNot(_ == m.regimeChange)
-        val prompt = s"New regime change value (${orList(choices)}): "
+        val prompt = tr"New regime change value (${orList(choices)}): "
         askOneOf(prompt, choices, allowNone = true, allowAbort = false) foreach { newValue =>
           val nixCapital = newValue == NoRegimeChange && game.isCaliphateCapital(name)
           if (nixCapital)
-            displayLine(s"\n$name will no longer be the Caliphate Capital and the Caliphate will be removed completely.", Color.Info)
-          if (!nixCapital || askYorN(s"Do you wish continue? (y/n) ")) {
-            logAdjustment(name, "Regime change", m.regimeChange, newValue)
+            displayLine(tr"\n$name will no longer be the Caliphate Capital and the Caliphate will be removed completely.", Color.Info)
+          if (!nixCapital || askYorN(tr"Do you wish continue? (y/n) ")) {
+            logAdjustment(name, tr"Regime change", m.regimeChange, newValue)
             evaluateCaliphateChanges {
               var updated = m.copy(regimeChange = newValue)
               game = game.updateCountry(updated)
             }
-            saveAdjustment(name, "Regime Change")
+            saveAdjustment(name, tr"Regime Change")
           }
         }
     }
@@ -12250,19 +12308,19 @@ object LabyrinthAwakening {
       case _: NonMuslimCountry =>
         throw new IllegalArgumentException(s"Cannot add Civil War to non-Muslim country: $name")
       case m: MuslimCountry if m.isGood =>
-        println("Cannot add Civil War to a country with Good governance")
+        println(tr"Cannot add Civil War to a country with Good governance")
         pause()
       case m: MuslimCountry if m.isIslamistRule =>
-        println("Cannot add Civil War to a country under Islamist Rule")
+        println(tr"Cannot add Civil War to a country under Islamist Rule")
         pause()
       case m: MuslimCountry =>
         val newValue = !m.civilWar
-        logAdjustment(name, "Civil War", m.civilWar, newValue)
+        logAdjustment(name, tr"Civil War", m.civilWar, newValue)
         if (newValue)
           startCivilWar(name)
         else
           endCivilWar(name)
-        saveAdjustment(name, "Civil War")
+        saveAdjustment(name, tr"Civil War")
     }
   }
 
@@ -12271,27 +12329,27 @@ object LabyrinthAwakening {
       case _: NonMuslimCountry =>
         throw new IllegalArgumentException(s"Non-Muslim cannot be the Caliphate capital: $name")
       case m: MuslimCountry if !m.caliphateCandidate =>
-        println(s"$name is not a valid Caliphate country.  Must be one of: Islamist Rule, Regime Change, Civil War")
+        println(tr"$name is not a valid Caliphate country.  Must be one of: Islamist Rule, Regime Change, Civil War")
         pause()
       case m: MuslimCountry =>
         (game.isCaliphateCapital(name), game.caliphateCapital) match {
           case (true, _) =>
-            logAdjustment(name, "Caliphate Capital", true, false)
+            logAdjustment(name, tr"Caliphate Capital", true, false)
             game = game.copy(caliphateCapital = None)
           case (false, None) =>
-            logAdjustment(name, "Caliphate Capital", false, true)
+            logAdjustment(name, tr"Caliphate Capital", false, true)
             game = game.copy(caliphateCapital = Some(name))
             for (member <- game.allCaliphateMembers) {
               if (member == name)
-                log(s"Place Caliphate capital marker in $member.")
+                log(tr"Place Caliphate capital marker in $member.")
                 else
-                  log(s"Place Caliphate member marker in $member.")
+                  log(tr"Place Caliphate member marker in $member.")
               flipAllSleepersCells(member)
             }
 
           case (false, Some(previousCapitalName)) =>
-            logAdjustment(previousCapitalName, "Caliphate Capital", true, false)
-            logAdjustment(name, "Caliphate Capital", false, true)
+            logAdjustment(previousCapitalName, tr"Caliphate Capital", true, false)
+            logAdjustment(name, tr"Caliphate Capital", false, true)
             val oldCaliphate = game.allCaliphateMembers.toSet
             game = game.copy(caliphateCapital = Some(name))
             val newCaliphate = game.allCaliphateMembers.toSet
@@ -12304,21 +12362,21 @@ object LabyrinthAwakening {
 
             for (member <- removedMembers) {
               if (member == previousCapitalName)
-                log(s"Remove Caliphate capital marker from $member.")
+                log(tr"Remove Caliphate capital marker from $member.")
               else
-                log(s"Remove Caliphate member marker from $member.")
+                log(tr"Remove Caliphate member marker from $member.")
             }
             if (oldCaliphate.contains(name))
-                log(s"Remove Caliphate member marker from $name.")
-            log(s"Place Caliphate capital marker in $name.")
+                log(tr"Remove Caliphate member marker from $name.")
+            log(tr"Place Caliphate capital marker in $name.")
             flipAllSleepersCells(name)
 
             for (member <- addedMembers) {
-              log(s"Place Caliphate member marker in $member.")
+              log(tr"Place Caliphate member marker in $member.")
               flipAllSleepersCells(member)
             }
         }
-        saveAdjustment(name, "Caliphate Capital")
+        saveAdjustment(name, tr"Caliphate Capital")
     }
   }
 
@@ -12383,23 +12441,23 @@ object LabyrinthAwakening {
 
     def nextAction(): Unit = {
       val choices = List(
-        choice(ToAvail.ok,      Some(ToAvail),   s"Remove to available"),
-        choice(ToResolved.ok,   Some(ToResolved), s"Remove to resolved"),
-        choice(ToRemoved.ok,    Some(ToRemoved),  s"Remove WMD to out of play"),
-        choice(FromAvail.ok,    Some(FromAvail),  s"Add from available"),
-        choice(FromResolved.ok, Some(FromResolved),  s"Add from resolved"),
-        choice(FromRemoved.ok,  Some(FromRemoved),  s"Add WMD from out of play"),
+        choice(ToAvail.ok,      Some(ToAvail),   tr"Remove to available"),
+        choice(ToResolved.ok,   Some(ToResolved), tr"Remove to resolved"),
+        choice(ToRemoved.ok,    Some(ToRemoved),  tr"Remove WMD to out of play"),
+        choice(FromAvail.ok,    Some(FromAvail),  tr"Add from available"),
+        choice(FromResolved.ok, Some(FromResolved),  tr"Add from resolved"),
+        choice(FromRemoved.ok,  Some(FromRemoved),  tr"Add WMD from out of play"),
         choice(true,            None, "Finished")
       ).flatten
 
-      displayLine(s"\n$name")
+      displayLine(tr"\n$name")
       displayLine(separator())
-      displayLine(s"In country   : ${mapPlotsDisplay(ToAvail.candidates)}")
-      displayLine(s"Available box: ${plotsDisplay(FromAvail.candidates)}")
-      displayLine(s"Resolved box : ${plotsDisplay(FromResolved.candidates)}")
-      displayLine(s"Out of play  : ${plotsDisplay(FromRemoved.candidates)}")
+      displayLine(tr"In country   : ${mapPlotsDisplay(ToAvail.candidates)}")
+      displayLine(tr"Available box: ${plotsDisplay(FromAvail.candidates)}")
+      displayLine(tr"Resolved box : ${plotsDisplay(FromResolved.candidates)}")
+      displayLine(tr"Out of play  : ${plotsDisplay(FromRemoved.candidates)}")
 
-      askMenu("Choose plot adjustment: ", choices, allowAbort = false).head  match {
+      askMenu(tr"Choose plot adjustment: ", choices, allowAbort = false).head  match {
         case Some(action) =>
           action.perform()
           nextAction()
@@ -12413,7 +12471,7 @@ object LabyrinthAwakening {
     val origRemoved  = FromRemoved.candidates
 
     if (origCountry.isEmpty && origAvail.isEmpty && origResolved.isEmpty && origRemoved.isEmpty)
-      displayLine("Nothing to adjust, there are no plots", Color.Info) // Should never happen!
+      displayLine(tr"Nothing to adjust, there are no plots", Color.Info) // Should never happen!
     else {
       nextAction()
 
@@ -12425,11 +12483,11 @@ object LabyrinthAwakening {
         if (countryChanged)
           logAdjustment(name, "plots", mapPlotsDisplay(origCountry), mapPlotsDisplay(ToAvail.candidates))
         if (availableChanged)
-          logAdjustment("Available plots", plotsDisplay(origAvail), plotsDisplay(FromAvail.candidates))
+          logAdjustment(tr"Available plots", plotsDisplay(origAvail), plotsDisplay(FromAvail.candidates))
         if (resolvedChanged)
-          logAdjustment("Resolved plots", plotsDisplay(origResolved), plotsDisplay(FromResolved.candidates))
+          logAdjustment(tr"Resolved plots", plotsDisplay(origResolved), plotsDisplay(FromResolved.candidates))
         if (removedChanged)
-          logAdjustment("Removed plots", plotsDisplay(origRemoved), plotsDisplay(FromRemoved.candidates))
+          logAdjustment(tr"Removed plots", plotsDisplay(origRemoved), plotsDisplay(FromRemoved.candidates))
 
         saveAdjustment(name, "Plots")
       }
@@ -12445,22 +12503,22 @@ object LabyrinthAwakening {
     val AllMarkers = CountryMarkers.keys.toList.sorted
     def available = AllMarkers.filterNot(inPlay.contains)
     def showColums(xs: List[CountryMarker]): Unit = {
-      if (xs.isEmpty) println("none")
+      if (xs.isEmpty) println(tr"none")
       else columnFormat(xs.map(_.name), 4) foreach println
     }
     @tailrec def getNextResponse(): Unit = {
       println()
-      println(s"$name markers:")
+      println(tr"$name markers:")
       showColums(inPlay)
       println()
-      println("Country markers that are out of play:")
+      println(tr"Country markers that are out of play:")
       showColums(available)
       println()
-      println(s"Enter a marker name to move it between $name and out of play.")
-      askOneOf("Marker: ", AllMarkers, allowNone = true, allowAbort = false) match {
+      println(tr"Enter a marker name to move it between $name and out of play.")
+      askOneOf(tr"Marker: ", AllMarkers, allowNone = true, allowAbort = false) match {
         case None =>
         case Some(Advisors.name) =>
-          println("use 'adjust advisors' to adjust Advisors Markers")
+          println(tr"use 'adjust advisors' to adjust Advisors Markers")
           getNextResponse()
         case Some(name) if inPlay.contains(GlobalMarker(name)) =>
           inPlay = inPlay.filterNot(_.name == name)
@@ -12493,22 +12551,22 @@ object LabyrinthAwakening {
     var available = List.fill(Manifest.Advisors - numInOtherCountries - inPlace.size)(Advisors)
 
     if (inPlace.isEmpty && available.isEmpty)
-      println("All of the Advisors markers are in other countries")
+      println(tr"All of the Advisors markers are in other countries")
     else {
       def getNextResponse(): Unit = {
         println()
-        println(s"$name now contains ${amountOf(inPlace.size, "Advisors marker")}")
-        println(s"There are ${amountOf(available.size, "available Advisors marker")}")
+        println(tr"$name now contains ${amountOf(inPlace.size, "Advisors marker")}")
+        println(tr"There are ${amountOf(available.size, "available Advisors marker")}")
         sealed trait Choice
         case object Place extends Choice
         case object Remove extends Choice
         case object Done extends Choice
         val choices = List(
-          choice(available.nonEmpty, Place,  "Add an Advisors marker"),
-          choice(inPlace.nonEmpty,   Remove, "Remove an Advisors marker"),
+          choice(available.nonEmpty, Place,  tr"Add an Advisors marker"),
+          choice(inPlace.nonEmpty,   Remove, tr"Remove an Advisors marker"),
           choice(true,               Done,   "Finished")
         ).flatten
-        askMenu("Choose one:", choices, allowAbort = false).head match {
+        askMenu(tr"Choose one:", choices, allowAbort = false).head match {
           case Place =>
             inPlace = Advisors :: inPlace
             available = available.tail
@@ -12549,33 +12607,33 @@ object LabyrinthAwakening {
       case object AddRemoved extends Choice
       case object Done extends Choice
       val choices = List(
-        choice(numCache > 0,   DelAvail,   "Remove to available box"),
-        choice(numCache > 0,   DelRemoved, "Remove out of the game"),
-        choice(numAvail > 0,   AddAvail,   "Add from available box"),
-        choice(numRemoved > 0, AddRemoved, "Add from out of play"),
+        choice(numCache > 0,   DelAvail,   tr"Remove to available box"),
+        choice(numCache > 0,   DelRemoved, tr"Remove out of the game"),
+        choice(numAvail > 0,   AddAvail,   tr"Add from available box"),
+        choice(numRemoved > 0, AddRemoved, tr"Add from out of play"),
         choice(true,           Done,       "Finished")
       ).flatten
 
-      displayLine(s"\n$name")
+      displayLine(tr"\n$name")
       displayLine(separator())
-      displayLine(s"WMD Cache   : $numCache")
-      displayLine(s"Available   : $numAvail")
-      displayLine(s"Out of play : $numRemoved")
-      askMenu(s"Adjust WMD cache in $name:", choices).head match {
+      displayLine(tr"WMD Cache   : $numCache")
+      displayLine(tr"Available   : $numAvail")
+      displayLine(tr"Out of play : $numRemoved")
+      askMenu(tr"Adjust WMD cache in $name:", choices).head match {
         case DelAvail   =>
-          val num = askInt("\nRemove how many to available?", 0, numCache)
+          val num = askInt(tr"\nRemove how many to available?", 0, numCache)
           moveWMDCacheToAvailable(name, num)
           nextAction()
         case DelRemoved =>
-          val num = askInt("\nRemove how many out of the game?", 0, numCache)
+          val num = askInt(tr"\nRemove how many out of the game?", 0, numCache)
           removeCachedWMD(name, num, bumpPrestige = false)
           nextAction()
         case AddAvail   =>
-          val num = askInt("\nAdd how many from available?", 0, numAvail)
+          val num = askInt(tr"\nAdd how many from available?", 0, numAvail)
           addAvailableWMDToCache(name, num)
           nextAction()
         case AddRemoved =>
-          val num = askInt("\nAdd how many from out of play?", 0, numRemoved)
+          val num = askInt(tr"\nAdd how many from out of play?", 0, numRemoved)
           addRemovedWMDToCache(name, num)
           nextAction()
         case Done =>
@@ -12590,12 +12648,12 @@ object LabyrinthAwakening {
 
     if (cacheChanged || availChanged || removedChanged) {
       if (cacheChanged)
-        logAdjustment(name, "WMD cache", origCache, game.getCountry(name).wmdCache)
+        logAdjustment(name, tr"WMD cache", origCache, game.getCountry(name).wmdCache)
       if (availChanged)
-        logAdjustment(name, "Available WMD", origAvail, game.plotData.numAvailWMD)
+        logAdjustment(name, tr"Available WMD", origAvail, game.plotData.numAvailWMD)
       if (removedChanged)
-        logAdjustment(name, "Removed WMD", removedChanged, game.plotData.numRemovedWMD)
-      saveAdjustment(name, "WMD cache")
+        logAdjustment(name, tr"Removed WMD", removedChanged, game.plotData.numRemovedWMD)
+      saveAdjustment(name, tr"WMD cache")
     }
   }
 

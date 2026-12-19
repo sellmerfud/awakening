@@ -82,34 +82,34 @@ object Card_274 extends Card(274, "Government of National Accord", US, 3, NoRemo
     val numMilitia = game.militiaAvailable min 2
     val candidates = getCandidates
     val target = if (isHuman(role))
-      askCountry("Which Civil War country: ", getCandidates)
+      askCountry(tr"Which Civil War country: ", getCandidates)
     else
       USBot.deployToPriority(getCandidates).get
 
-    log(s"\n$US chooses to target $target", Color.Event)
+    log(tr"\n$US chooses to target $target", Color.Event)
     if (numMilitia > 0)
       addMilitiaToCountry(target, numMilitia)
     else
-      log(s"There are no availabe militia to place in $target.", Color.Event)
+      log(tr"There are no availabe militia to place in $target.", Color.Event)
 
     val m = game.getMuslim(target)
-    lazy val die = getDieRoll(s"Enter event die roll: ")
+    lazy val die = getDieRoll(tr"Enter event die roll: ")
 
     (m.totalTroopsAndMilitia - m.totalCells) match {
       case x if x < 1 =>
-        log("\nThere are less Troops and Militia than Cells, no die roll necessary.", Color.Event)
+        log(tr"\nThere are less Troops and Militia than Cells, no die roll necessary.", Color.Event)
 
       case x if die <= x  =>
-        log(s"Troops + Militia - Cells = $x", Color.Event)
-        log(s"Die roll: $die - Success!", Color.Event)
-        log("The Civil War ends.", Color.Event)
+        log(tr"Troops + Militia - Cells = $x", Color.Event)
+        log(tr"Die roll: $die - Success!", Color.Event)
+        log(tr"The Civil War ends.", Color.Event)
         endCivilWar(target)
         increasePrestige(1)
 
       case x =>
-        log(s"Troops + Militia - Cells = $x", Color.Event)
-        log(s"Die roll: $die - Failure", Color.Event)
-        log("The Civil War does not end.", Color.Event)
+        log(tr"Troops + Militia - Cells = $x", Color.Event)
+        log(tr"Die roll: $die - Failure", Color.Event)
+        log(tr"The Civil War does not end.", Color.Event)
     }
   }
 }

@@ -96,19 +96,19 @@ object Card_323 extends Card(323, "Blasphemy", Unassociated, 1, NoRemove, NoLaps
         case Ally      => addAwakeningMarker _
         case _         =>
           val choices = List(
-            addReactionMarker _ -> "Place reaction marker",
-            addAwakeningMarker _ -> "Place awakening marker"
+            addReactionMarker _ -> tr"Place reaction marker",
+            addAwakeningMarker _ -> tr"Place awakening marker"
           )
           val orderedChoices = if (role == Jihadist)
             choices
           else
             choices.reverse
-          askMenu("Choose one:",  orderedChoices).head
+          askMenu(tr"Choose one:",  orderedChoices).head
       }
 
     var (target, placementAction) = role match {
       case _ if isHuman(role) =>
-        val target = askCountry("Place a marker in which country: ", getCandidates)
+        val target = askCountry(tr"Place a marker in which country: ", getCandidates)
         val marker = humanMarker(target)
         (target, marker)
       case US       => (USBot.markerAlignGovTarget(getBotCandidates(role)).get, addAwakeningMarker _)

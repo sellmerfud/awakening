@@ -83,7 +83,7 @@ object Card_239 extends Card(239, "Truce", Unassociated, 3, NoRemove, Lapsing, N
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    val target = askCountry("\nSelect country for Truce: ", truceCandidates)
+    val target = askCountry(tr"\nSelect country for Truce: ", truceCandidates)
     placeTruceMarker(target)
   }
 }

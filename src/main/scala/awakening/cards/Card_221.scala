@@ -200,13 +200,13 @@ object Card_221 extends Card(221, "FlyPaper", Unassociated, 2, NoRemove, NoLapsi
     // See Event Instructions table
     if (isHuman(role)) {
       val reactionSources = getReactionSources
-      val numReaction = askInt("\nRemove how many reaction markers? ", 0, 3 min reactionSources.size)
+      val numReaction = askInt(tr"\nRemove how many reaction markers? ", 0, 3 min reactionSources.size)
       val reactionCountries = if (numReaction == 0)
         Nil
       else if (numReaction == 1)
-        askCountry("\nRemove reaction marker from which country? ", reactionSources)::Nil
+        askCountry(tr"\nRemove reaction marker from which country? ", reactionSources)::Nil
       else {
-        println("\nRemove reaction markers from which countries?")
+        println(tr"\nRemove reaction markers from which countries?")
         askCountries(numReaction, reactionSources)
       }
 
@@ -216,13 +216,13 @@ object Card_221 extends Card(221, "FlyPaper", Unassociated, 2, NoRemove, NoLapsi
       }
 
       val cellSources = getCellSources.filterNot(reactionCountries.contains)
-      val numCells = askInt("\nRemove how many cells? ", 0, (3 - numReaction) min cellSources.size)
+      val numCells = askInt(tr"\nRemove how many cells? ", 0, (3 - numReaction) min cellSources.size)
       val cellCountries = if (numCells == 0)
         Nil
       else if (numCells == 1)
-        askCountry("\nRemove a cell from which country? ", cellSources)::Nil
+        askCountry(tr"\nRemove a cell from which country? ", cellSources)::Nil
       else {
-        println("\nRemove cells from which countries?")
+        println(tr"\nRemove cells from which countries?")
         askCountries(numCells, cellSources)
       }
 
@@ -238,14 +238,14 @@ object Card_221 extends Card(221, "FlyPaper", Unassociated, 2, NoRemove, NoLapsi
 
       val numToPlace = (numReaction + numCells) min game.cellsAvailable
       if (numToPlace > 0) {
-        val name = askCountry(s"Select country to place ${amountOf(numToPlace, "cell")}: ", getCandidates)
+        val name = askCountry(tr"Select country to place ${amountOf(numToPlace, "cell")}: ", getCandidates)
         addEventTarget(name)
         addSleeperCellsToCountry(name, numToPlace)
         if (jihadistChoosesToDeclareCaliphate(name, numToPlace))
           declareCaliphate(name)
       }
       else
-        log("\nThere are no available cells to place on the map.", Color.Event)
+        log(tr"\nThere are no available cells to place on the map.", Color.Event)
     }
     else if (role == Jihadist && game.botEnhancements && eventWouldResultInVictoryFor(Jihadist)) {
       // The Bot can win the game, so remove any available cells/reaction markers in order
@@ -388,7 +388,7 @@ object Card_221 extends Card(221, "FlyPaper", Unassociated, 2, NoRemove, NoLapsi
         addSleeperCellsToCountry(target, toPlace)
       }
       else
-        log("\nThere are no available cells to place on the map.", Color.Event)
+        log(tr"\nThere are no available cells to place on the map.", Color.Event)
     }
   }
 }

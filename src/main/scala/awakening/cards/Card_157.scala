@@ -78,18 +78,18 @@ object Card_157 extends Card(157, "Limited Deployment", US, 3, NoRemove, NoLapsi
   override
   def executeEvent(role: Role): Unit = {
     val (target, adjacent) = if (isHuman(role)) {
-      val target = askCountry("Select country: ", getCandidates)
+      val target = askCountry(tr"Select country: ", getCandidates)
       val adjacent = if( lapsingEventInPlay(ArabWinter)) {
-        log("\nAwakening markers cannot be placed because \"Arab Winter\" is in effect", Color.Event)
+        log(tr"\nAwakening markers cannot be placed because \"Arab Winter\" is in effect", Color.Event)
         None
       }
       else 
         awakeningCandidates(target) match {
           case Nil =>
-            log("\nThere are no adjacent countries that can take an awakening marker.", Color.Event)
+            log(tr"\nThere are no adjacent countries that can take an awakening marker.", Color.Event)
             None
           case candidates =>
-            Some(askCountry("Place awakening marker in which adjacent country: ", candidates))
+            Some(askCountry(tr"Place awakening marker in which adjacent country: ", candidates))
         }
       (target, adjacent)
     }

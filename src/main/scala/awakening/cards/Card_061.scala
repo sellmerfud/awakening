@@ -81,28 +81,28 @@ object Card_061 extends Card(61, "Detainee Release", Jihadist, 2, NoRemove, NoLa
   override
   def executeEvent(role: Role): Unit = {
     if (cellCandidates.isEmpty)
-      log(s"\nCannot place cell in ${getCandidates.head} because of TRUCE", Color.Event)
+      log(tr"\nCannot place cell in ${getCandidates.head} because of TRUCE", Color.Event)
     else if (game.cellsAvailable == 0)
-      log(s"\nThere are no cells available to place on the map", Color.Event)
+      log(tr"\nThere are no cells available to place on the map", Color.Event)
     else {
       val name = if (isHuman(role))
-        askCountry("Select country where disrupt occurred: ", cellCandidates)
+        askCountry(tr"Select country where disrupt occurred: ", cellCandidates)
       else
         JihadistBot.cellPlacementPriority(false)(cellCandidates).get
       addEventTarget(name)
       addSleeperCellsToCountry(name, 1)
     }
 
-    log(s"\nThe $role player draws a card.", Color.Event)
+    log(tr"\nThe $role player draws a card.", Color.Event)
     askCardDrawnFromDrawPile(role)
       .map(deck(_).numAndName)
       .foreach { cardDisplay =>
         if (isHuman(role))
-          log(s"\nAdd $cardDisplay to your hand.", Color.Event)
+          log(tr"\nAdd $cardDisplay to your hand.", Color.Event)
         else if (game.botEnhancements)
-          log(s"\nShuffle $cardDisplay into the $role Bot's hand.", Color.Event)
+          log(tr"\nShuffle $cardDisplay into the $role Bot's hand.", Color.Event)
         else
-          log(s"\nPlace $cardDisplay on top of the $role Bot's hand.", Color.Event)
+          log(tr"\nPlace $cardDisplay on top of the $role Bot's hand.", Color.Event)
       }
   }
 }

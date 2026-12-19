@@ -75,28 +75,28 @@ object Card_138 extends Card(138, "Intel Community", US, 2, NoRemove, NoLapsing,
     // Will only be played by the Bot if it was triggered during US player turn.
     // For now, we just treat is as having no effect.
     if (isBot(role))
-      log(s"\nThe $US Bot treats this event as unplayable.  It has no effect.", Color.Event)
+      log(tr"\nThe $US Bot treats this event as unplayable.  It has no effect.", Color.Event)
     else {
       // See Event Instructions table
       if (game.botEnhancements)
-        log(s"\nYou may inspect the $Jihadist Bot's hand and then shuffle it.", Color.Event)
+        log(tr"\nYou may inspect the $Jihadist Bot's hand and then shuffle it.", Color.Event)
       else
-        log("\nUS player does not inspect the Jihadist hand in the solo game.", Color.Event)
+        log(tr"\nUS player does not inspect the Jihadist hand in the solo game.", Color.Event)
         
       val cadres = countryNames(game.countries.filter(_.hasCadre))
       if (getCadreCandidates.isEmpty)
-        log("\nThere are no cadres on the map to remove.", Color.Event)
+        log(tr"\nThere are no cadres on the map to remove.", Color.Event)
       else {
-        val target = askCountry("Select country with cadre: ", getCadreCandidates)
+        val target = askCountry(tr"Select country with cadre: ", getCadreCandidates)
         addEventTarget(target)
         removeCadresFromCountry(target, 1)
       }
 
       // US player conducts a 1 Op operations.
-      log("\nUS player conducts an operation with 1 Op", Color.Event)
+      log(tr"\nUS player conducts an operation with 1 Op", Color.Event)
       humanExecuteOperation(1)
 
-      if (hasCardInHand(US) && askYorN("\nDo you wish to play an extra card now during this action phase? (y/n) "))
+      if (hasCardInHand(US) && askYorN(tr"\nDo you wish to play an extra card now during this action phase? (y/n) "))
         usCardPlay(None, additional = true)
     }
   }

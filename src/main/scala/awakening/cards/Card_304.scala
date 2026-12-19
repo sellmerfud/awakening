@@ -81,15 +81,15 @@ object Card_304 extends Card(304, "Loose Chemicals", Jihadist, 2, NoRemove, NoLa
   override
   def executeEvent(role: Role): Unit = {
     addEventTarget(Syria)
-    val die = getDieRoll(s"Enter event die roll: ")
+    val die = getDieRoll(tr"Enter event die roll: ")
     if (die < 4) {
-      log(s"\nDie roll: $die - Add WMD to available plots", Color.Event)
+      log(tr"\nDie roll: $die - Add WMD to available plots", Color.Event)
       moveWMDCacheToAvailable(Syria, 1)
       // Card only removed if die roll was successful
       removeCardFromGame(this.number)
     }
     else {
-      log(s"\nDie roll: $die - Remove a cell", Color.Event)
+      log(tr"\nDie roll: $die - Remove a cell", Color.Event)
       val (cell, sadr) = if (isHuman(role))
         askCells(Syria, 1, sleeperFocus = false)
       else

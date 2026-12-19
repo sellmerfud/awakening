@@ -85,7 +85,7 @@ object Card_058 extends Card(58, "Al-Anbar", Jihadist, 2, Remove, NoLapsing, NoA
       if (game.cellsAvailable > 0)
         addSleeperCellsToCountry(Iraq, 1)
       else
-        log(s"\nThere are no cells available to place in $Iraq", Color.Event)
+        log(tr"\nThere are no cells available to place in $Iraq", Color.Event)
     }
     addGlobalEventMarker(AlAnbar)
   }

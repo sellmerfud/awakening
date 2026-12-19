@@ -105,13 +105,13 @@ object Card_348 extends Card(348, "Travel Ban", Unassociated, 2, NoRemove, NoLap
       val candidates = getAwakeningCandidates
       if (candidates.nonEmpty) {
         val target = if (isHuman(role))
-          askCountry("Remove awakening marker from which country: ", candidates)
+          askCountry(tr"Remove awakening marker from which country: ", candidates)
         else
           JihadistBot.markerTarget(candidates).get
         removeAwakeningMarker(target)
       }
       else
-        log("\nThere are no awakening markers to remove from the map.", Color.Event)
+        log(tr"\nThere are no awakening markers to remove from the map.", Color.Event)
     }
   }
 }

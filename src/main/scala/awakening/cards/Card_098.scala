@@ -78,7 +78,7 @@ object Card_098 extends Card(98, "Gaza Withdrawal", Unassociated, 1, Remove, NoL
       if (game.funding > 1)
         decreaseFunding(1)
       else
-        log("\nFunding cannot be decreased, it is already at 1.", Color.Event)
+        log(tr"\nFunding cannot be decreased, it is already at 1.", Color.Event)
     }
     else {
       addEventTarget(Israel)
@@ -86,6 +86,6 @@ object Card_098 extends Card(98, "Gaza Withdrawal", Unassociated, 1, Remove, NoL
         addSleeperCellsToCountry(Israel, 1)
       }
       else
-        log(s"\nThere are no cells available to place in $Israel", Color.Event)
+        log(tr"\nThere are no cells available to place in $Israel", Color.Event)
     }
 }

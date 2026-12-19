@@ -158,7 +158,7 @@ object Card_196 extends Card(196, "Training Camps", Jihadist, 3, NoRemove, NoLap
   def executeEvent(role: Role): Unit = {
     lazy val enhBotTarget = getEnhBotTarget
     val target = if (isHuman(role))
-      askCountry("Place Training Camps in which country: ", getCandidates)
+      askCountry(tr"Place Training Camps in which country: ", getCandidates)
     else if (game.botEnhancements && enhBotTarget.nonEmpty)
       enhBotTarget.get
     else

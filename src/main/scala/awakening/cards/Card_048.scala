@@ -75,9 +75,9 @@ object Card_048 extends Card(48, "Adam Gadahn", Jihadist, 1, NoRemove, NoLapsing
   override
   def executeEvent(role: Role): Unit = {
     val  prompt = if (isHuman(role))
-      "Enter card # of card you wish to use for recruit in the US: "
+      tr"Enter card # of card you wish to use for recruit in the US: "
     else
-      s"Enter card # of the next card in the $Jihadist Bot's hand: "
+      tr"Enter card # of the next card in the $Jihadist Bot's hand: "
     
     val card = deck(askCardNumber(FromRole(role)::Nil, prompt, allowNone = false).get)
     decreaseCardsInHand(Jihadist, 1)
@@ -87,13 +87,13 @@ object Card_048 extends Card(48, "Adam Gadahn", Jihadist, 1, NoRemove, NoLapsing
     def nextRecruit(completed: Int): Unit = 
       if (completed < card.ops && game.cellsToRecruit > 0) {
         val ord = ordinal(completed + 1)
-        val die     = getDieRoll(s"Enter $ord recruit die roll: ", Some(role))
+        val die     = getDieRoll(tr"Enter $ord recruit die roll: ", Some(role))
         val success = die < 3
-        val result  = if (success) "succeeds" else "fails"
-        log(s"$ord recruit $result with a roll of $die", Color.Event)
+        val result  = if (success) tr"succeeds" else tr"fails"
+        log(tr"$ord recruit $result with a roll of $die", Color.Event)
         if (success) {
           val numCells = if (game.jihadistIdeology(Potent)) {
-            log(s"$Jihadist Bot with Potent Ideology places two cells for each success", Color.Info)
+            log(tr"$Jihadist Bot with Potent Ideology places two cells for each success", Color.Info)
             2
           }
           else
@@ -111,13 +111,13 @@ object Card_048 extends Card(48, "Adam Gadahn", Jihadist, 1, NoRemove, NoLapsing
       List(TriggerAction, RecruitAction)
     else if (card.autoTrigger) {
       println()
-      displayLine(s"""The "${card.cardName}" event will autonmatically trigger""", Color.Event)
+      displayLine(tr"""The "${card.cardName}" event will autonmatically trigger""", Color.Event)
 
       val choices = List(
-        List(RecruitAction, TriggerAction) -> "Recruit before triggering the event",
-        List(TriggerAction, RecruitAction) -> "Trigger the event before recruiting",
+        List(RecruitAction, TriggerAction) -> tr"Recruit before triggering the event",
+        List(TriggerAction, RecruitAction) -> tr"Trigger the event before recruiting",
       )
-      askMenu("Choose one:", choices).head
+      askMenu(tr"Choose one:", choices).head
     }
     else
       List(RecruitAction)
@@ -126,18 +126,18 @@ object Card_048 extends Card(48, "Adam Gadahn", Jihadist, 1, NoRemove, NoLapsing
       action match {
         case TriggerAction =>
           log()
-          log(s"""The "${card.cardName}" event triggers""", Color.Event)
+          log(tr"""The "${card.cardName}" event triggers""", Color.Event)
           log(separator())
           card.executeEvent(US)  // Role does not matter for auto-trigger events
         case RecruitAction =>
           log()
-          log(s"$Jihadist recruits in the US using: $card")
+          log(tr"$Jihadist recruits in the US using: $card")
           log(separator())
-          log("Recruit rolls will succeed with a roll of 1 or 2")
+          log(tr"Recruit rolls will succeed with a roll of 1 or 2")
           if (game.cellsToRecruit == 1)
-            log(s"There is 1 cell available for recruitment")
+            log(tr"There is 1 cell available for recruitment")
           else
-            log(s"There are ${game.cellsToRecruit} cells available for recruitment")
+            log(tr"There are ${game.cellsToRecruit} cells available for recruitment")
 
           addEventTarget(UnitedStates)
           nextRecruit(0)

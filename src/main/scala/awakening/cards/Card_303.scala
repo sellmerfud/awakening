@@ -79,12 +79,12 @@ object Card_303 extends Card(303, "Iranian Withdrawal", Jihadist, 2, NoRemove, N
   override
   def executeEvent(role: Role): Unit = {
     addEventTarget(Iran)
-    val die = getDieRoll(s"Enter event die roll: ")
+    val die = getDieRoll(tr"Enter event die roll: ")
     if (die < 4) {
-      log(s"\nDie roll: $die - Add WMD to available plots", Color.Event)
+      log(tr"\nDie roll: $die - Add WMD to available plots", Color.Event)
       moveWMDCacheToAvailable(Iran, 1)
       if (isIranSpecialCase) {
-        log("\nFlip Iran country mat to its Shia-Mix Muslim side and set it to Fair Adversary.", Color.Event)
+        log(tr"\nFlip Iran country mat to its Shia-Mix Muslim side and set it to Fair Adversary.", Color.Event)
         val iran = game.getNonMuslim(Iran)
         game = game.updateCountry(DefaultMuslimIran.copy(
           pieces       = iran.pieces,
@@ -98,7 +98,7 @@ object Card_303 extends Card(303, "Iranian Withdrawal", Jihadist, 2, NoRemove, N
       removeCardFromGame(this.number)
     }
     else {
-      log(s"\nDie roll: $die - Remove a cell", Color.Event)
+      log(tr"\nDie roll: $die - Remove a cell", Color.Event)
       val (cells, sadr) = if (isHuman(role))
         askCells(Iran, 1, sleeperFocus = false)
       else

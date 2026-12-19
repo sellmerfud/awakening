@@ -77,7 +77,7 @@ object Card_040 extends Card(40, "Mass Turnout", US, 3, NoRemove, NoLapsing, NoA
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Select regime change country: ", getCandidates)
+      askCountry(tr"Select regime change country: ", getCandidates)
     else
       USBot.markerAlignGovTarget(getCandidates).get
     

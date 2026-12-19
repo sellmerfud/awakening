@@ -75,16 +75,16 @@ object Card_251 extends Card(251, "Trump Tweets", US, 1, NoRemove, NoLapsing, No
   def botWillPlayEvent(role: Role): Boolean = true
 
   val resultMsgs = Vector(
-  "Random reaction marker",
-  "-1 US Prestige",
-  "Remove an Aid marker",
-  "+1 Funding",
-  "-1 Funding",
-  "Place an Aid marker",
-  "+1 US Prestige",
-  "Random Awakening Marker", // 7
-  "Random Awakening Marker", // 8
-  "Random Awakening Marker"  // 9 possible if Hillary Wins scenario and Prestite > 10
+  tr"Random reaction marker",
+  tr"-1 US Prestige",
+  tr"Remove an Aid marker",
+  tr"+1 Funding",
+  tr"-1 Funding",
+  tr"Place an Aid marker",
+  tr"+1 US Prestige",
+  tr"Random Awakening Marker", // 7
+  tr"Random Awakening Marker", // 8
+  tr"Random Awakening Marker"  // 9 possible if Hillary Wins scenario and Prestite > 10
   )
   // Carry out the event for the given role.
   // forTrigger will be true if the event was triggered during the human player's turn
@@ -106,7 +106,7 @@ object Card_251 extends Card(251, "Trump Tweets", US, 1, NoRemove, NoLapsing, No
         countryNames(game.muslims.filter(m => !m.truce && m.aidMarkers > 0)) match {
           case Nil => None
           case candidates =>
-            Some(askCountry("Remove an aid marker from which country: ", candidates))
+            Some(askCountry(tr"Remove an aid marker from which country: ", candidates))
         }
       else
         USBot.removeAidTarget
@@ -116,7 +116,7 @@ object Card_251 extends Card(251, "Trump Tweets", US, 1, NoRemove, NoLapsing, No
         case Nil =>
           None
         case candidates if isHuman(role) =>
-          Some(askCountry("Place an aid marker in which country: ", candidates))
+          Some(askCountry(tr"Place an aid marker in which country: ", candidates))
         case candidates =>
           USBot.markerAlignGovTarget(candidates)
       }
@@ -125,45 +125,45 @@ object Card_251 extends Card(251, "Trump Tweets", US, 1, NoRemove, NoLapsing, No
     //  Note: if scenario is HillaryWins then we add a +1 modifer to the die roll
     val hillaryMod  = if (game.scenarioName == awakening.scenarios.HillaryWins.name) 1 else 0
     val prestigeMod = game.prestigeModifier
-    val die = getDieRoll("Enter event die roll: ", Some(role))
+    val die = getDieRoll(tr"Enter event die roll: ", Some(role))
     val modRoll = die + hillaryMod + prestigeMod
 
     if (modRoll == die)
-      log(s"\nDie roll: $die - ${resultMsgs(die)}", Color.Event)
+      log(tr"\nDie roll: $die - ${resultMsgs(die)}", Color.Event)
     else
-      log(s"\nDie roll: $die", Color.Event)
-    logNotZero(prestigeMod, "Prestige modifier")
-    logNotZero(hillaryMod,  s"${awakening.scenarios.HillaryWins.name} scenario rule")
+      log(tr"\nDie roll: $die", Color.Event)
+    logNotZero(prestigeMod, tr"Prestige modifier")
+    logNotZero(hillaryMod,  tr"${awakening.scenarios.HillaryWins.name} scenario rule")
     if (modRoll != die)
-      log(s"Modified roll: $modRoll - ${resultMsgs(modRoll)}", Color.Event)
+      log(tr"Modified roll: $modRoll - ${resultMsgs(modRoll)}", Color.Event)
     println()
     modRoll match {
       case 0 =>
-        log("\nPlace a random reaction marker.", Color.Event)
+        log(tr"\nPlace a random reaction marker.", Color.Event)
         val target = convergenceTarget
         addEventTarget(target)
         addReactionMarker(target)
 
       case 1 =>
-        log("\nSubtract 1 from US Prestige.", Color.Event)
+        log(tr"\nSubtract 1 from US Prestige.", Color.Event)
         decreasePrestige(1)
 
       case 2 =>
-        log("\nRemove an Aid marker.", Color.Event)
+        log(tr"\nRemove an Aid marker.", Color.Event)
         removeAidTarget match {
           case Some(target) =>
             addEventTarget(target)
             removeAidMarker(target)
           case None =>
-            log("There are no Aid markers on the map.", Color.Event)
+            log(tr"There are no Aid markers on the map.", Color.Event)
         }
 
       case 3 =>
-        log("\nAdd 1 to Jihadist Funding.", Color.Event)
+        log(tr"\nAdd 1 to Jihadist Funding.", Color.Event)
         increaseFunding(1)
 
       case 4 =>
-        log("\nSubtract 1 from Jihadist Funding.", Color.Event)
+        log(tr"\nSubtract 1 from Jihadist Funding.", Color.Event)
         decreaseFunding(1)
 
       case 5 =>
@@ -173,15 +173,15 @@ object Card_251 extends Card(251, "Trump Tweets", US, 1, NoRemove, NoLapsing, No
             addAidMarker(target)
           case None =>
             // This will not happen!
-            log("\nThere are no countries that can take an Aid marker.", Color.Event)
+            log(tr"\nThere are no countries that can take an Aid marker.", Color.Event)
         }
 
       case 6 =>
-        log("\nAdd 1 to US Prestige.", Color.Event)
+        log(tr"\nAdd 1 to US Prestige.", Color.Event)
         increasePrestige(1)
 
       case _ =>
-        log("\nPlace a random awakening marker.", Color.Event)
+        log(tr"\nPlace a random awakening marker.", Color.Event)
         val target = convergenceTarget
         addEventTarget(target)
         addAwakeningMarker(target)

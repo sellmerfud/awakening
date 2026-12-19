@@ -81,12 +81,12 @@ object Card_241 extends Card(241, "Abdel Fattah el-Sisi", US, 1, Remove, NoLapsi
   override
   def executeEvent(role: Role): Unit = {
     if (arabWinter)
-      log("\nAwakening markers cannot be placed. [Arab Winter]", Color.Event)
+      log(tr"\nAwakening markers cannot be placed. [Arab Winter]", Color.Event)
     else if (getCandidates.isEmpty)
-      log("\nNeither Egypt nor any countries with militia can take awakening markers.", Color.Event)
+      log(tr"\nNeither Egypt nor any countries with militia can take awakening markers.", Color.Event)
     else {
       val target = if (isHuman(role))
-        askCountry(s"Place an awakening marker in which country: ", getCandidates)
+        askCountry(tr"Place an awakening marker in which country: ", getCandidates)
       else
         USBot.markerAlignGovTarget(getCandidates).get
       println()

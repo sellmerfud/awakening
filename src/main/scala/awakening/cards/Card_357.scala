@@ -89,8 +89,8 @@ object Card_357 extends Card(357, "Peace Dividend", Unassociated, 3, NoRemove, N
         .foreach { cardNum =>
           val source = cardLocation(cardNum).get
           val cardDisplay = deck(cardNum).numAndName
-          log(s"\n$role selects $cardDisplay from the $source", Color.Event)
-          displayLine(s"\nAdd $cardDisplay to your ($role) hand", Color.Info)
+          log(tr"\n$role selects $cardDisplay from the $source", Color.Event)
+          displayLine(tr"\nAdd $cardDisplay to your ($role) hand", Color.Info)
         }
     }
     else {
@@ -98,9 +98,9 @@ object Card_357 extends Card(357, "Peace Dividend", Unassociated, 3, NoRemove, N
       val cardNum = enhBotCardTarget.get
       val source = cardLocation(cardNum).get
       val cardDisplay = deck(cardNum).numAndName
-      log(s"\n$role selects $cardDisplay from the $source", Color.Event)
+      log(tr"\n$role selects $cardDisplay from the $source", Color.Event)
       if (processCardDrawn(role, cardNum, source))
-        displayLine(s"\nShuffle $cardDisplay into the $role Bot's hand", Color.Info)
+        displayLine(tr"\nShuffle $cardDisplay into the $role Bot's hand", Color.Info)
 
     }
   }

@@ -90,9 +90,9 @@ object Card_320 extends Card(320, "Tribal Leaders Withdraw Support", Jihadist, 3
     if (isHuman(role)) {
       def nextMilitia(numLeft: Int): Unit = {
         if (numLeft > 0 && getCandidates.nonEmpty) {
-          val target = askCountry("Remove militia from which country: ", getCandidates)
+          val target = askCountry(tr"Remove militia from which country: ", getCandidates)
           val maxNum = game.getMuslim(target).pieces.militia min numLeft
-          val num    = askInt(s"Remove how many from $target", 1, maxNum)
+          val num    = askInt(tr"Remove how many from $target", 1, maxNum)
           addEventTarget(target)
           removeMilitiaFromCountry(target, num)
           nextMilitia(numLeft - num)
@@ -100,8 +100,8 @@ object Card_320 extends Card(320, "Tribal Leaders Withdraw Support", Jihadist, 3
       }
 
       val maxRemoval = getCandidates.map(game.getMuslim(_).pieces.militia).sum min 3
-      askInt("\nRemove how many total militia from the map", 0, maxRemoval) match {
-        case 0 => log("\nJihadist choose to remove no milita.", Color.Event)
+      askInt(tr"\nRemove how many total militia from the map", 0, maxRemoval) match {
+        case 0 => log(tr"\nJihadist choose to remove no milita.", Color.Event)
         case num => nextMilitia(num)
       }
     }

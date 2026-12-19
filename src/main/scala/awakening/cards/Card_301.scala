@@ -72,13 +72,13 @@ object Card_301 extends Card(301, "Green on Blue", Jihadist, 2, NoRemove, NoLaps
   // and it associated with the Bot player.
   override
   def executeEvent(role: Role): Unit = {
-    val die = getDieRoll(s"Enter event die roll: ")
+    val die = getDieRoll(tr"Enter event die roll: ")
     increaseFunding(1)
     if (die < 4) {
-      log(s"Die roll: $die - US posture switches.", Color.Event)
+      log(tr"Die roll: $die - US posture switches.", Color.Event)
       setUSPosture(oppositePosture(game.usPosture))
     }
     else
-      log(s"Die roll: $die - US posture stays the same.", Color.Event)
+      log(tr"Die roll: $die - US posture stays the same.", Color.Event)
   }
 }

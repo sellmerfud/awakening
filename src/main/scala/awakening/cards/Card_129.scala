@@ -89,7 +89,7 @@ object Card_129 extends Card(129, "Special Forces", US, 1, NoRemove, NoLapsing, 
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Remove cell in which country: ", getCandidates)
+      askCountry(tr"Remove cell in which country: ", getCandidates)
     else
       USBot.disruptPriority(getCandidates).get
 

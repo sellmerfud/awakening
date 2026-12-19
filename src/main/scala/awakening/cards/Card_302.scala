@@ -73,13 +73,13 @@ object Card_302 extends Card(302, "Imperial Overstretch", Jihadist, 2, NoRemove,
   def executeEvent(role: Role): Unit = {
     if (hasCardInHand(US)) {
       if (isHuman(role))
-        log(s"\nDiscard the top card of the $US Bot's hand.", Color.Event)
+        log(tr"\nDiscard the top card of the $US Bot's hand.", Color.Event)
       else
-        log(s"\nYou ($US) must discard a random card.", Color.Event)
+        log(tr"\nYou ($US) must discard a random card.", Color.Event)
 
         askCardsDiscarded(US, 1)
     }
     else
-      log("\nThe US does not have a card to discard.", Color.Event)
+      log(tr"\nThe US does not have a card to discard.", Color.Event)
   }
 }

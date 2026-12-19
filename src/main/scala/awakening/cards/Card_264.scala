@@ -83,7 +83,7 @@ object Card_264 extends Card(264, "Personal Security Contractors", US, 2, NoRemo
   def executeEvent(role: Role): Unit = {
     if (game.militiaAvailable > 0) {
       val target = if (isHuman(role))
-        askCountry("Place militia in which country: ", getCandidates)
+        askCountry(tr"Place militia in which country: ", getCandidates)
       else
         USBot.deployToPriority(getCandidates).get
 
@@ -94,6 +94,6 @@ object Card_264 extends Card(264, "Personal Security Contractors", US, 2, NoRemo
       addMilitiaToCountry(target, num)
     }
     else
-      log("\nThere are no available militia to place on the map.", Color.Event)
+      log(tr"\nThere are no available militia to place on the map.", Color.Event)
   }
 }

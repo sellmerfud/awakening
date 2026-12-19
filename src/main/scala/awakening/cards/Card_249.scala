@@ -92,7 +92,7 @@ object Card_249 extends Card(249, "Saudi Air Strikes", US, 1, NoRemove, NoLapsin
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry(s"Remove cell(s) from which country: ", getCandidates)
+      askCountry(tr"Remove cell(s) from which country: ", getCandidates)
     else 
       USBot.disruptPriority(getCandidates).get
 

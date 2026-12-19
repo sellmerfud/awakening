@@ -113,7 +113,7 @@ object Card_283 extends Card(283, "Lone Wolf", Jihadist, 1, NoRemove, NoLapsing,
     val testCountries = Canada::Scandinavia::India::Nil
 
     val testTarget = if (isHuman(role))
-      askCountry("Test which country: ", testCountries)
+      askCountry(tr"Test which country: ", testCountries)
     else if (game.botEnhancements)
       enhBotTestTarget
     else {
@@ -127,21 +127,21 @@ object Card_283 extends Card(283, "Lone Wolf", Jihadist, 1, NoRemove, NoLapsing,
     }
 
     addEventTarget(testTarget)
-    log(s"\n$Jihadist selects $testTarget to be tested.", Color.Event)
+    log(tr"\n$Jihadist selects $testTarget to be tested.", Color.Event)
     if (game.getNonMuslim(testTarget).isUntested)
       testCountry(testTarget)
     else
-      log(s"\n$testTarget is not untested so there is no effect.", Color.Event)
+      log(tr"\n$testTarget is not untested so there is no effect.", Color.Event)
 
     val hardCountries = countryNames(game.nonMuslims.filter(_.isHard))
     if (hardCountries.isEmpty)
-      log("\nThere are no Non-Muslim countries with Hard posture.", Color.Event)
+      log(tr"\nThere are no Non-Muslim countries with Hard posture.", Color.Event)
     else if (game.cellsAvailable == 0)
-      log("\nThere are no available cells to place on the map.", Color.Event)
+      log(tr"\nThere are no available cells to place on the map.", Color.Event)
     else {
       println()
       val cellTarget = if (isHuman(role))
-        askCountry("Place a cell in which country: ", hardCountries)
+        askCountry(tr"Place a cell in which country: ", hardCountries)
       else if (game.botEnhancements)
         enhBotCellPlacementTarget
       else

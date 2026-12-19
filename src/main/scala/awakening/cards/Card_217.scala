@@ -103,13 +103,13 @@ object Card_217 extends Card(217, "Agitators", Unassociated, 2, NoRemove, NoLaps
   override
   def executeEvent(role: Role): Unit = {
     // See Event Instructions table
-    log(s"\nThe $role player draws from the discard pile a card that either", Color.Event)
-    log(s"causes Civil War or allows a Regime change.", Color.Event)
+    log(tr"\nThe $role player draws from the discard pile a card that either", Color.Event)
+    log(tr"causes Civil War or allows a Regime change.", Color.Event)
     if (isHuman(role)) {
       askCardDrawnFromDiscardPile(role, only = cardCandidates.toSet)
         .map(deck(_).numAndName)
         .foreach { cardDisplay =>
-          log(s"\nAdd $cardDisplay to your hand.", Color.Event)
+          log(tr"\nAdd $cardDisplay to your hand.", Color.Event)
         }
     }
     else {
@@ -123,11 +123,11 @@ object Card_217 extends Card(217, "Agitators", Unassociated, 2, NoRemove, NoLaps
       }
       
       processCardDrawn(role, cardNum, FromDiscard)
-      log(s"\nTake ${cardNumAndName(cardNum)} from the discard pile and", Color.Event)
+      log(tr"\nTake ${cardNumAndName(cardNum)} from the discard pile and", Color.Event)
       if (role == Jihadist && game.botEnhancements)
-        log(s"shuffle it into the $role hand.", Color.Event)
+        log(tr"shuffle it into the $role hand.", Color.Event)
       else
-        log(s"place it on top of the $role hand.", Color.Event)
+        log(tr"place it on top of the $role hand.", Color.Event)
     }
   }
 }

@@ -72,9 +72,9 @@ object Card_002 extends Card(2, "Biometrics", US, 1, NoRemove, Lapsing) {
   override
   def executeEvent(role: Role): Unit = {
     // The card will be marked as lapsing
-    log("\nFor the rest of the turn")
+    log(tr"\nFor the rest of the turn")
     log(separator())
-    log("Non-adjacent travel is not allowed", Color.Event)
-    log("Travel to adjacent Good countries must roll to succeed", Color.Event)
+    log(tr"Non-adjacent travel is not allowed", Color.Event)
+    log(tr"Travel to adjacent Good countries must roll to succeed", Color.Event)
   }
 }

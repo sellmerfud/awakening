@@ -80,7 +80,7 @@ object Card_133 extends Card(133, "Benghazi Falls", US, 2, Remove, NoLapsing, No
   def executeEvent(role: Role): Unit = {
     println()
     if (underTruce(Libya)) 
-      log(s"\nCannot modify Libya because it is under TRUCE.", Color.Event)
+      log(tr"\nCannot modify Libya because it is under TRUCE.", Color.Event)
     else {
       addEventTarget(Libya)
       startCivilWar(Libya)

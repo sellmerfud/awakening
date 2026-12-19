@@ -157,44 +157,44 @@ object Card_205 extends Card(205, "Erdogan Effect", Unassociated, 1, NoRemove, N
     case object DelPosture extends Choice
 
     if (isHuman(role)) {
-      val name = askCountry("Select country: ", CandidateCountries)
+      val name = askCountry(tr"Select country: ", CandidateCountries)
       val choices = game.getCountry(name) match {
         case m: MuslimCountry =>
           val canAwake = lapsingEventNotInPlay(ArabWinter) && m.canTakeAwakeningOrReactionMarker
           val canBesiege = m.canTakeBesiegedRegimeMarker
           val canMilitia = game.militiaAvailable > 0 && m.canTakeMilitia
           List(
-            choice(m.canTakeAidMarker,      AddAid, "Place aid marker"),
-            choice(m.aidMarkers > 0,        DelAid, "Remove aid marker"),
-            choice(canBesiege,              AddBesieged, "Place besieged regime marker"),
-            choice(m.besiegedRegime,        DelBesieged, "Remove besieged regime marker"),
-            choice(canAwake,                AddAwakening, "Place awakening marker"),
-            choice(m.awakening > 0,         DelAwakening, "Remove awakening marker"),
-            choice(canAwake,                AddReaction, "Place reaction marker"),
-            choice(m.reaction > 0,          DelReaction, "Remove reaction marker"),
-            choice(canMilitia,              AddMilitia, "Place 2 militia"),
-            choice(m.pieces.militia > 0,           DelMilitia, "Remove 2 militia"),
-            choice(game.cellsAvailable > 0, AddCells, "Place 2 cells"),
-            choice(m.totalCells > 0,        DelCells, "Remove 2 cells")
+            choice(m.canTakeAidMarker,      AddAid, tr"Place aid marker"),
+            choice(m.aidMarkers > 0,        DelAid, tr"Remove aid marker"),
+            choice(canBesiege,              AddBesieged, tr"Place besieged regime marker"),
+            choice(m.besiegedRegime,        DelBesieged, tr"Remove besieged regime marker"),
+            choice(canAwake,                AddAwakening, tr"Place awakening marker"),
+            choice(m.awakening > 0,         DelAwakening, tr"Remove awakening marker"),
+            choice(canAwake,                AddReaction, tr"Place reaction marker"),
+            choice(m.reaction > 0,          DelReaction, tr"Remove reaction marker"),
+            choice(canMilitia,              AddMilitia, tr"Place 2 militia"),
+            choice(m.pieces.militia > 0,           DelMilitia, tr"Remove 2 militia"),
+            choice(game.cellsAvailable > 0, AddCells, tr"Place 2 cells"),
+            choice(m.totalCells > 0,        DelCells, tr"Remove 2 cells")
           ).flatten
         case n: NonMuslimCountry =>
           List(
-            choice(n.isUntested && n.canChangePosture,  AddPosture, "Place posture marker"),
-            choice(n.isTested && n.canChangePosture,    DelPosture, "Remove posture marker"),
-            choice(game.cellsAvailable > 0,             AddCells, "Place 2 cells"),
-            choice(n.totalCells > 0,                    DelCells, "Remove 2 cells")
+            choice(n.isUntested && n.canChangePosture,  AddPosture, tr"Place posture marker"),
+            choice(n.isTested && n.canChangePosture,    DelPosture, tr"Remove posture marker"),
+            choice(game.cellsAvailable > 0,             AddCells, tr"Place 2 cells"),
+            choice(n.totalCells > 0,                    DelCells, tr"Remove 2 cells")
           ).flatten
       }
 
       if (choices.isEmpty) {
-        log(s"\nThere are no valid actions that can be taken in $name", Color.Event)
-        log("The event has no effect.", Color.Event)
+        log(tr"\nThere are no valid actions that can be taken in $name", Color.Event)
+        log(tr"The event has no effect.", Color.Event)
       }
       else {
         addEventTarget(name)
         if (game.getCountry(name).isMuslim && lapsingEventInPlay(ArabWinter))
-          displayLine("\nCannot place awakening/reaction markers. [Arab Winter]", Color.Info)
-        askMenu("Choose one:", choices).head match {
+          displayLine(tr"\nCannot place awakening/reaction markers. [Arab Winter]", Color.Info)
+        askMenu(tr"Choose one:", choices).head match {
           case AddAid => addAidMarker(name)
           case DelAid => removeAidMarker(name)
           case AddBesieged => addBesiegedRegimeMarker(name)

@@ -85,7 +85,7 @@ object Card_178 extends Card(178, "Ghost Soldiers", Jihadist, 2, NoRemove, NoLap
   override
   def executeEvent(role: Role): Unit = {
     val target = if (isHuman(role))
-      askCountry("Select country: ", getCandidates)
+      askCountry(tr"Select country: ", getCandidates)
     else if (game.botEnhancements) {
       val priorities = List(
         JihadistBot.IsMajorJihadPriority,

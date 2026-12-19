@@ -95,14 +95,14 @@ object Card_207 extends Card(207, "JV / Copycat", Unassociated, 1, NoRemove, NoL
         sealed trait Choice
         case object PlaceCell extends Choice
         case object PlacePlot extends Choice
-        val name = askCountry("Select country: ", countryNames(game.nonMuslims))
+        val name = askCountry(tr"Select country: ", countryNames(game.nonMuslims))
         addEventTarget(name)
         val choices = List(
-          choice(game.cellsAvailable > 0,            PlaceCell, "Place an active cell"),
-          choice(game.availablePlots contains Plot1, PlacePlot, "Place a levle 1 plot")
+          choice(game.cellsAvailable > 0,            PlaceCell, tr"Place an active cell"),
+          choice(game.availablePlots contains Plot1, PlacePlot, tr"Place a levle 1 plot")
         ).flatten
 
-        askMenu("Choose one:", choices).head match {
+        askMenu(tr"Choose one:", choices).head match {
           case PlaceCell => addActiveCellsToCountry(name, 1)
           case PlacePlot => addAvailablePlotToCountry(name, Plot1)
         }
@@ -137,16 +137,16 @@ object Card_207 extends Card(207, "JV / Copycat", Unassociated, 1, NoRemove, NoL
         case object RemoveCell extends Choice
         case object RemoveCadre extends Choice
         case object AlertPlot extends Choice
-        val name = askCountry("Select country: ", getUSCandidates)
+        val name = askCountry(tr"Select country: ", getUSCandidates)
         val n = game.getNonMuslim(name)
         val choices = List(
-          choice(n.totalCells > 0, RemoveCell , "Remove a cell"),
-          choice(n.hasCadre,       RemoveCadre, "Remove cadre"),
-          choice(n.hasPlots,       AlertPlot , "Alert a plot")
+          choice(n.totalCells > 0, RemoveCell , tr"Remove a cell"),
+          choice(n.hasCadre,       RemoveCadre, tr"Remove cadre"),
+          choice(n.hasPlots,       AlertPlot , tr"Alert a plot")
         ).flatten
 
         addEventTarget(name)
-        askMenu("Choose one:", choices).head match {
+        askMenu(tr"Choose one:", choices).head match {
           case RemoveCell =>
             val (cell, sadr) = askCells(name, 1, sleeperFocus = true)
             removeCellsFromCountry(name, cell, sadr, addCadre = true)
