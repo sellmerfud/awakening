@@ -1086,7 +1086,7 @@ object JihadistBot extends BotHelpers {
              LowestRECPriority, AdjacentIslamistRulePriority)
     }
 
-  def plotTarget(names: List[String], prestigeFocus: Boolean): Option[String] = {
+  def plotTarget(prestigeFocus: Boolean)(names: List[String]): Option[String] = {
     val flowchart = if (game.botEnhancements) {
       // The enhanced Bot does not care about the funding tight decision
       // And if the focus is on hammering US prestige then the final two priorities
@@ -3019,7 +3019,7 @@ object JihadistBot extends BotHelpers {
           countryNames(game.countries.filter(c => canPlot(c) && c.totalTroopsThatAffectPrestige > 0))
         else
           countryNames(game.countries.filter(canPlot))
-        plotTarget(candidates, prestigeFocus) match {
+        plotTarget(prestigeFocus)(candidates) match {
           case None => completed
           case Some(name) =>
             val c = game getCountry name
@@ -3768,7 +3768,7 @@ object JihadistBot extends BotHelpers {
             completed
           else {
             val remaining = maxOps - completed
-            val name = plotTarget(candidates, prestigeFocus = false).get
+            val name = plotTarget(prestigeFocus = false)(candidates).get
             val c = game.getCountry(name)
             val numAttempts = totalUnused(c, includeSadr = true) min remaining min game.availablePlots.size
             val reservesUsed = completed + numAttempts - cardOps

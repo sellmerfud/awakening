@@ -104,6 +104,17 @@ object Card_172 extends Card(172, "Al-Shabaab", Jihadist, 2, NoRemove, NoLapsing
         !m.truce && m.isFair
       }
 
+  def stdBotTarget(candidates: List[String], best: (List[String]) => Option[String]): String = {
+    // First check to see if Somalia then Sudan is a valid target.
+    // If not, then use the supplied function to pick the best candidate
+    if (candidates.contains(Somalia))
+      Somalia
+    else if (candidates.contains(Sudan))
+      Sudan
+    else
+      best(candidates).get
+  }
+
   val Pirates1 = 73  // From base game
   val Pirates2 = 183 // From Awakening expansion
   val BokoHaram = 186
@@ -289,7 +300,7 @@ object Card_172 extends Card(172, "Al-Shabaab", Jihadist, 2, NoRemove, NoLapsing
             val target = if (game.botEnhancements)
               enhMarkerCellTarget(getBesiegeCandidates)
             else
-              JihadistBot.markerTarget(getBesiegeCandidates).get
+              stdBotTarget(getBesiegeCandidates, JihadistBot.markerTarget _)
             addEventTarget(target)
             addBesiegedRegimeMarker(target)
 
@@ -297,7 +308,7 @@ object Card_172 extends Card(172, "Al-Shabaab", Jihadist, 2, NoRemove, NoLapsing
             val target = if (game.botEnhancements)
               enhMarkerCellTarget(getCandidates)
             else
-              JihadistBot.cellPlacementPriority(false)(getCandidates).get
+              stdBotTarget(getCandidates, JihadistBot.cellPlacementPriority(false) _)
             addEventTarget(target)
             addSleeperCellsToCountry(target, 1)
 
@@ -305,13 +316,13 @@ object Card_172 extends Card(172, "Al-Shabaab", Jihadist, 2, NoRemove, NoLapsing
             val target = if (game.botEnhancements)
               enhMarkerCellTarget(getReactionCandidates)
             else
-              JihadistBot.markerTarget(getReactionCandidates).get
+              stdBotTarget(getReactionCandidates, JihadistBot.markerTarget _)
             addEventTarget(target)
             addReactionMarker(target)
 
           case PlacePlot2|PlacePlot1 =>
             // Standard bot only
-            val target = JihadistBot.plotTarget(getCandidates, game.funding >= 7).get
+            val target = stdBotTarget(getCandidates, JihadistBot.plotTarget(game.funding > 1) _)
             addEventTarget(target)
             addAvailablePlotToCountry(target, bestPlot)
 
