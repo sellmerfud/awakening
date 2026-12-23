@@ -66,16 +66,12 @@ object Card_185 extends Card(185, "al-Maliki", Jihadist, 3, Remove, NoLapsing, N
   override
   def eventConditionsMet(role: Role) = getCandidates.nonEmpty
 
-  val isBotCandidate = (c: Country) =>
+  val isEnhBotCandidate = (c: Country) =>
     isCandidate(c) &&
-    !JihadistBot.muslimTest(m => m.inRegimeChange || game.isCaliphateCapital(m.name))(c)
-
-  def getBotCandidates = countryNames(game.countries.filter(isBotCandidate))
-
+    JihadistBot.muslimTest(m => m.isPoor && !m.inRegimeChange && !game.isCaliphateCapital(m.name))(c)
+    
   // Playable in [poor, non-RC] countries.
-  def getEnhBotCandidates = countryNames(
-    game.muslims.filter(m => isCandidate(m) && m.isPoor && !m.inRegimeChange)
-  )
+  def getEnhBotCandidates = countryNames(game.muslims.filter(isEnhBotCandidate))
 
   // Returns true if the Bot associated with the given role will execute the event
   // on its turn.  This implements the special Bot instructions for the event.
@@ -86,7 +82,7 @@ object Card_185 extends Card(185, "al-Maliki", Jihadist, 3, Remove, NoLapsing, N
   def botWillPlayEvent(role: Role): Boolean = if (game.botEnhancements)
     getEnhBotCandidates.nonEmpty
   else
-    getBotCandidates.nonEmpty
+    getCandidates.nonEmpty
 
   // Carry out the event for the given role.
   // forTrigger will be true if the event was triggered during the human player's turn
@@ -108,8 +104,6 @@ object Card_185 extends Card(185, "al-Maliki", Jihadist, 3, Remove, NoLapsing, N
       // When triggered during US turn preferred candidates may be empty
       val candidates = if (game.botEnhancements && getEnhBotCandidates.nonEmpty)
         getEnhBotCandidates
-      else if (getBotCandidates.nonEmpty)
-        getBotCandidates
       else
         getCandidates
       
