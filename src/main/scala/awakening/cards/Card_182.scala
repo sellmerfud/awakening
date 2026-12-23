@@ -43,7 +43,7 @@ import awakening.JihadistBot
 // Card Text:
 // ------------------------------------------------------------------
 // Roll a Tan & Black die and place the following in that result if Hard
-// (if unplayable, use highest # playable result).
+// (if unplayable, use next highest # playable result).
 // Cells are placed Active side up.
 // Tan                    Black
 // -------------------    --------------------
@@ -66,13 +66,13 @@ object Card_182 extends Card(182, "Paris Attacks", Jihadist, 2, NoRemove, NoLaps
   def eventRemovesLastCell(): Boolean = false
 
   val possibleCountries = UnitedStates :: Canada :: UnitedKingdom :: Benelux :: France :: Schengen
+  val hardCountries = possibleCountries
+    .filter(name => game.getNonMuslim(name).isHard)
 
   // Returns true if the printed conditions of the event are satisfied
   override
-  def eventConditionsMet(role: Role) = {
-    (game.cellsAvailable > 0 || game.availablePlots.nonEmpty) &&
-    possibleCountries.exists(name => game.getNonMuslim(name).isHard)
-  }
+  def eventConditionsMet(role: Role) =
+    (game.cellsAvailable > 0 || game.availablePlots.nonEmpty) && hardCountries.nonEmpty
 
   // Returns true if the Bot associated with the given role will execute the event
   // on its turn.  This implements the special Bot instructions for the event.
@@ -129,28 +129,36 @@ object Card_182 extends Card(182, "Paris Attacks", Jihadist, 2, NoRemove, NoLaps
 
 
     log(tr"\nTan die: $tanDie,  Black die: $blackDie", Color.Event)
-    val target = getTarget(countries.drop(tanDie - 1)).map {
-      case "Schengen" if isHuman(role) =>
-        askCountry(tr"Choose a Hard Schengen country: ", validSchengen)
-      case "Schengen" => JihadistBot.plotPriority(validSchengen).get
-      case name => name
-    }
+    val target = getTarget(countries.drop(tanDie - 1))
+      .map {
+        case "Schengen" if isHuman(role) =>
+          askCountry(tr"Choose a Hard Schengen country: ", validSchengen)
+        case "Schengen" => JihadistBot.plotPriority(validSchengen).get
+        case name => name
+      }
+      .getOrElse {
+        // The no countries a the given tan die roll or higher on the
+        // table we "Hard" so let the player select randomly from the
+        // Hard countries.
+        log(tr"\nThere are Hard no countries in the table at $tanDie or above.", Color.Event)
+        log(tr"Jihadist chooses among the valid Hard countries.", Color.Event)
 
-    target match {
-      case None =>
-        log(tr"\nNo Hard country was selected for the Paris Attacks event", Color.Event)
-      case Some(name) =>
-        addEventTarget(name)
-        log(tr"\n$name is the target of the Paris Attacks event")
-        log(separator())
-        placePlots(name, plots)
-        if (activeCells > 0) {
-          val numCells = activeCells min game.cellsAvailable
-          if (numCells > 0)
-            addActiveCellsToCountry(name, activeCells min game.cellsAvailable)
-          else
-            log(tr"\nThere are no available cells to place", Color.Event)
-        }
-    }
+        if (isHuman(role))
+          askSimpleMenu(tr"Choose a target Hard country: ", hardCountries)
+        else
+          JihadistBot.plotPriority(hardCountries).get
+      }
+
+      addEventTarget(target)
+      log(tr"\n$target is the target of the Paris Attacks event")
+      log(separator())
+      placePlots(target, plots)
+      if (activeCells > 0) {
+        val numCells = activeCells min game.cellsAvailable
+        if (numCells > 0)
+          addActiveCellsToCountry(target, activeCells min game.cellsAvailable)
+        else
+          log(tr"\nThere are no available cells to place", Color.Event)
+      }
   }
 }
