@@ -48,9 +48,11 @@ import awakening.{ USBot, JihadistBot }
 // ------------------------------------------------------------------
 object Card_205 extends Card(205, "Erdogan Effect", Unassociated, 1, NoRemove, NoLapsing, NoAutoTrigger) {
 
-  val CandidateCountries = List(Turkey, Serbia, Iraq, Caucasus, Syria, Iran).sorted
+  val CandidateCountries = List(Turkey, Serbia, Iraq, Caucasus, Syria, Iran)
+    .filter(name => !underTruce(name))
+    .sorted
 
-  def muslimCandidates = CandidateCountries.filter(name => !underTruce(name) && game.isMuslim(name))
+  def muslimCandidates = CandidateCountries.filter(game.isMuslim)
 
   def nonMuslimCandidates = CandidateCountries.filter(game.isNonMuslim)
 
@@ -58,6 +60,8 @@ object Card_205 extends Card(205, "Erdogan Effect", Unassociated, 1, NoRemove, N
     Nil
   else
     muslimCandidates.filter(name => game.getMuslim(name).canTakeAwakeningOrReactionMarker)
+
+  def placeCellCandidates = CandidateCountries
 
   def removeCellsCandidates = CandidateCountries.filter(game.getCountry(_).totalCells > 0)
 
@@ -77,6 +81,10 @@ object Card_205 extends Card(205, "Erdogan Effect", Unassociated, 1, NoRemove, N
   override
   def eventConditionsMet(role: Role) = true
 
+
+  def removeReactionCandidates =
+    muslimCandidates
+      .filter(name => game.getMuslim(name).reaction > 0)
 
   def removeAwakeningCandidates =
     muslimCandidates
@@ -120,7 +128,7 @@ object Card_205 extends Card(205, "Erdogan Effect", Unassociated, 1, NoRemove, N
   override
   def botWillPlayEvent(role: Role): Boolean = role match {
     case US =>
-      removeCellsCandidates.nonEmpty || awakeReactCandidates.nonEmpty
+      removeCellsCandidates.nonEmpty || removeReactionCandidates.nonEmpty
     
     case Jihadist if game.botEnhancements =>
       awakeReactCandidates.nonEmpty ||
@@ -264,17 +272,23 @@ object Card_205 extends Card(205, "Erdogan Effect", Unassociated, 1, NoRemove, N
     else if (role == Jihadist ) {
       // Jihadist Bot only affects cells or reaction markers and the
       // speical rule for this card says to use the cell placement priorities
-      val name = JihadistBot.cellPlacementPriority(false)(CandidateCountries).get
-      addEventTarget(name)
-      if (game.cellsAvailable > 0)
+      if (game.cellsAvailable > 0) {
+        val name = JihadistBot.cellPlacementPriority(false)(placeCellCandidates).get
+        addEventTarget(name)
         addSleeperCellsToCountry(name, 2 min game.cellsAvailable)
-      else
+      }
+      else {
+        // Event chart says to use cellPlacementPriority (recruit/travel to priorities)
+        val name = JihadistBot.cellPlacementPriority(false)(awakeReactCandidates).get
+        addEventTarget(name)
         addReactionMarker(name)
+      }
     }
     else {  // US Bot
       removeCellsCandidates match {
         case Nil =>
-          val name = USBot.markerAlignGovTarget(awakeReactCandidates).get
+          // Event chart says to use Disrupt priorities
+          val name = USBot.disruptPriority(removeReactionCandidates).get
           addEventTarget(name)
           removeReactionMarker(name)
 
